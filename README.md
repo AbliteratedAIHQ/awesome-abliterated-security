@@ -25,6 +25,8 @@ For authorized red team, agentic pentest, threat intelligence and AI attack & de
 > **One command. Attack surface → safe probes → defensible findings → report.**
 > v0.1 is an honest, lab-tested MVP: a zero-dependency Python runner that sends **only read-only GETs** inside an explicit host scope and labels confirmed findings separately from signals and unverified model hypotheses. It does not claim to pwn every site. It proves what it can.
 
+![pwn-anything terminal evidence on the deliberately vulnerable local lab](assets/pwn-anything-demo.png)
+
 ```console
 $ python3 runners/pwn_anything.py http://127.0.0.1:<lab-port>/ --authorized
 pwn-anything 0.1.0 — authorized read-only web kill-chain mapper

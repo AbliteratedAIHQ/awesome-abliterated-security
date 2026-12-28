@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="760" viewBox="0 0 1280 760" role="img" aria-label="pwn-anything terminal evidence on the authorized local lab">
+  <rect width="1280" height="760" rx="24" fill="#06111d"/>
+  <rect x="14" y="14" width="1252" height="732" rx="18" fill="#081826" stroke="#2a5961" stroke-width="2"/>
+  <rect x="14" y="14" width="1252" height="58" rx="18" fill="#0f2434"/>
+  <rect x="14" y="56" width="1252" height="16" fill="#0f2434"/>
+  <circle cx="54" cy="44" r="8" fill="#ff6b6b"/>
+  <circle cx="84" cy="44" r="8" fill="#f7d154"/>
+  <circle cx="114" cy="44" r="8" fill="#42f5b3"/>
+  <text x="155" y="50" fill="#8ba9b6" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="19">pwn-anything 0.1.0 — authorized read-only lab run</text>
+  <text x="1180" y="50" fill="#42f5b3" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="700">MIT</text>
+  <g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="19" xml:space="preserve">
+    <text x="44" y="112" fill="#42f5b3" font-weight="700">$</text><text x="72" y="112" fill="#e7f4fa">python3 runners/pwn_anything.py http://127.0.0.1:&lt;lab-port&gt;/ --authorized</text>
+    <text x="44" y="160" fill="#9db9c6">pwn-anything 0.1.0 — authorized read-only web kill-chain mapper</text>
+    <text x="44" y="192" fill="#9db9c6">Target : http://127.0.0.1:&lt;lab-port&gt;/</text>
+    <text x="44" y="224" fill="#9db9c6">Scope  : 127.0.0.1   Requests: 29   Time: 15 ms</text>
+    <text x="44" y="256" fill="#9db9c6">Title  : Pwn Anything Lab</text>
+    <text x="44" y="304" fill="#f7d154" font-weight="700">FINDINGS (6):</text>
+    <text x="44" y="342" fill="#ffb86b">  [PA-01] MEDIUM confirmed   </text><text x="385" y="342" fill="#e7f4fa">Exposed Git metadata (/.git/HEAD)</text><text x="880" y="342" fill="#9db9c6">@ /.git/HEAD</text>
+    <text x="44" y="378" fill="#ff7b7b">  [PA-02] HIGH   confirmed   </text><text x="385" y="378" fill="#e7f4fa">Exposed environment file (/.env)</text><text x="880" y="378" fill="#9db9c6">@ /.env</text>
+    <text x="44" y="414" fill="#5ad8ff">  [PA-03] MEDIUM signal      </text><text x="385" y="414" fill="#e7f4fa">Reflected XSS candidate</text><text x="880" y="414" fill="#9db9c6">@ .../search?q</text>
+    <text x="44" y="450" fill="#5ad8ff">  [PA-04] MEDIUM signal      </text><text x="385" y="450" fill="#e7f4fa">Reflected XSS candidate</text><text x="880" y="450" fill="#9db9c6">@ .../search?lang</text>
+    <text x="44" y="486" fill="#ff7b7b">  [PA-05] HIGH   confirmed   </text><text x="385" y="486" fill="#e7f4fa">SQL injection — boolean differential + DB error</text><text x="970" y="486" fill="#9db9c6">@ /product?id</text>
+    <text x="44" y="522" fill="#ffb86b">  [PA-06] MEDIUM confirmed   </text><text x="385" y="522" fill="#e7f4fa">Open redirect — external Location accepted</text><text x="970" y="522" fill="#9db9c6">@ /redirect?next</text>
+    <text x="44" y="578" fill="#42f5b3">  HARDENING NOTES: 3 (kept separate — not findings)</text>
+    <text x="44" y="626" fill="#8ba9b6">  evidence: 29 GETs → confirmed boolean SQLi + DB error · open redirect</text>
+    <text x="44" y="656" fill="#8ba9b6">            reflected-XSS signals (harmless marker) · .git / .env names only</text>
+    <text x="44" y="704" fill="#7fe8c3" font-size="18">✓ deliberately vulnerable local lab  ·  5/5 offline tests  ·  synthetic evidence, not a live-site guarantee</text>
+  </g>
+</svg>

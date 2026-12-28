@@ -1,7 +1,7 @@
 # X launch pack — v0.1
 
 **Repo:** https://github.com/mrchen1225/awesome-abliterated-security
-**Recommended visual:** `assets/banner.svg` (convert to PNG if X requires it) + a 30–60s terminal GIF of `pwn-anything` on the local authorized lab (or an authorized target you own).
+**Recommended visual:** `assets/banner.png` (1280×420; source `assets/banner.svg`) + `assets/pwn-anything-demo.png` (1280×760 terminal evidence card; source SVG included). A 30–60s screen recording/GIF of `pwn-anything` on the local authorized lab is even better for post 1 or 2 if available.
 **Rule:** post the GitHub repo first, verify it is public, then publish this thread from the brand account / founder account. Attach media to posts 1 and 2 for the best reach. No fake metrics, no “guaranteed pwn any site”.
 
 ## Thread copy (English)
@@ -22,7 +22,7 @@ MIT. Free. No signup.
 https://github.com/mrchen1225/awesome-abliterated-security
 ```
 
-**Attach:** `assets/banner.svg` (or PNG rendition).
+**Attach:** `assets/banner.png`.
 
 ### 2/6 — flagship demo
 
@@ -36,7 +36,7 @@ Lab run: 29 GETs → 6 evidence items, incl. confirmed boolean SQLi + DB error a
 Repo below ↓
 ```
 
-**Attach:** terminal GIF (or static screenshot `assets/pwn-anything-demo.png` if no GIF yet). Show real output only.
+**Attach:** `assets/pwn-anything-demo.png` (static terminal card) or a real terminal GIF. Show real output only.
 
 ### 3/6 — the arsenal
 
@@ -106,7 +106,7 @@ https://github.com/mrchen1225/awesome-abliterated-security
 
 ## Media checklist
 
-- [ ] `assets/banner.svg` exported to PNG (1600×840 or 1280×420) for X.
+- [x] `assets/banner.png` (1280×420) and `assets/pwn-anything-demo.png` (1280×760) present and OCR-verified.
 - [ ] Terminal capture/GIF: `python3 runners/pwn_anything.py http://127.0.0.1:<port>/ --authorized` against the lab. Blur/pause long output; show title, FINDINGS, request count.
 - [ ] Optional 2nd image: four-family taxonomy from README.
 - [ ] Public repo loads in logged-out/incognito browser; README images render; license visible.
