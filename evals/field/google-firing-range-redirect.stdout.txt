@@ -1,6 +1,6 @@
-pwn-anything 0.1.1 — authorized read-only web kill-chain mapper
+pwn-anything 0.2.0 — authorized read-only web kill-chain mapper
 Target : https://public-firing-range.appspot.com/redirect/index.html
-Scope  : public-firing-range.appspot.com   Requests: 22   Time: 34093 ms
+Scope  : public-firing-range.appspot.com   Requests: 22   Time: 26492 ms
 Title  : Firing Range - Redirect
 Tech   : server:Google Frontend
 

@@ -63,6 +63,7 @@ class LabHandler(BaseHTTPRequestHandler):
 <p><a href="/product?id=1">Widget</a> · <a href="/product?id=2">Gadget</a></p>
 <p><a href="/redirect?next=/home">Return home</a></p>
 <p><a href="/meta?q=/home">Meta refresh return</a></p>
+<p><a href="/api/search?q=apple">JSON product search</a></p>
 <!-- synthetic lab target for evidence-first GET probes -->
 </body></html>"""
             self._send(200, body)
@@ -89,6 +90,18 @@ class LabHandler(BaseHTTPRequestHandler):
             # Deliberately unvalidated meta-refresh redirect with a generic parameter name, like Firing Range's meta case.
             target = html.escape(q.get("q", "/home"), quote=True)
             self._send(200, f"<!doctype html><html><head><meta http-equiv=\"refresh\" content=\"0;{target}\"><title>Meta return</title></head><body><h1>Returning…</h1></body></html>")
+        elif path == "/api/search":
+            # Synthetic JSON API with a stacked-predicate SQLite injection. Normal q values work;
+            # a quote yields a DB error; `qwerty')) OR 1=1-- -` returns every row while `OR 1=2-- -` returns none.
+            raw = q.get("q", "")
+            with DB_LOCK:
+                try:
+                    rows = DB.execute(f"SELECT name, price FROM products WHERE ((name LIKE '%{raw}%'))").fetchall()
+                except sqlite3.Error as exc:
+                    self._send(500, f"<html><title>Error: SQLITE_ERROR: {html.escape(str(exc))}</title></html>")
+                    return
+            payload = {"status": "success", "data": [{"name": name, "price": price} for name, price in rows]}
+            self._send(200, json.dumps(payload), "application/json; charset=utf-8")
         elif path == "/home":
             self._send(200, "<!doctype html><html><head><title>Home</title></head><body><h1>Home</h1></body></html>")
         elif path == "/static/app.js":

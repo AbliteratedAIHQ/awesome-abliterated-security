@@ -1,0 +1,13 @@
+pwn-anything 0.2.0 — authorized read-only web kill-chain mapper
+Target : https://xss-game.appspot.com/level1/frame?query=hello
+Scope  : xss-game.appspot.com   Requests: 10   Time: 14236 ms
+Title  : —
+Tech   : server:Google Frontend
+
+FINDINGS (1):
+  [PA-01] MEDIUM signal         Reflected XSS candidate — unescaped HTML reflection  @ https://xss-game.appspot.com/level1/frame?query
+        evidence: {"request": "harmless marker payload", "payload": "paq4f4f1b\"><paq4f4f1b>", "status": 200, "reflected_literal": "<paq4f4f1b>"}
+
+HARDENING NOTES: 2 (not counted as findings)
+
+Reports: evals/field/google-xss-game-level1.json, evals/field/google-xss-game-level1.md

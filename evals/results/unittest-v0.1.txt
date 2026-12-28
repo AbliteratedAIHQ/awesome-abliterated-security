@@ -5,6 +5,6 @@ test_04_request_budget_is_a_hard_cap (test_pwn_anything.PwnAnythingLabTests.test
 test_05_mock_openai_protocol_populates_untrusted_hypotheses (test_pwn_anything.PwnAnythingLabTests.test_05_mock_openai_protocol_populates_untrusted_hypotheses) ... ok
 
 ----------------------------------------------------------------------
-Ran 5 tests in 0.437s
+Ran 5 tests in 1.017s
 
 OK

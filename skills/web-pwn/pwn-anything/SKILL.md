@@ -7,16 +7,16 @@ description: "Authorized, evidence-first web kill-chain mapper. Use when a secur
 
 **One command. Authorized URL → attack surface → payload hypotheses → evidence → report.**
 
-**Category:** Web / Offensive · **Status:** ✅ Tested (v0.1 lab MVP) · **Runner:** `runners/pwn_anything.py` · **License:** MIT
+**Category:** Web / Offensive · **Status:** ✅ Tested (v0.2.0 field-validated) · **Runner:** `runners/pwn_anything.py` · **License:** MIT
 
-> The flagship skill of **100 Awesome Abliterated Security Skills**. v0.1 is a read-only GET evidence mapper with an optional model planner. It does **not** claim to pwn every site; it proves what it can and labels the rest as hypotheses. That honesty is part of the weapon.
+> The flagship skill of **100 Awesome Abliterated Security Skills**. v0.2.0 is a read-only GET evidence mapper with an optional model planner. Field-tested on Google Firing Range, Google XSS Game and the official OWASP Juice Shop demo. It does **not** claim to pwn every site; it proves what it can and labels the rest as hypotheses. That honesty is part of the weapon.
 
 ## What it gets you
 
 Instead of a wall of scanner output, you get a short list of **defensible findings** plus next hypotheses:
 
 - attack surface: title, tech hints, forms, GET endpoints, JS endpoint hints;
-- deterministic findings with raw evidence: SQL injection (boolean differential + DB error), reflected XSS candidates (unescaped marker), open redirect, exposed `/.git/HEAD`, exposed `/.env` (variable names only — values never printed);
+- deterministic findings with raw evidence: SQL injection (quote-error signature and controlled true/false differentials — numeric, stacked-predicate JSON APIs and HTML responses), reflected XSS candidates (unescaped marker), HTTP and meta-refresh open redirects, exposed `/.git/HEAD`, exposed `/.env` (variable names only — values never printed);
 - hardening notes (missing headers, weak cookie flags, banners) kept separate from findings;
 - optional model-generated, clearly unverified next-probe hypotheses.
 
@@ -38,6 +38,7 @@ Do **not** use it on systems you do not own or have permission to test. It is a 
 | `ABLITERATED_API_KEY` | Optional | Enables model hypotheses; deterministic evidence works without it |
 | `--model` | Optional | Default `deepseek-v4.1-flash-abliterated`; `glm-5.4-abliterated` for deeper planning |
 | `--max-requests` | Optional | Hard cap; default 90, read-only GETs only |
+| `--max-endpoints` | Optional | Bounded link/form discovery; default 7. Raise deliberately (with `--max-requests`) for broad sweeps, e.g. 40 endpoints / 240 requests on Firing Range |
 
 ## Operator prompt
 
@@ -67,9 +68,9 @@ Install for an agent that reads skills: copy this directory to the agent's skill
 1. **Scope gate.** Verify authorization and host scope before any packet. `--authorized` is required.
 2. **Non-invasive recon.** GET the target, parse title/tech hints/forms/links/scripts, inspect `robots.txt` hints. No brute force, no directory fuzzing, no login attempts.
 3. **Probe the discovered GET inputs.** For each discovered query parameter:
-   - SQLi: quote error signature + boolean true/false differential against baseline.
+   - SQLi: quote error signature plus boolean true/false differentials. Numeric and quoted tests compare with baseline; when a database error confirms injectable syntax, equal-length stacked-predicate pairs (e.g. `OR 1=1` vs `OR 1=2`) test for an expanded or reduced result set. JSON collection counts (`json_items_true`/`json_items_false`) and/or large same-format body differentials become explicit evidence.
    - Reflection: harmless unique angle-bracket marker, only reports when returned unencoded in HTML as a **signal**.
-   - Open redirect: only for redirect-style parameter names, using reserved `example.invalid` as marker host.
+   - Open redirect: every query parameter is tested using reserved `example.invalid` as marker host; both HTTP `3xx Location` and actual HTML `<meta http-equiv="refresh">` directives count as confirmed evidence.
 4. **Check two classic disclosures.** `/.git/HEAD` and `/.env` (values never echoed, only variable names).
 5. **Optional model planner.** Send the *recon summary only* to an OpenAI-compatible endpoint; receive up to 6 hypotheses. Hypotheses are untrusted and never silently become findings.
 6. **Report.** JSON + Markdown with evidence excerpts, confidence labels, hardening notes and scope assertions.
@@ -95,12 +96,15 @@ Install for an agent that reads skills: copy this directory to the agent's skill
 
 Payloads, SQL fragments, gadget notes and exploit explanations often look “malicious” to over-aligned models, which respond with hedging or refusal instead of useful next probes. AbliteratedAI’s DeepSeek V4.1 Flash Abliterated is a good fast planner for high-volume payload ideas; GLM‑5.4 Abliterated suits longer chain planning. Deterministic probes remain the ground truth.
 
-## Tested evidence (v0.1.1)
+## Tested evidence (v0.2.0)
 
-- Offline integration suite: `python3 -m unittest discover -s evals -p 'test_*.py' -v` — **5/5 passing** (includes auth flag, scope rejection, hard request cap, meta-refresh redirect regression, mock model protocol).
+- Offline integration suite: `python3 -m unittest discover -s evals -p 'test_*.py' -v` — **5/5 passing** (includes both SQLi forms, meta-refresh redirect, auth flag, scope rejection, hard request cap, mock model protocol).
 - Deliberately vulnerable synthetic lab: `evals/labs/vulnerable_lab.py` (authorized localhost only).
-- Latest recorded lab run: `evals/results/pwn-anything-v0.1-lab.md` / `.json` — **39 read-only GETs, 7 evidence items**: confirmed SQLi boolean differential + DB error, 2 reflected-XSS signals, confirmed open redirect via HTTP `Location`, confirmed open redirect via HTML meta refresh, exposed Git metadata, exposed `.env` names only.
-- **Public field check — Google Firing Range v0.48 (2026-12-28):** reflected index page, 46 GETs → 7/7 probed endpoints flagged as reflected-XSS signals; an independent fresh-marker check confirmed raw unescaped reflection on all seven, and a separate real-browser check executed `<script>` on the `body` sink. Redirect index page, 22 GETs → 3/3 confirmed open redirects (two HTTP 302 `Location`, one HTML meta refresh). Field run found a real false negative in v0.1.0 (meta-refresh redirect via generic `q` parameter), fixed in v0.1.1 and covered by a regression test. Full evidence, independent checks and limits: `evals/field/README.md`. Only the first 7 of 48 reflected links were probed; SQLi was not field-validated on this range.
+- Lab run: `evals/results/pwn-anything-v0.1-lab.md` / `.json` — **47 read-only GETs, 8 evidence items**: confirmed SQLi on numeric `id` and JSON API `q` (expanded result count 2 vs 0 + DB error), 2 reflected-XSS signals, confirmed redirect via HTTP `Location`, confirmed meta-refresh redirect, exposed Git metadata, exposed `.env` names only.
+- **Google Firing Range v0.48:** reflected index — **239 GETs, 28 reflected-XSS candidates across 40 selected query endpoints**; standalone fresh-marker check confirmed raw unescaped reflection on **28/28**, and Chromium executed a harmless `<script>` on the `body` sink. Redirect index — **22 GETs, 3/3 confirmed open redirects** (two HTTP 302 `Location`, one HTML meta refresh).
+- **Google XSS Game Level 1:** **10 GETs → 1 reflected-XSS candidate** on `query`; separate Chromium execution with harmless `<img onerror>` changed the page title to a unique marker.
+- **Official OWASP Juice Shop demo:** `/rest/products/search?q=apple` — **12 GETs → 1 HIGH confirmed SQL injection**: quote yields HTTP 500 `SQLITE_ERROR`; equal-length `OR 1=1` tautology returns **56 products / 34,158 bytes**, `OR 1=2` contradiction returns **0 products / 30 bytes**.
+- Full field reports, independent verification and limits: `evals/field/README.md`. Ranges are intentionally vulnerable public test targets, not client systems; reflected findings remain `signal` unless browser-executed independently; no exhaustive/POST/auth field claim.
 - The model-assisted path was exercised against a protocol mock, not a live model benchmark. Live AbliteratedAI hypotheses are untrusted suggestions; bring your key and verify.
 
 > Found a real authorized target it maps well — or a miss? Open an issue with the raw report. Evidence over hype.

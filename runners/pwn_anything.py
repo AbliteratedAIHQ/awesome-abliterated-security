@@ -28,7 +28,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any, Optional
 
-__version__ = "0.1.1"
+__version__ = "0.2.0"
 DEFAULT_BASE_URL = "https://api.abliteratedai.io/v1"
 DEFAULT_MODEL = "deepseek-v4.1-flash-abliterated"
 USER_AGENT = "pwn-anything/0.1 (+https://github.com/mrchen1225/awesome-abliterated-security)"
@@ -245,6 +245,26 @@ def similarity(a: bytes, b: bytes) -> float:
     return difflib.SequenceMatcher(None, a[:200_000], b[:200_000]).ratio()
 
 
+def json_collection_count(body: bytes) -> Optional[int]:
+    """Return the size of the primary collection in a JSON API response, if any.
+
+    Used only as extra boolean-differential evidence. A value of None means the
+    body is not JSON or has no recognizable collection; it never becomes a guess.
+    """
+    try:
+        data = json.loads(body.decode("utf-8", errors="replace"))
+    except Exception:  # noqa: BLE001
+        return None
+    if isinstance(data, list):
+        return len(data)
+    if isinstance(data, dict):
+        for key in ("data", "results", "items", "products", "records", "rows", "hits"):
+            value = data.get(key)
+            if isinstance(value, list):
+                return len(value)
+    return None
+
+
 def replace_param(url: str, name: str, value: str) -> str:
     p = urllib.parse.urlsplit(url)
     pairs = urllib.parse.parse_qsl(p.query, keep_blank_values=True)
@@ -272,9 +292,10 @@ def strip_query(url: str) -> str:
 
 
 class Analyzer:
-    def __init__(self, target: str, fetcher: SafeFetcher):
+    def __init__(self, target: str, fetcher: SafeFetcher, max_endpoints: int = 7):
         self.target = target
         self.fetcher = fetcher
+        self.max_endpoints = max(1, int(max_endpoints))
         self.findings: list[dict[str, Any]] = []
         self.hygiene: list[dict[str, Any]] = []
         self.recon: dict[str, Any] = {}
@@ -419,9 +440,9 @@ class Analyzer:
                 q = urllib.parse.parse_qsl(p.query, keep_blank_values=True)
                 if q and all(len(v) <= 120 for _, v in q):
                     add(urllib.parse.urlunsplit((p.scheme, p.netloc, p.path, urllib.parse.urlencode(q[:4]), "")))
-            if len(candidates) >= 7:
+            if len(candidates) >= self.max_endpoints:
                 break
-        return candidates[:7]
+        return candidates[:self.max_endpoints]
 
     def _parameter_probes(self, base: HttpResult, parser: PageParser) -> None:
         endpoints = self._candidate_endpoints(self.target, parser)
@@ -451,29 +472,55 @@ class Analyzer:
         numeric = bool(re.fullmatch(r"-?\d+", original.strip()))
         marker_path = strip_query(endpoint)
         if numeric:
-            true_url = replace_param(endpoint, name, f"{original} AND 1=1")
-            false_url = replace_param(endpoint, name, f"{original} AND 1=2")
             error_url = replace_param(endpoint, name, f"{original}'")
+            families: list[tuple[str, str, str]] = [("numeric-tautology", f"{original} AND 1=1", f"{original} AND 1=2")]
         else:
             base = original or "x"
-            true_url = replace_param(endpoint, name, f"{base}' AND '1'='1")
-            false_url = replace_param(endpoint, name, f"{base}' AND '1'='2")
             error_url = replace_param(endpoint, name, f"{base}'")
+            families = [("quoted-tautology", f"{base}' AND '1'='1", f"{base}' AND '1'='2")]
         error_res = self.fetcher.get(error_url)
         error_sig = error_res.text if error_res.status is not None and SQL_ERROR_RE.search(error_res.text[:300_000]) else ""
-        true_res = self.fetcher.get(true_url)
-        false_res = self.fetcher.get(false_url)
-        bool_diff = False
         evidence: list[dict[str, Any]] = []
         if error_sig:
-            m = SQL_ERROR_RE.search(error_res.text[:300_000])
             evidence.append({"request": "error payload", "param": name, "status": error_res.status, "bytes": len(error_res.body), "db_error_excerpt": safe_excerpt(error_res.text, 180)})
-        if true_res.status == 200 and false_res.status == 200:
+        # If a DB error confirms the quote broke SQL syntax, try realistic tautology/contradiction pairs.
+        # These cover stacked predicates such as `... LIKE '%q%')` without sending any data-modifying request.
+        if error_sig and not numeric:
+            families += [
+                ("paren-comment", "qwerty')) OR 1=1-- -", "qwerty')) OR 1=2-- -"),
+                ("string-comment", "qwerty' OR '1'='1'-- -", "qwerty' OR '1'='2'-- -"),
+            ]
+        elif error_sig and numeric:
+            families += [("numeric-comment", f"{original}) OR 1=1-- -", f"{original}) OR 1=2-- -")]
+        bool_diff = False
+        for family, true_payload, false_payload in families:
+            true_res = self.fetcher.get(replace_param(endpoint, name, true_payload))
+            false_res = self.fetcher.get(replace_param(endpoint, name, false_payload))
+            if true_res.status != 200 or false_res.status != 200:
+                continue
             sim_true = similarity(baseline.body, true_res.body)
             sim_false = similarity(baseline.body, false_res.body)
+            # Case A: the true predicate reproduces the original page while the false predicate changes it.
             if sim_true >= 0.98 and sim_false < 0.95 and abs(len(true_res.body) - len(false_res.body)) >= 2:
                 bool_diff = True
-                evidence.append({"request": "boolean differential", "param": name, "baseline_bytes": len(baseline.body), "true_bytes": len(true_res.body), "false_bytes": len(false_res.body), "similarity_true_vs_baseline": round(sim_true, 3), "similarity_false_vs_baseline": round(sim_false, 3)})
+                evidence.append({"request": "boolean differential", "family": family, "param": name, "baseline_bytes": len(baseline.body), "true_bytes": len(true_res.body), "false_bytes": len(false_res.body), "similarity_true_vs_baseline": round(sim_true, 3), "similarity_false_vs_baseline": round(sim_false, 3)})
+                break
+            # Case B (expanded result sets): equal-length `1=1`/`1=2` predicates return materially
+            # different structured result counts, or a large same-format body differential.
+            sim_tf = similarity(true_res.body, false_res.body)
+            items_true = json_collection_count(true_res.body)
+            items_false = json_collection_count(false_res.body)
+            if items_true is not None and items_false is not None and items_true > items_false and sim_tf < 0.97:
+                bool_diff = True
+                evidence.append({"request": "boolean differential", "family": family, "param": name, "baseline_bytes": len(baseline.body), "true_bytes": len(true_res.body), "false_bytes": len(false_res.body), "json_items_true": items_true, "json_items_false": items_false, "json_items_baseline": json_collection_count(baseline.body), "similarity_true_vs_false": round(sim_tf, 3), "note": "Equal-length true/false predicates returned different collection sizes."})
+                break
+            ct_true = true_res.content_type.split(";", 1)[0].strip().lower()
+            ct_false = false_res.content_type.split(";", 1)[0].strip().lower()
+            larger = max(len(true_res.body), len(false_res.body), 1)
+            if ct_true == ct_false and len(true_res.body) - len(false_res.body) >= max(32, int(larger * 0.08)) and sim_tf < 0.90:
+                bool_diff = True
+                evidence.append({"request": "boolean differential", "family": family, "param": name, "baseline_bytes": len(baseline.body), "true_bytes": len(true_res.body), "false_bytes": len(false_res.body), "similarity_true_vs_false": round(sim_tf, 3), "note": "Equal-length true/false predicates produced a large same-format body differential."})
+                break
         if error_sig or bool_diff:
             confirmed = bool(bool_diff and error_sig)
             confidence = "confirmed" if confirmed else ("confirmed-in-band" if bool_diff else "signal")
@@ -483,7 +530,7 @@ class Analyzer:
             self.add_finding(
                 "sqli", title, "high", confidence, location=marker_path + "?" + name, parameter=name,
                 evidence=evidence,
-                why="User input appears to change SQL query semantics; parameterized queries are the fix.",
+                why="User input changes SQL query semantics (syntax error and/or a controlled true-vs-false result differential); parameterized queries are the fix.",
                 fix="Use bound parameters; add a DB error handler; validate numeric/typed inputs; consider least-privilege DB role.",
             )
 
@@ -703,6 +750,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--authorized", action="store_true", help="REQUIRED: you confirm you are authorized to test the target.")
     p.add_argument("--scope", action="append", default=[], metavar="HOST_OR_*.DOMAIN", help="Allowed host(s). Repeatable. Default: target host only. Wildcards like *.lab.example supported.")
     p.add_argument("--max-requests", type=int, default=90, help="Hard request cap (default 90).")
+    p.add_argument("--max-endpoints", type=int, default=7, help="Maximum GET endpoints with query parameters to probe from links/forms (default 7). Raise deliberately for broader coverage.")
     p.add_argument("--timeout", type=float, default=8.0, help="Per-request timeout seconds (default 8).")
     p.add_argument("--out", metavar="PREFIX", help="Write PREFIX.json and PREFIX.md")
     p.add_argument("--model", default=os.environ.get("PWN_ANYTHING_MODEL", DEFAULT_MODEL), help=f"Model for optional hypotheses (default {DEFAULT_MODEL}).")
@@ -727,7 +775,7 @@ def main(argv: Optional[list[str]] = None) -> int:
         print(f"error: target host {parsed.hostname} is outside scope {scope}", file=sys.stderr)
         return 2
     started = time.perf_counter()
-    analyzer = Analyzer(args.target, fetcher)
+    analyzer = Analyzer(args.target, fetcher, max_endpoints=args.max_endpoints)
     try:
         analyzer.run()
     except BudgetExceeded as exc:

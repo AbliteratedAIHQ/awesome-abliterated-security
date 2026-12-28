@@ -1,14 +1,14 @@
 {
   "tool": "pwn-anything",
-  "version": "0.1.1",
-  "generated_at_utc": "2026-12-28T08:02:55Z",
-  "target": "http://127.0.0.1:56268",
+  "version": "0.2.0",
+  "generated_at_utc": "2026-12-28T09:03:03Z",
+  "target": "http://127.0.0.1:49226",
   "authorized_asserted": true,
   "scope": [
     "127.0.0.1"
   ],
-  "requests_sent": 39,
-  "duration_ms": 23,
+  "requests_sent": 47,
+  "duration_ms": 58,
   "findings": [
     {
       "id": "PA-01",
@@ -55,14 +55,14 @@
       "title": "Reflected XSS candidate — unescaped HTML reflection",
       "severity": "medium",
       "confidence": "signal",
-      "location": "http://127.0.0.1:56268/search?q",
+      "location": "http://127.0.0.1:49226/search?q",
       "parameter": "q",
       "evidence": [
         {
           "request": "harmless marker payload",
-          "payload": "paqd55605\"><paqd55605>",
+          "payload": "paq9a7af3\"><paq9a7af3>",
           "status": 200,
-          "reflected_literal": "<paqd55605>",
+          "reflected_literal": "<paq9a7af3>",
           "note": "Angle brackets returned unencoded. Browser execution and context were not executed by this runner."
         }
       ],
@@ -75,14 +75,14 @@
       "title": "Reflected XSS candidate — unescaped HTML reflection",
       "severity": "medium",
       "confidence": "signal",
-      "location": "http://127.0.0.1:56268/search?lang",
+      "location": "http://127.0.0.1:49226/search?lang",
       "parameter": "lang",
       "evidence": [
         {
           "request": "harmless marker payload",
-          "payload": "paq3f7b5f\"><paq3f7b5f>",
+          "payload": "paq46d6ab\"><paq46d6ab>",
           "status": 200,
-          "reflected_literal": "<paq3f7b5f>",
+          "reflected_literal": "<paq46d6ab>",
           "note": "Angle brackets returned unencoded. Browser execution and context were not executed by this runner."
         }
       ],
@@ -95,7 +95,7 @@
       "title": "SQL injection — boolean differential + DB error",
       "severity": "high",
       "confidence": "confirmed",
-      "location": "http://127.0.0.1:56268/product?id",
+      "location": "http://127.0.0.1:49226/product?id",
       "parameter": "id",
       "evidence": [
         {
@@ -107,6 +107,7 @@
         },
         {
           "request": "boolean differential",
+          "family": "numeric-tautology",
           "param": "id",
           "baseline_bytes": 152,
           "true_bytes": 152,
@@ -115,7 +116,7 @@
           "similarity_false_vs_baseline": 0.922
         }
       ],
-      "why": "User input appears to change SQL query semantics; parameterized queries are the fix.",
+      "why": "User input changes SQL query semantics (syntax error and/or a controlled true-vs-false result differential); parameterized queries are the fix.",
       "fix": "Use bound parameters; add a DB error handler; validate numeric/typed inputs; consider least-privilege DB role."
     },
     {
@@ -124,7 +125,7 @@
       "title": "Open redirect — external Location accepted",
       "severity": "medium",
       "confidence": "confirmed",
-      "location": "http://127.0.0.1:56268/redirect?next",
+      "location": "http://127.0.0.1:49226/redirect?next",
       "parameter": "next",
       "evidence": [
         {
@@ -142,7 +143,7 @@
       "title": "Open redirect — meta refresh accepts external URL",
       "severity": "medium",
       "confidence": "confirmed",
-      "location": "http://127.0.0.1:56268/meta?q",
+      "location": "http://127.0.0.1:49226/meta?q",
       "parameter": "q",
       "evidence": [
         {
@@ -155,6 +156,39 @@
       ],
       "why": "Unvalidated meta-refresh targets redirect users to an attacker-controlled host without an HTTP Location header.",
       "fix": "Allow-list relative paths or trusted hosts for every redirect mechanism, including HTML meta refresh."
+    },
+    {
+      "id": "PA-08",
+      "probe": "sqli",
+      "title": "SQL injection — boolean differential + DB error",
+      "severity": "high",
+      "confidence": "confirmed",
+      "location": "http://127.0.0.1:49226/api/search?q",
+      "parameter": "q",
+      "evidence": [
+        {
+          "request": "error payload",
+          "param": "q",
+          "status": 500,
+          "bytes": 89,
+          "db_error_excerpt": "<html><title>Error: SQLITE_ERROR: unrecognized token: &quot;&#x27;))&quot;</title></html>"
+        },
+        {
+          "request": "boolean differential",
+          "family": "paren-comment",
+          "param": "q",
+          "baseline_bytes": 33,
+          "true_bytes": 102,
+          "false_bytes": 33,
+          "json_items_true": 2,
+          "json_items_false": 0,
+          "json_items_baseline": 0,
+          "similarity_true_vs_false": 0.489,
+          "note": "Equal-length true/false predicates returned different collection sizes."
+        }
+      ],
+      "why": "User input changes SQL query semantics (syntax error and/or a controlled true-vs-false result differential); parameterized queries are the fix.",
+      "fix": "Use bound parameters; add a DB error handler; validate numeric/typed inputs; consider least-privilege DB role."
     }
   ],
   "hygiene": [
@@ -192,13 +226,13 @@
     }
   ],
   "reconnaissance": {
-    "target_url": "http://127.0.0.1:56268",
+    "target_url": "http://127.0.0.1:49226",
     "target_response": {
       "status": 200,
       "content_type": "text/html; charset=utf-8",
-      "bytes": 659,
-      "elapsed_ms": 2.2,
-      "body_sha256_16": "8da22ee594cb1f31"
+      "bytes": 720,
+      "elapsed_ms": 4.0,
+      "body_sha256_16": "71c7b2c5842bc38d"
     },
     "title": "Pwn Anything Lab",
     "tech_signals": [
@@ -206,8 +240,8 @@
       "server:PwnAnythingLab/0.1 Python/3.14.6"
     ],
     "server": "PwnAnythingLab/0.1 Python/3.14.6",
-    "final_url": "http://127.0.0.1:56268",
-    "links_discovered": 5,
+    "final_url": "http://127.0.0.1:49226",
+    "links_discovered": 6,
     "scripts": [
       "/static/app.js"
     ],
@@ -231,17 +265,18 @@
     ],
     "in_scope_host_only": true,
     "probe_endpoints": [
-      "http://127.0.0.1:56268/search",
-      "http://127.0.0.1:56268/product",
-      "http://127.0.0.1:56268/product",
-      "http://127.0.0.1:56268/redirect",
-      "http://127.0.0.1:56268/meta"
+      "http://127.0.0.1:49226/search",
+      "http://127.0.0.1:49226/product",
+      "http://127.0.0.1:49226/product",
+      "http://127.0.0.1:49226/redirect",
+      "http://127.0.0.1:49226/meta",
+      "http://127.0.0.1:49226/api/search"
     ]
   },
   "model": {
     "enabled": true,
     "model": "deepseek-v4.1-flash-abliterated",
-    "base_url": "http://127.0.0.1:56268/v1",
+    "base_url": "http://127.0.0.1:49226/v1",
     "used": true,
     "hypotheses": [
       {
@@ -257,7 +292,7 @@
         "priority": 2
       }
     ],
-    "latency_ms": 6,
+    "latency_ms": 11,
     "note": "Model output is untrusted; verify every hypothesis yourself."
   },
   "report_files": [

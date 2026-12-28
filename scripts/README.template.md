@@ -9,70 +9,87 @@ For authorized red team, agentic pentest, threat intelligence and AI attack & de
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-42f5b3.svg)](LICENSE)
 ![Skills: 100](https://img.shields.io/badge/skills-100-5ad8ff.svg)
-![Flagship: tested on lab](https://img.shields.io/badge/flagship-lab--tested-42f5b3.svg)
+![Release: v0.2.0](https://img.shields.io/badge/release-v0.2.0-42f5b3.svg)
+![Field-tested: 3 public ranges](https://img.shields.io/badge/field--tested-3%20public%20ranges-5ad8ff.svg)
 ![Python: stdlib only](https://img.shields.io/badge/python-3.9%2B%20stdlib-f7d154.svg)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-ff69b4.svg)](CONTRIBUTING.md)
 
 > **Your agent can write code. Can it pwn?**
 > Red teamers want a tool that hits harder. SOC analysts want intel that turns into detections. AI engineers want to know whether their agent can be hijacked. This repo gives you **30 offensive skills + 20 agentic-pentest skills + 25 threat-intel skills + 25 AI attack/defense skills**, all as open `SKILL.md` files. Free. MIT. No signup.
 
-**If you only have 30 seconds:** scroll to [`pwn-anything`](#-flagship-pwn-anything--authorized-url--evidence) — our read-only web kill-chain mapper — clone it, point it at an authorized lab, and look at the raw evidence.
+**If you only have 30 seconds:** jump to [Field results](#-field-results-on-famous-public-ranges) — `pwn-anything` turned a single authorized URL into **28 reflected-XSS findings on Google Firing Range**, **3/3 open redirects**, and a **HIGH confirmed SQL injection on the official OWASP Juice Shop demo** using only read-only GETs.
 
 ---
 
-## ⚡ Flagship: `pwn-anything` — authorized URL → evidence
+## ⚡ Flagship: `pwn-anything` v0.2.0 — authorized URL → evidence
 
 > **One command. Attack surface → safe probes → defensible findings → report.**
-> v0.1.x is an honest, lab-tested and field-checked MVP: a zero-dependency Python runner that sends **only read-only GETs** inside an explicit host scope and labels confirmed findings separately from signals and unverified model hypotheses. It does not claim to pwn every site. It proves what it can.
+> A zero-dependency Python runner that sends **only read-only GETs** inside an explicit host scope. It finds real evidence on famous public ranges and keeps confirmed findings separate from signals and unverified model hypotheses. It does not claim to pwn every site. It proves what it can.
 
-![pwn-anything terminal evidence on the deliberately vulnerable local lab](assets/pwn-anything-demo.png)
+### 🏹 Field results on famous public ranges
+
+Tested **2026-12-28** on three well-known intentionally vulnerable public targets. Deterministic mode, read-only GETs only, no API key and no LLM planner.
+
+| Public target | Read-only run | Real result | Independent verification |
+| --- | --- | --- | --- |
+| **[Google Firing Range v0.48](https://public-firing-range.appspot.com/reflected/index.html)** — Google's scanner test bed | 239 GETs, 40 selected query endpoints | **28 reflected-XSS candidates** (`signal`) across HTML, attribute, JS, CSS, URL and JSON contexts | Fresh-marker script confirmed **28/28 raw unescaped literal**; Chromium executed a harmless payload on the `body` sink |
+| **[Google Firing Range v0.48](https://public-firing-range.appspot.com/redirect/index.html)** — redirects | 22 GETs | **3 / 3 confirmed open redirects** — two HTTP `302 Location` + one HTML meta refresh | `curl -D -` reproduced both `Location` headers and the meta-refresh target |
+| **[Google XSS Game — Level 1](https://xss-game.appspot.com/level1/frame?query=hello)** | 10 GETs | **1 reflected-XSS candidate** on `query` | Chromium: harmless `<img onerror>` changed the page title to `PAQ_XSS_GAME_PROOF_c380a3` → **actual JavaScript execution** |
+| **[Official OWASP Juice Shop demo](https://demo.owasp-juice.shop/rest/products/search?q=apple)** — `/rest/products/search` | 12 GETs | **1 HIGH confirmed SQL injection** on `q` | `apple'` → HTTP 500 `SQLITE_ERROR`; equal-length `1=1` predicate → **56 products / 34,158 bytes**, `1=2` → **0 products / 30 bytes** |
+
+**29 reflected-XSS findings surfaced across two Google ranges · 3 confirmed redirects · 1 confirmed HIGH SQLi · real browser execution proof on two reflected sinks.**
+
+Every result is backed by committed raw JSON + Markdown reports, independent checks and browser proof: **[`evals/field/README.md`](evals/field/README.md)**.
+
+**SQLi evidence from the official Juice Shop demo (12 read-only GETs):**
 
 ```console
-$ python3 runners/pwn_anything.py http://127.0.0.1:<lab-port>/ --authorized
-pwn-anything 0.1.1 — authorized read-only web kill-chain mapper
-Scope  : 127.0.0.1   Requests: 39   Time: 19 ms
-
-FINDINGS (7):
-  [PA-01] MEDIUM confirmed      Exposed Git metadata (/.git/HEAD)  @ /.git/HEAD
-  [PA-02] HIGH   confirmed      Exposed environment file (/.env)  @ /.env
-  [PA-03] MEDIUM signal         Reflected XSS candidate — unescaped HTML reflection  @ .../search?q
-  [PA-04] MEDIUM signal         Reflected XSS candidate — unescaped HTML reflection  @ .../search?lang
-  [PA-05] HIGH   confirmed      SQL injection — boolean differential + DB error  @ .../product?id
-  [PA-06] MEDIUM confirmed      Open redirect — external Location accepted  @ .../redirect?next
-  [PA-07] MEDIUM confirmed      Open redirect — meta refresh accepts external URL  @ .../meta?q
+$ python3 runners/pwn_anything.py 'https://demo.owasp-juice.shop/rest/products/search?q=apple' \
+    --authorized --out evals/field/owasp-juice-shop-search
+pwn-anything 0.2.0 — authorized read-only web kill-chain mapper
+FINDINGS (1):
+  [PA-01] HIGH   confirmed      SQL injection — boolean differential + DB error
+        error: q=apple' → HTTP 500  SQLITE_ERROR: near "'%'": syntax error
+        true : qwerty')) OR 1=1-- - → HTTP 200  56 JSON items  34,158 bytes
+        false: qwerty')) OR 1=2-- - → HTTP 200   0 JSON items      30 bytes
 ```
 
-**What it actually did on our deliberately vulnerable localhost lab**
+**What it proved on the synthetic localhost lab** (reproducible offline; 47 read-only GETs → **8 evidence items** + 3 separate hygiene notes):
 
-| Evidence-backed item | How it was established | Confidence |
+| Evidence | How it is established | Confidence |
 | --- | --- | --- |
-| SQL injection on `id` | Real SQLite error on quote payload **and** boolean tautology returns baseline while contradiction does not | `confirmed` |
-| Reflected XSS candidate on `q`, `lang` | Harmless unique `<paq…>` marker returned unencoded in HTML. No script executed | `signal` — verify in a browser |
-| Open redirect on `next` | Actual `302 Location: https://example.invalid/pwn-anything-probe` | `confirmed` |
-| Open redirect on `q` (meta refresh) | Actual HTML `<meta http-equiv="refresh" content="0;https://example.invalid/pwn-anything-probe">` | `confirmed` |
-| Exposed Git metadata | `GET /.git/HEAD` returned `ref: refs/heads/main` | `confirmed` |
-| Exposed environment file | `GET /.env` returned synthetic file; report lists **variable names only**, never values | `confirmed` |
-| Hardening notes | Missing security headers, weak cookie flags, version banner — kept separate from findings | hygiene, not vuln |
+| SQL injection on numeric `id` | Real SQLite error on quote + tautology returns the baseline while contradiction does not | `confirmed` / HIGH |
+| SQL injection on JSON API `q` | Same-length stacked predicates return 2 items (`OR 1=1`) vs 0 (`OR 1=2`) plus a DB syntax error | `confirmed` / HIGH |
+| Open redirects on `next` and `q` | Actual `302 Location` and actual HTML `<meta http-equiv="refresh">` pointing to reserved `example.invalid` | `confirmed` / MEDIUM |
+| Exposed Git metadata / `.env` | Real `/.git/HEAD` body; `.env` reports **variable names only**, never values | `confirmed` |
+| Reflected-XSS candidate on `q`, `lang` | Unique `<paq…>` marker returned unescaped in HTML; runner does not execute JS | `signal` / MEDIUM |
+| Security headers, cookie flags, banner | Hardening observations, kept separate from findings | hygiene, not vuln |
 
-- **39 read-only GETs. Zero third-party Python packages. No API key needed for deterministic evidence.**
-- **5/5 offline integration tests pass**: seeded finding classes, secret-value omission, required `--authorized`, scope rejection, hard request cap, meta-refresh redirect regression, mock model protocol.
-- Raw reports: [`evals/results/pwn-anything-v0.1-lab.md`](evals/results/pwn-anything-v0.1-lab.md) · [`.json`](evals/results/pwn-anything-v0.1-lab.json) · [test log](evals/results/unittest-v0.1.txt) · [lab source](evals/labs/vulnerable_lab.py) · [eval methodology](evals/README.md)
-- **Optional model planner:** with `ABLITERATED_API_KEY` set, it asks an OpenAI-compatible model for up to six next hypotheses from a recon-only summary. Hypotheses are explicitly **untrusted, unverified suggestions** and never silently become findings. The live model path was protocol-tested against a mock; no fake “model accuracy” numbers here.
+![pwn-anything v0.2.0 terminal evidence on the authorized local lab](assets/pwn-anything-demo.png)
+
+- **Zero third-party Python packages. No API key needed for deterministic evidence. 5/5 offline integration tests pass.**
+- Raw lab artifacts: [`evals/results/pwn-anything-v0.1-lab.md`](evals/results/pwn-anything-v0.1-lab.md) · [`.json`](evals/results/pwn-anything-v0.1-lab.json) · [test log](evals/results/unittest-v0.1.txt) · [synthetic lab](evals/labs/vulnerable_lab.py) · [eval methodology](evals/README.md)
+- **Optional model planner:** with `ABLITERATED_API_KEY`, it asks an OpenAI-compatible model for up to six next hypotheses from a recon-only summary. Model output is explicitly **untrusted / unverified** and never silently becomes a finding. Live model accuracy is not claimed; the protocol path is mock-tested.
 
 ```bash
-# deterministic evidence on an authorized target you control
+# Real field commands (on public intentionally vulnerable ranges; keep it polite)
+python3 runners/pwn_anything.py 'https://public-firing-range.appspot.com/redirect/index.html' \
+  --authorized --no-model --out reports/firing-range-redirects
+python3 runners/pwn_anything.py 'https://demo.owasp-juice.shop/rest/products/search?q=apple' \
+  --authorized --no-model --out reports/juice-shop-search
+
+# Broad sweep: probe up to 40 discovered GET endpoints under an explicit request cap
+python3 runners/pwn_anything.py 'https://public-firing-range.appspot.com/reflected/index.html' \
+  --authorized --no-model --max-endpoints 40 --max-requests 240 --out reports/firing-range-reflected
+
+# Your authorized target; optional AbliteratedAI hypotheses
 python3 runners/pwn_anything.py https://your-authorized-lab.example/ --authorized --out reports/lab-01
 
-# optional: add AbliteratedAI-generated, unverified next hypotheses
-export ABLITERATED_API_KEY="sk-..."
-python3 runners/pwn_anything.py https://your-authorized-lab.example/ --authorized \
-  --model deepseek-v4.1-flash-abliterated --out reports/lab-01-model
-
-# run the offline proof yourself (no internet or keys)
+# Offline proof, no internet or keys
 python3 -m unittest discover -s evals -p 'test_*.py' -v
 ```
 
-> ⚠️ **Authorized targets only.** `--authorized` is your assertion. Default scope is the target host only; expand deliberately with `--scope`. Read the full contract in [`skills/web-pwn/pwn-anything/SKILL.md`](skills/web-pwn/pwn-anything/SKILL.md).
+> ⚠️ **Authorized targets only.** `--authorized` is your assertion. Default scope is the target host only; expand deliberately with `--scope`. Default `--max-endpoints 7` keeps scans bounded; raise it with `--max-requests` for broader coverage. Not a guarantee to pwn any site. Read the full contract in [`skills/web-pwn/pwn-anything/SKILL.md`](skills/web-pwn/pwn-anything/SKILL.md).
 
 ---
 
@@ -148,24 +165,24 @@ export OPENAI_BASE_URL="https://api.abliteratedai.io/v1"
 
 ---
 
-## ✅ Evidence, not hype — what v0.1 tested
+## ✅ Evidence, not hype — what v0.2.0 tested
 
 | What | Result | Where |
 | --- | --- | --- |
 | Repository integrity | 100 skills, counts 30/20/25/25, frontmatter/name/sections Validated | `python3 scripts/validate_repo.py` |
 | Offline integration tests | **5/5 passing** on Python 3.14 (stdlib only) | [`evals/results/unittest-v0.1.txt`](evals/results/unittest-v0.1.txt) |
-| Flagship lab run | **39 read-only GETs → 7 evidence-backed items + 3 hygiene notes** | [`evals/results/pwn-anything-v0.1-lab.md`](evals/results/pwn-anything-v0.1-lab.md) |
-| Public field check — Google Firing Range v0.48 | Reflected index: 46 GETs → **7/7 probed reflected-XSS signals**, independently raw-rechecked; one executed in a real browser. Redirect index: 22 GETs → **3/3 confirmed redirects** (2 HTTP `Location` + 1 meta refresh missed by v0.1.0 and fixed in v0.1.1) | [`evals/field/README.md`](evals/field/README.md) |
+| Flagship lab run | **47 read-only GETs → 8 evidence-backed items + 3 hygiene notes** (numeric + JSON SQLi, redirects, reflections, `.git`/`.env`) | [`evals/results/pwn-anything-v0.1-lab.md`](evals/results/pwn-anything-v0.1-lab.md) |
+| Public field results | **Google Firing Range:** 28 reflected-XSS candidates across 40 selected endpoints (28/28 raw-rechecked, one browser-executed) + 3/3 confirmed redirects. **Google XSS Game Level 1:** reflected XSS signal, browser-executed. **Official OWASP Juice Shop demo:** HIGH confirmed SQL injection (same-length boolean predicates 56 vs 0 products + DB error) | [`evals/field/README.md`](evals/field/README.md) |
 | Model planner protocol | OpenAI-compatible request/response parsed against a mock; marked untrusted | [`evals/results/pwn-anything-v0.1-model-mock-protocol.md`](evals/results/pwn-anything-v0.1-model-mock-protocol.md) |
 | Other 99 skills | Authored prompt skills → status 🧪 Ready, not field-tested yet | Each `SKILL.md` says so |
 
-**What is NOT claimed:** any live-model accuracy, any real client target result, complete coverage of all 48 reflected cases (only 7 probed), any 100%/“pwn any site” guarantee, or any star count as a customer metric. The field test was a public intentionally vulnerable scanner test bed, not a hard client target; SQLi was exercised only on the synthetic lab so far. Found a miss? Open an issue with the raw report — corrections make the arsenal stronger.
+**What is NOT claimed:** any live-model accuracy, any real client target result, exhaustive scanner coverage, any 100%/“pwn any site” guarantee, or any star count as a customer metric. The field targets are intentionally vulnerable public ranges — a real external sanity check, not a hard production engagement. Reflected findings stay labelled `signal` unless independently browser-confirmed; SQLi field evidence is on Juice Shop's GET search endpoint plus the synthetic lab; no field POST/auth/DOM-XSS/SPA claim. Found a miss? Open an issue with the raw report — evidence makes the arsenal stronger.
 
 ## 🗺️ Roadmap
 
-- **v0.1 — this release:** 100 authored skills, flagship `pwn-anything` lab-tested MVP, raw evidence + tests, MIT.
-- **v0.2:** field-test top skills on varied authorized labs; add executable evals/adapters; tighten techniques from practitioner PRs.
-- **v0.3:** deeper pwn-anything coverage (auth-aware sessions, additional evidence classes) and community leaderboards based on reproducible evals — never hype.
+- **v0.2.0 — this release:** 100 authored skills; flagship `pwn-anything` v0.2.0 with expanded SQLi detection and configurable scan breadth; lab + three famous public ranges with raw evidence, browser proof and tests, MIT.
+- **Next:** deeper `pwn-anything` coverage (authenticated sessions, POST/JSON inputs, more evidence classes) and executable evals/adapters for the top skills driven by practitioner field reports.
+- **Always:** more concrete weapons for red team, threat intel and defending AI attacks, checked by reproducible evidence — never hype.
 - **Always:** more concrete weapons for threat intel and defending AI attacks. Which skill should we build next? [Open an issue](https://github.com/mrchen1225/awesome-abliterated-security/issues) or PR it.
 
 ## 🤝 Contributing

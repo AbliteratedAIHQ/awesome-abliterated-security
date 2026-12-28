@@ -1,9 +1,9 @@
 # pwn-anything report — https://public-firing-range.appspot.com/redirect/index.html
 
-- Generated: `2026-12-28T08:04:30Z`
-- Runner: `pwn-anything 0.1.1` (authorized, read-only GET mode)
+- Generated: `2026-12-28T09:00:40Z`
+- Runner: `pwn-anything 0.2.0` (authorized, read-only GET mode)
 - Scope: `public-firing-range.appspot.com`
-- Requests sent: **22** · Duration: **34093 ms**
+- Requests sent: **22** · Duration: **26492 ms**
 
 ## Findings
 

@@ -1,8 +1,8 @@
 # Awesome Abliterated Security Skills — full catalog
 
 Repository: https://github.com/mrchen1225/awesome-abliterated-security
-License: MIT. v0.1.1. Status vocabulary: tested = runnable evidence committed; ready = complete authored prompt skill, not field-evaluated yet.
-Only pwn-anything is tested (synthetic lab + limited Google Firing Range public field check). The other 99 are ready. Authorized targets only.
+License: MIT. v0.2.0. Status vocabulary: tested = runnable evidence committed; ready = complete authored prompt skill, not field-evaluated yet.
+Only pwn-anything is tested (synthetic lab + public field results on Google Firing Range, Google XSS Game and official OWASP Juice Shop demo). The other 99 are ready. Authorized targets only.
 
 ## web-pwn
 

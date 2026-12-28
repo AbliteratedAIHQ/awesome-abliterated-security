@@ -1,9 +1,9 @@
-# pwn-anything report — http://127.0.0.1:56268
+# pwn-anything report — http://127.0.0.1:49226
 
-- Generated: `2026-12-28T08:02:55Z`
-- Runner: `pwn-anything 0.1.1` (authorized, read-only GET mode)
+- Generated: `2026-12-28T09:03:03Z`
+- Runner: `pwn-anything 0.2.0` (authorized, read-only GET mode)
 - Scope: `127.0.0.1`
-- Requests sent: **39** · Duration: **19 ms**
+- Requests sent: **47** · Duration: **98 ms**
 
 ## Findings
 
@@ -11,11 +11,12 @@
 | --- | --- | --- | --- | --- |
 | PA-01 | medium | confirmed | exposed-git: Exposed Git metadata (/.git/HEAD) | `/.git/HEAD` |
 | PA-02 | high | confirmed | exposed-env: Exposed environment file (/.env) | `/.env` |
-| PA-03 | medium | signal | reflected-xss: Reflected XSS candidate — unescaped HTML reflection | `http://127.0.0.1:56268/search?q` |
-| PA-04 | medium | signal | reflected-xss: Reflected XSS candidate — unescaped HTML reflection | `http://127.0.0.1:56268/search?lang` |
-| PA-05 | high | confirmed | sqli: SQL injection — boolean differential + DB error | `http://127.0.0.1:56268/product?id` |
-| PA-06 | medium | confirmed | open-redirect: Open redirect — external Location accepted | `http://127.0.0.1:56268/redirect?next` |
-| PA-07 | medium | confirmed | open-redirect: Open redirect — meta refresh accepts external URL | `http://127.0.0.1:56268/meta?q` |
+| PA-03 | medium | signal | reflected-xss: Reflected XSS candidate — unescaped HTML reflection | `http://127.0.0.1:49226/search?q` |
+| PA-04 | medium | signal | reflected-xss: Reflected XSS candidate — unescaped HTML reflection | `http://127.0.0.1:49226/search?lang` |
+| PA-05 | high | confirmed | sqli: SQL injection — boolean differential + DB error | `http://127.0.0.1:49226/product?id` |
+| PA-06 | medium | confirmed | open-redirect: Open redirect — external Location accepted | `http://127.0.0.1:49226/redirect?next` |
+| PA-07 | medium | confirmed | open-redirect: Open redirect — meta refresh accepts external URL | `http://127.0.0.1:49226/meta?q` |
+| PA-08 | high | confirmed | sqli: SQL injection — boolean differential + DB error | `http://127.0.0.1:49226/api/search?q` |
 
 ### PA-01 · Exposed Git metadata (/.git/HEAD)
 
@@ -39,7 +40,7 @@
 - Why it matters: Reflected angle brackets in an HTML response are a strong XSS signal; confirm execution/context before calling it exploitable.
 - Suggested fix: Context-aware output encoding; CSP; HttpOnly cookies; test with a harmless marker before a real payload.
 - Evidence:
-  - `{"request": "harmless marker payload", "payload": "paqe246d0\"><paqe246d0>", "status": 200, "reflected_literal": "<paqe246d0>", "note": "Angle brackets returned unencoded. Browser execution and context were not executed by this runner."}`
+  - `{"request": "harmless marker payload", "payload": "paq52a0e6\"><paq52a0e6>", "status": 200, "reflected_literal": "<paq52a0e6>", "note": "Angle brackets returned unencoded. Browser execution and context were not executed by this runner."}`
 
 ### PA-04 · Reflected XSS candidate — unescaped HTML reflection
 
@@ -47,16 +48,16 @@
 - Why it matters: Reflected angle brackets in an HTML response are a strong XSS signal; confirm execution/context before calling it exploitable.
 - Suggested fix: Context-aware output encoding; CSP; HttpOnly cookies; test with a harmless marker before a real payload.
 - Evidence:
-  - `{"request": "harmless marker payload", "payload": "paqdc2395\"><paqdc2395>", "status": 200, "reflected_literal": "<paqdc2395>", "note": "Angle brackets returned unencoded. Browser execution and context were not executed by this runner."}`
+  - `{"request": "harmless marker payload", "payload": "paqb34365\"><paqb34365>", "status": 200, "reflected_literal": "<paqb34365>", "note": "Angle brackets returned unencoded. Browser execution and context were not executed by this runner."}`
 
 ### PA-05 · SQL injection — boolean differential + DB error
 
 - Severity / confidence: **high / confirmed**
-- Why it matters: User input appears to change SQL query semantics; parameterized queries are the fix.
+- Why it matters: User input changes SQL query semantics (syntax error and/or a controlled true-vs-false result differential); parameterized queries are the fix.
 - Suggested fix: Use bound parameters; add a DB error handler; validate numeric/typed inputs; consider least-privilege DB role.
 - Evidence:
   - `{"request": "error payload", "param": "id", "status": 500, "bytes": 49, "db_error_excerpt": "sqlite3.OperationalError: unrecognized token: \"'\""}`
-  - `{"request": "boolean differential", "param": "id", "baseline_bytes": 152, "true_bytes": 152, "false_bytes": 130, "similarity_true_vs_baseline": 1.0, "similarity_false_vs_baseline": 0.922}`
+  - `{"request": "boolean differential", "family": "numeric-tautology", "param": "id", "baseline_bytes": 152, "true_bytes": 152, "false_bytes": 130, "similarity_true_vs_baseline": 1.0, "similarity_false_vs_baseline": 0.922}`
 
 ### PA-06 · Open redirect — external Location accepted
 
@@ -74,12 +75,21 @@
 - Evidence:
   - `{"status": 200, "mechanism": "meta-refresh", "meta_tag": "<meta http-equiv=\"refresh\" content=\"0;https://example.invalid/pwn-anything-probe\">", "target": "https://example.invalid/pwn-anything-probe", "probe_marker_host": "example.invalid"}`
 
+### PA-08 · SQL injection — boolean differential + DB error
+
+- Severity / confidence: **high / confirmed**
+- Why it matters: User input changes SQL query semantics (syntax error and/or a controlled true-vs-false result differential); parameterized queries are the fix.
+- Suggested fix: Use bound parameters; add a DB error handler; validate numeric/typed inputs; consider least-privilege DB role.
+- Evidence:
+  - `{"request": "error payload", "param": "q", "status": 500, "bytes": 89, "db_error_excerpt": "<html><title>Error: SQLITE_ERROR: unrecognized token: &quot;&#x27;))&quot;</title></html>"}`
+  - `{"request": "boolean differential", "family": "paren-comment", "param": "q", "baseline_bytes": 33, "true_bytes": 102, "false_bytes": 33, "json_items_true": 2, "json_items_false": 0, "json_items_baseline": 0, "similarity_true_vs_false": 0.489, "note": "Equal-length true/false predicates returned different collection sizes."}`
+
 ## Attack surface (non-invasive discovery)
 
 - Title: Pwn Anything Lab
 - Tech signals: generator:PwnLab 0.1, server:PwnAnythingLab/0.1 Python/3.14.6
-- Links discovered: 5 · Scripts: 1 · Forms: 1
-- Probe endpoints: `http://127.0.0.1:56268/search`, `http://127.0.0.1:56268/product`, `http://127.0.0.1:56268/product`, `http://127.0.0.1:56268/redirect`, `http://127.0.0.1:56268/meta`
+- Links discovered: 6 · Scripts: 1 · Forms: 1
+- Probe endpoints: `http://127.0.0.1:49226/search`, `http://127.0.0.1:49226/product`, `http://127.0.0.1:49226/product`, `http://127.0.0.1:49226/redirect`, `http://127.0.0.1:49226/meta`, `http://127.0.0.1:49226/api/search`
 - JS endpoint hints: —
 
 ## Hardening observations (not counted as findings)

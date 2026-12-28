@@ -1,0 +1,93 @@
+{
+  "tool": "pwn-anything",
+  "version": "0.2.0",
+  "generated_at_utc": "2026-12-28T09:02:03Z",
+  "target": "https://xss-game.appspot.com/level1/frame?query=hello",
+  "authorized_asserted": true,
+  "scope": [
+    "xss-game.appspot.com"
+  ],
+  "requests_sent": 10,
+  "duration_ms": 14236,
+  "findings": [
+    {
+      "id": "PA-01",
+      "probe": "reflected-xss",
+      "title": "Reflected XSS candidate — unescaped HTML reflection",
+      "severity": "medium",
+      "confidence": "signal",
+      "location": "https://xss-game.appspot.com/level1/frame?query",
+      "parameter": "query",
+      "evidence": [
+        {
+          "request": "harmless marker payload",
+          "payload": "paq4f4f1b\"><paq4f4f1b>",
+          "status": 200,
+          "reflected_literal": "<paq4f4f1b>",
+          "note": "Angle brackets returned unencoded. Browser execution and context were not executed by this runner."
+        }
+      ],
+      "why": "Reflected angle brackets in an HTML response are a strong XSS signal; confirm execution/context before calling it exploitable.",
+      "fix": "Context-aware output encoding; CSP; HttpOnly cookies; test with a harmless marker before a real payload."
+    }
+  ],
+  "hygiene": [
+    {
+      "check": "missing response headers",
+      "detail": [
+        "content-security-policy",
+        "strict-transport-security",
+        "x-content-type-options",
+        "referrer-policy",
+        "permissions-policy"
+      ],
+      "note": "Hardening observation, not a vulnerability by itself."
+    },
+    {
+      "check": "banner disclosure",
+      "detail": {
+        "server": "Google Frontend"
+      },
+      "note": "Reduce version banners where operationally practical."
+    }
+  ],
+  "reconnaissance": {
+    "target_url": "https://xss-game.appspot.com/level1/frame?query=hello",
+    "target_response": {
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 401,
+      "elapsed_ms": 862.0,
+      "body_sha256_16": "d6cf0580d98539c8"
+    },
+    "title": "",
+    "tech_signals": [
+      "server:Google Frontend"
+    ],
+    "server": "Google Frontend",
+    "final_url": "https://xss-game.appspot.com/level1/frame?query=hello",
+    "links_discovered": 1,
+    "scripts": [
+      "/static/game-frame.js"
+    ],
+    "forms": [],
+    "js_endpoints": [],
+    "robots": {
+      "status": 500,
+      "bytes": 228
+    },
+    "sitemap_hints": [],
+    "in_scope_host_only": true,
+    "probe_endpoints": [
+      "https://xss-game.appspot.com/level1/frame"
+    ]
+  },
+  "model": {
+    "enabled": false,
+    "note": "disabled with --no-model"
+  },
+  "report_files": [
+    "evals/field/google-xss-game-level1.json",
+    "evals/field/google-xss-game-level1.md"
+  ]
+}

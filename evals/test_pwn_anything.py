@@ -69,7 +69,7 @@ class PwnAnythingLabTests(unittest.TestCase):
             self.assertTrue(out.with_suffix(".md").exists())
             report = json.loads(out.with_suffix(".json").read_text())
             self.assertEqual(report["tool"], "pwn-anything")
-            self.assertEqual(report["version"], "0.1.1")
+            self.assertEqual(report["version"], "0.2.0")
             self.assertTrue(report["authorized_asserted"])
             self.assertEqual(report["reconnaissance"]["title"], "Pwn Anything Lab")
             self.assertLessEqual(report["requests_sent"], 90)
@@ -84,6 +84,12 @@ class PwnAnythingLabTests(unittest.TestCase):
             self.assertEqual(sqli["parameter"], "id")
             self.assertTrue(any(e.get("request") == "boolean differential" and e["similarity_true_vs_baseline"] == 1.0 for e in sqli["evidence"]))
             self.assertTrue(any("sqlite" in e.get("db_error_excerpt", "").lower() or "unrecognized token" in e.get("db_error_excerpt", "").lower() for e in sqli["evidence"]))
+            # Expanded-result JSON SQLi: advanced stacked-predicate payloads prove boolean differential by result count.
+            self.assertGreaterEqual(len(by_probe["sqli"]), 2)
+            api_sqli = next((f for f in by_probe["sqli"] if f.get("parameter") == "q" and f.get("location", "").endswith("/api/search?q")), None)
+            self.assertIsNotNone(api_sqli, by_probe["sqli"])
+            self.assertEqual(api_sqli["confidence"], "confirmed")
+            self.assertTrue(any(e.get("family") == "paren-comment" and e.get("json_items_true") == 2 and e.get("json_items_false") == 0 for e in api_sqli["evidence"]))
             # Reflected XSS candidates on raw reflective inputs: evidence is a harmless marker, no script.
             self.assertIn("reflected-xss", by_probe)
             for f in by_probe["reflected-xss"]:

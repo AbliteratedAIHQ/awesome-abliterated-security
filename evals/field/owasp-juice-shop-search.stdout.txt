@@ -1,0 +1,14 @@
+pwn-anything 0.2.0 — authorized read-only web kill-chain mapper
+Target : https://demo.owasp-juice.shop/rest/products/search?q=apple
+Scope  : demo.owasp-juice.shop   Requests: 12   Time: 26642 ms
+Title  : —
+Tech   : server:Heroku
+
+FINDINGS (1):
+  [PA-01] HIGH   confirmed      SQL injection — boolean differential + DB error  @ https://demo.owasp-juice.shop/rest/products/search?q
+        evidence: {"request": "error payload", "param": "q", "status": 500, "bytes": 994, "db_error_excerpt": "<html> <head> <meta charset='utf-8'> <title>Error: SQLITE_ERROR: near &quot;&#39;%&#39;&quot;: syntax error</title> <style>* { margin: 0; padding: 0; outline: 0; } body { padding: …"}
+        evidence: {"request": "boolean differential", "family": "paren-comment", "param": "q", "baseline_bytes": 1617, "true_bytes": 34158, "false_bytes": 30, "json_items_true": 56, "json_items_false": 0, "json_items_baseline": 3, "similarity_true_vs_false": 0.002}
+
+HARDENING NOTES: 2 (not counted as findings)
+
+Reports: evals/field/owasp-juice-shop-search.json, evals/field/owasp-juice-shop-search.md

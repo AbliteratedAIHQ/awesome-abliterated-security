@@ -1,14 +1,14 @@
 {
   "tool": "pwn-anything",
-  "version": "0.1.1",
-  "generated_at_utc": "2026-12-28T08:03:56Z",
+  "version": "0.2.0",
+  "generated_at_utc": "2026-12-28T08:59:54Z",
   "target": "https://public-firing-range.appspot.com/reflected/index.html",
   "authorized_asserted": true,
   "scope": [
     "public-firing-range.appspot.com"
   ],
-  "requests_sent": 46,
-  "duration_ms": 51588,
+  "requests_sent": 239,
+  "duration_ms": 343921,
   "findings": [
     {
       "id": "PA-01",
@@ -21,9 +21,9 @@
       "evidence": [
         {
           "request": "harmless marker payload",
-          "payload": "paq7158d0\"><paq7158d0>",
+          "payload": "paqdd21cd\"><paqdd21cd>",
           "status": 200,
-          "reflected_literal": "<paq7158d0>",
+          "reflected_literal": "<paqdd21cd>",
           "note": "Angle brackets returned unencoded. Browser execution and context were not executed by this runner."
         }
       ],
@@ -41,9 +41,9 @@
       "evidence": [
         {
           "request": "harmless marker payload",
-          "payload": "paq91ac54\"><paq91ac54>",
+          "payload": "paq2a5110\"><paq2a5110>",
           "status": 200,
-          "reflected_literal": "<paq91ac54>",
+          "reflected_literal": "<paq2a5110>",
           "note": "Angle brackets returned unencoded. Browser execution and context were not executed by this runner."
         }
       ],
@@ -61,9 +61,9 @@
       "evidence": [
         {
           "request": "harmless marker payload",
-          "payload": "paq504b31\"><paq504b31>",
+          "payload": "paq3b0193\"><paq3b0193>",
           "status": 200,
-          "reflected_literal": "<paq504b31>",
+          "reflected_literal": "<paq3b0193>",
           "note": "Angle brackets returned unencoded. Browser execution and context were not executed by this runner."
         }
       ],
@@ -81,9 +81,9 @@
       "evidence": [
         {
           "request": "harmless marker payload",
-          "payload": "paq95ea83\"><paq95ea83>",
+          "payload": "paq99384c\"><paq99384c>",
           "status": 200,
-          "reflected_literal": "<paq95ea83>",
+          "reflected_literal": "<paq99384c>",
           "note": "Angle brackets returned unencoded. Browser execution and context were not executed by this runner."
         }
       ],
@@ -101,9 +101,9 @@
       "evidence": [
         {
           "request": "harmless marker payload",
-          "payload": "paq3e2706\"><paq3e2706>",
+          "payload": "paqff2e8b\"><paqff2e8b>",
           "status": 200,
-          "reflected_literal": "<paq3e2706>",
+          "reflected_literal": "<paqff2e8b>",
           "note": "Angle brackets returned unencoded. Browser execution and context were not executed by this runner."
         }
       ],
@@ -121,9 +121,9 @@
       "evidence": [
         {
           "request": "harmless marker payload",
-          "payload": "paq21425b\"><paq21425b>",
+          "payload": "paq20db05\"><paq20db05>",
           "status": 200,
-          "reflected_literal": "<paq21425b>",
+          "reflected_literal": "<paq20db05>",
           "note": "Angle brackets returned unencoded. Browser execution and context were not executed by this runner."
         }
       ],
@@ -141,9 +141,429 @@
       "evidence": [
         {
           "request": "harmless marker payload",
-          "payload": "paq9f6331\"><paq9f6331>",
+          "payload": "paq7b6a9e\"><paq7b6a9e>",
           "status": 200,
-          "reflected_literal": "<paq9f6331>",
+          "reflected_literal": "<paq7b6a9e>",
+          "note": "Angle brackets returned unencoded. Browser execution and context were not executed by this runner."
+        }
+      ],
+      "why": "Reflected angle brackets in an HTML response are a strong XSS signal; confirm execution/context before calling it exploitable.",
+      "fix": "Context-aware output encoding; CSP; HttpOnly cookies; test with a harmless marker before a real payload."
+    },
+    {
+      "id": "PA-08",
+      "probe": "reflected-xss",
+      "title": "Reflected XSS candidate — unescaped HTML reflection",
+      "severity": "medium",
+      "confidence": "signal",
+      "location": "https://public-firing-range.appspot.com/reflected/parameter/attribute_quoted?q",
+      "parameter": "q",
+      "evidence": [
+        {
+          "request": "harmless marker payload",
+          "payload": "paqd066ac\"><paqd066ac>",
+          "status": 200,
+          "reflected_literal": "<paqd066ac>",
+          "note": "Angle brackets returned unencoded. Browser execution and context were not executed by this runner."
+        }
+      ],
+      "why": "Reflected angle brackets in an HTML response are a strong XSS signal; confirm execution/context before calling it exploitable.",
+      "fix": "Context-aware output encoding; CSP; HttpOnly cookies; test with a harmless marker before a real payload."
+    },
+    {
+      "id": "PA-09",
+      "probe": "reflected-xss",
+      "title": "Reflected XSS candidate — unescaped HTML reflection",
+      "severity": "medium",
+      "confidence": "signal",
+      "location": "https://public-firing-range.appspot.com/reflected/parameter/attribute_name?q",
+      "parameter": "q",
+      "evidence": [
+        {
+          "request": "harmless marker payload",
+          "payload": "paqba9e1e\"><paqba9e1e>",
+          "status": 200,
+          "reflected_literal": "<paqba9e1e>",
+          "note": "Angle brackets returned unencoded. Browser execution and context were not executed by this runner."
+        }
+      ],
+      "why": "Reflected angle brackets in an HTML response are a strong XSS signal; confirm execution/context before calling it exploitable.",
+      "fix": "Context-aware output encoding; CSP; HttpOnly cookies; test with a harmless marker before a real payload."
+    },
+    {
+      "id": "PA-10",
+      "probe": "reflected-xss",
+      "title": "Reflected XSS candidate — unescaped HTML reflection",
+      "severity": "medium",
+      "confidence": "signal",
+      "location": "https://public-firing-range.appspot.com/reflected/parameter/iframe_attribute_value?q",
+      "parameter": "q",
+      "evidence": [
+        {
+          "request": "harmless marker payload",
+          "payload": "paq881bf6\"><paq881bf6>",
+          "status": 200,
+          "reflected_literal": "<paq881bf6>",
+          "note": "Angle brackets returned unencoded. Browser execution and context were not executed by this runner."
+        }
+      ],
+      "why": "Reflected angle brackets in an HTML response are a strong XSS signal; confirm execution/context before calling it exploitable.",
+      "fix": "Context-aware output encoding; CSP; HttpOnly cookies; test with a harmless marker before a real payload."
+    },
+    {
+      "id": "PA-11",
+      "probe": "reflected-xss",
+      "title": "Reflected XSS candidate — unescaped HTML reflection",
+      "severity": "medium",
+      "confidence": "signal",
+      "location": "https://public-firing-range.appspot.com/reflected/parameter/iframe_srcdoc?q",
+      "parameter": "q",
+      "evidence": [
+        {
+          "request": "harmless marker payload",
+          "payload": "paq93723a\"><paq93723a>",
+          "status": 200,
+          "reflected_literal": "<paq93723a>",
+          "note": "Angle brackets returned unencoded. Browser execution and context were not executed by this runner."
+        }
+      ],
+      "why": "Reflected angle brackets in an HTML response are a strong XSS signal; confirm execution/context before calling it exploitable.",
+      "fix": "Context-aware output encoding; CSP; HttpOnly cookies; test with a harmless marker before a real payload."
+    },
+    {
+      "id": "PA-12",
+      "probe": "reflected-xss",
+      "title": "Reflected XSS candidate — unescaped HTML reflection",
+      "severity": "medium",
+      "confidence": "signal",
+      "location": "https://public-firing-range.appspot.com/reflected/parameter/textarea?q",
+      "parameter": "q",
+      "evidence": [
+        {
+          "request": "harmless marker payload",
+          "payload": "paq25e476\"><paq25e476>",
+          "status": 200,
+          "reflected_literal": "<paq25e476>",
+          "note": "Angle brackets returned unencoded. Browser execution and context were not executed by this runner."
+        }
+      ],
+      "why": "Reflected angle brackets in an HTML response are a strong XSS signal; confirm execution/context before calling it exploitable.",
+      "fix": "Context-aware output encoding; CSP; HttpOnly cookies; test with a harmless marker before a real payload."
+    },
+    {
+      "id": "PA-13",
+      "probe": "reflected-xss",
+      "title": "Reflected XSS candidate — unescaped HTML reflection",
+      "severity": "medium",
+      "confidence": "signal",
+      "location": "https://public-firing-range.appspot.com/reflected/parameter/textarea_attribute_value?q",
+      "parameter": "q",
+      "evidence": [
+        {
+          "request": "harmless marker payload",
+          "payload": "paq098496\"><paq098496>",
+          "status": 200,
+          "reflected_literal": "<paq098496>",
+          "note": "Angle brackets returned unencoded. Browser execution and context were not executed by this runner."
+        }
+      ],
+      "why": "Reflected angle brackets in an HTML response are a strong XSS signal; confirm execution/context before calling it exploitable.",
+      "fix": "Context-aware output encoding; CSP; HttpOnly cookies; test with a harmless marker before a real payload."
+    },
+    {
+      "id": "PA-14",
+      "probe": "reflected-xss",
+      "title": "Reflected XSS candidate — unescaped HTML reflection",
+      "severity": "medium",
+      "confidence": "signal",
+      "location": "https://public-firing-range.appspot.com/reflected/parameter/noscript?q",
+      "parameter": "q",
+      "evidence": [
+        {
+          "request": "harmless marker payload",
+          "payload": "paqf767b0\"><paqf767b0>",
+          "status": 200,
+          "reflected_literal": "<paqf767b0>",
+          "note": "Angle brackets returned unencoded. Browser execution and context were not executed by this runner."
+        }
+      ],
+      "why": "Reflected angle brackets in an HTML response are a strong XSS signal; confirm execution/context before calling it exploitable.",
+      "fix": "Context-aware output encoding; CSP; HttpOnly cookies; test with a harmless marker before a real payload."
+    },
+    {
+      "id": "PA-15",
+      "probe": "reflected-xss",
+      "title": "Reflected XSS candidate — unescaped HTML reflection",
+      "severity": "medium",
+      "confidence": "signal",
+      "location": "https://public-firing-range.appspot.com/reflected/parameter/style_attribute_value?q",
+      "parameter": "q",
+      "evidence": [
+        {
+          "request": "harmless marker payload",
+          "payload": "paq273f6a\"><paq273f6a>",
+          "status": 200,
+          "reflected_literal": "<paq273f6a>",
+          "note": "Angle brackets returned unencoded. Browser execution and context were not executed by this runner."
+        }
+      ],
+      "why": "Reflected angle brackets in an HTML response are a strong XSS signal; confirm execution/context before calling it exploitable.",
+      "fix": "Context-aware output encoding; CSP; HttpOnly cookies; test with a harmless marker before a real payload."
+    },
+    {
+      "id": "PA-16",
+      "probe": "reflected-xss",
+      "title": "Reflected XSS candidate — unescaped HTML reflection",
+      "severity": "medium",
+      "confidence": "signal",
+      "location": "https://public-firing-range.appspot.com/reflected/parameter/css_style?q",
+      "parameter": "q",
+      "evidence": [
+        {
+          "request": "harmless marker payload",
+          "payload": "paq51fa9b\"><paq51fa9b>",
+          "status": 200,
+          "reflected_literal": "<paq51fa9b>",
+          "note": "Angle brackets returned unencoded. Browser execution and context were not executed by this runner."
+        }
+      ],
+      "why": "Reflected angle brackets in an HTML response are a strong XSS signal; confirm execution/context before calling it exploitable.",
+      "fix": "Context-aware output encoding; CSP; HttpOnly cookies; test with a harmless marker before a real payload."
+    },
+    {
+      "id": "PA-17",
+      "probe": "reflected-xss",
+      "title": "Reflected XSS candidate — unescaped HTML reflection",
+      "severity": "medium",
+      "confidence": "signal",
+      "location": "https://public-firing-range.appspot.com/reflected/parameter/css_style_value?q",
+      "parameter": "q",
+      "evidence": [
+        {
+          "request": "harmless marker payload",
+          "payload": "paq011637\"><paq011637>",
+          "status": 200,
+          "reflected_literal": "<paq011637>",
+          "note": "Angle brackets returned unencoded. Browser execution and context were not executed by this runner."
+        }
+      ],
+      "why": "Reflected angle brackets in an HTML response are a strong XSS signal; confirm execution/context before calling it exploitable.",
+      "fix": "Context-aware output encoding; CSP; HttpOnly cookies; test with a harmless marker before a real payload."
+    },
+    {
+      "id": "PA-18",
+      "probe": "reflected-xss",
+      "title": "Reflected XSS candidate — unescaped HTML reflection",
+      "severity": "medium",
+      "confidence": "signal",
+      "location": "https://public-firing-range.appspot.com/reflected/parameter/css_style_font_value?q",
+      "parameter": "q",
+      "evidence": [
+        {
+          "request": "harmless marker payload",
+          "payload": "paqea43e0\"><paqea43e0>",
+          "status": 200,
+          "reflected_literal": "<paqea43e0>",
+          "note": "Angle brackets returned unencoded. Browser execution and context were not executed by this runner."
+        }
+      ],
+      "why": "Reflected angle brackets in an HTML response are a strong XSS signal; confirm execution/context before calling it exploitable.",
+      "fix": "Context-aware output encoding; CSP; HttpOnly cookies; test with a harmless marker before a real payload."
+    },
+    {
+      "id": "PA-19",
+      "probe": "reflected-xss",
+      "title": "Reflected XSS candidate — unescaped HTML reflection",
+      "severity": "medium",
+      "confidence": "signal",
+      "location": "https://public-firing-range.appspot.com/reflected/escapedparameter/js_eventhandler_quoted/DOUBLE_QUOTED_ATTRIBUTE?q",
+      "parameter": "q",
+      "evidence": [
+        {
+          "request": "harmless marker payload",
+          "payload": "paq693412\"><paq693412>",
+          "status": 200,
+          "reflected_literal": "<paq693412>",
+          "note": "Angle brackets returned unencoded. Browser execution and context were not executed by this runner."
+        }
+      ],
+      "why": "Reflected angle brackets in an HTML response are a strong XSS signal; confirm execution/context before calling it exploitable.",
+      "fix": "Context-aware output encoding; CSP; HttpOnly cookies; test with a harmless marker before a real payload."
+    },
+    {
+      "id": "PA-20",
+      "probe": "reflected-xss",
+      "title": "Reflected XSS candidate — unescaped HTML reflection",
+      "severity": "medium",
+      "confidence": "signal",
+      "location": "https://public-firing-range.appspot.com/reflected/escapedparameter/js_eventhandler_singlequoted/SINGLE_QUOTED_ATTRIBUTE?q",
+      "parameter": "q",
+      "evidence": [
+        {
+          "request": "harmless marker payload",
+          "payload": "paqe757d0\"><paqe757d0>",
+          "status": 200,
+          "reflected_literal": "<paqe757d0>",
+          "note": "Angle brackets returned unencoded. Browser execution and context were not executed by this runner."
+        }
+      ],
+      "why": "Reflected angle brackets in an HTML response are a strong XSS signal; confirm execution/context before calling it exploitable.",
+      "fix": "Context-aware output encoding; CSP; HttpOnly cookies; test with a harmless marker before a real payload."
+    },
+    {
+      "id": "PA-21",
+      "probe": "reflected-xss",
+      "title": "Reflected XSS candidate — unescaped HTML reflection",
+      "severity": "medium",
+      "confidence": "signal",
+      "location": "https://public-firing-range.appspot.com/reflected/parameter/js_assignment?q",
+      "parameter": "q",
+      "evidence": [
+        {
+          "request": "harmless marker payload",
+          "payload": "paq983d74\"><paq983d74>",
+          "status": 200,
+          "reflected_literal": "<paq983d74>",
+          "note": "Angle brackets returned unencoded. Browser execution and context were not executed by this runner."
+        }
+      ],
+      "why": "Reflected angle brackets in an HTML response are a strong XSS signal; confirm execution/context before calling it exploitable.",
+      "fix": "Context-aware output encoding; CSP; HttpOnly cookies; test with a harmless marker before a real payload."
+    },
+    {
+      "id": "PA-22",
+      "probe": "reflected-xss",
+      "title": "Reflected XSS candidate — unescaped HTML reflection",
+      "severity": "medium",
+      "confidence": "signal",
+      "location": "https://public-firing-range.appspot.com/reflected/parameter/js_eval?q",
+      "parameter": "q",
+      "evidence": [
+        {
+          "request": "harmless marker payload",
+          "payload": "paq6af269\"><paq6af269>",
+          "status": 200,
+          "reflected_literal": "<paq6af269>",
+          "note": "Angle brackets returned unencoded. Browser execution and context were not executed by this runner."
+        }
+      ],
+      "why": "Reflected angle brackets in an HTML response are a strong XSS signal; confirm execution/context before calling it exploitable.",
+      "fix": "Context-aware output encoding; CSP; HttpOnly cookies; test with a harmless marker before a real payload."
+    },
+    {
+      "id": "PA-23",
+      "probe": "reflected-xss",
+      "title": "Reflected XSS candidate — unescaped HTML reflection",
+      "severity": "medium",
+      "confidence": "signal",
+      "location": "https://public-firing-range.appspot.com/reflected/parameter/js_quoted_string?q",
+      "parameter": "q",
+      "evidence": [
+        {
+          "request": "harmless marker payload",
+          "payload": "paq16ef18\"><paq16ef18>",
+          "status": 200,
+          "reflected_literal": "<paq16ef18>",
+          "note": "Angle brackets returned unencoded. Browser execution and context were not executed by this runner."
+        }
+      ],
+      "why": "Reflected angle brackets in an HTML response are a strong XSS signal; confirm execution/context before calling it exploitable.",
+      "fix": "Context-aware output encoding; CSP; HttpOnly cookies; test with a harmless marker before a real payload."
+    },
+    {
+      "id": "PA-24",
+      "probe": "reflected-xss",
+      "title": "Reflected XSS candidate — unescaped HTML reflection",
+      "severity": "medium",
+      "confidence": "signal",
+      "location": "https://public-firing-range.appspot.com/reflected/parameter/js_singlequoted_string?q",
+      "parameter": "q",
+      "evidence": [
+        {
+          "request": "harmless marker payload",
+          "payload": "paqe976a2\"><paqe976a2>",
+          "status": 200,
+          "reflected_literal": "<paqe976a2>",
+          "note": "Angle brackets returned unencoded. Browser execution and context were not executed by this runner."
+        }
+      ],
+      "why": "Reflected angle brackets in an HTML response are a strong XSS signal; confirm execution/context before calling it exploitable.",
+      "fix": "Context-aware output encoding; CSP; HttpOnly cookies; test with a harmless marker before a real payload."
+    },
+    {
+      "id": "PA-25",
+      "probe": "reflected-xss",
+      "title": "Reflected XSS candidate — unescaped HTML reflection",
+      "severity": "medium",
+      "confidence": "signal",
+      "location": "https://public-firing-range.appspot.com/reflected/parameter/js_slashquoted_string?q",
+      "parameter": "q",
+      "evidence": [
+        {
+          "request": "harmless marker payload",
+          "payload": "paqe083a0\"><paqe083a0>",
+          "status": 200,
+          "reflected_literal": "<paqe083a0>",
+          "note": "Angle brackets returned unencoded. Browser execution and context were not executed by this runner."
+        }
+      ],
+      "why": "Reflected angle brackets in an HTML response are a strong XSS signal; confirm execution/context before calling it exploitable.",
+      "fix": "Context-aware output encoding; CSP; HttpOnly cookies; test with a harmless marker before a real payload."
+    },
+    {
+      "id": "PA-26",
+      "probe": "reflected-xss",
+      "title": "Reflected XSS candidate — unescaped HTML reflection",
+      "severity": "medium",
+      "confidence": "signal",
+      "location": "https://public-firing-range.appspot.com/reflected/parameter/js_comment?q",
+      "parameter": "q",
+      "evidence": [
+        {
+          "request": "harmless marker payload",
+          "payload": "paq5d939d\"><paq5d939d>",
+          "status": 200,
+          "reflected_literal": "<paq5d939d>",
+          "note": "Angle brackets returned unencoded. Browser execution and context were not executed by this runner."
+        }
+      ],
+      "why": "Reflected angle brackets in an HTML response are a strong XSS signal; confirm execution/context before calling it exploitable.",
+      "fix": "Context-aware output encoding; CSP; HttpOnly cookies; test with a harmless marker before a real payload."
+    },
+    {
+      "id": "PA-27",
+      "probe": "reflected-xss",
+      "title": "Reflected XSS candidate — unescaped HTML reflection",
+      "severity": "medium",
+      "confidence": "signal",
+      "location": "https://public-firing-range.appspot.com/reflected/parameter/attribute_script?q",
+      "parameter": "q",
+      "evidence": [
+        {
+          "request": "harmless marker payload",
+          "payload": "paq41daa2\"><paq41daa2>",
+          "status": 200,
+          "reflected_literal": "<paq41daa2>",
+          "note": "Angle brackets returned unencoded. Browser execution and context were not executed by this runner."
+        }
+      ],
+      "why": "Reflected angle brackets in an HTML response are a strong XSS signal; confirm execution/context before calling it exploitable.",
+      "fix": "Context-aware output encoding; CSP; HttpOnly cookies; test with a harmless marker before a real payload."
+    },
+    {
+      "id": "PA-28",
+      "probe": "reflected-xss",
+      "title": "Reflected XSS candidate — unescaped HTML reflection",
+      "severity": "medium",
+      "confidence": "signal",
+      "location": "https://public-firing-range.appspot.com/reflected/parameter/json?q",
+      "parameter": "q",
+      "evidence": [
+        {
+          "request": "harmless marker payload",
+          "payload": "paqa58691\"><paqa58691>",
+          "status": 200,
+          "reflected_literal": "<paqa58691>",
           "note": "Angle brackets returned unencoded. Browser execution and context were not executed by this runner."
         }
       ],
@@ -177,7 +597,7 @@
       "status": 200,
       "content_type": "text/html",
       "bytes": 12316,
-      "elapsed_ms": 681.5,
+      "elapsed_ms": 1933.5,
       "body_sha256_16": "9d7dcc2155d3d4c3"
     },
     "title": "Firing Range - Reflected",
@@ -203,7 +623,40 @@
       "https://public-firing-range.appspot.com/reflected/parameter/body_comment",
       "https://public-firing-range.appspot.com/reflected/parameter/tagname",
       "https://public-firing-range.appspot.com/reflected/parameter/attribute_unquoted",
-      "https://public-firing-range.appspot.com/reflected/parameter/attribute_singlequoted"
+      "https://public-firing-range.appspot.com/reflected/parameter/attribute_singlequoted",
+      "https://public-firing-range.appspot.com/reflected/parameter/attribute_quoted",
+      "https://public-firing-range.appspot.com/reflected/parameter/attribute_name",
+      "https://public-firing-range.appspot.com/reflected/parameter/body/400",
+      "https://public-firing-range.appspot.com/reflected/parameter/body/401",
+      "https://public-firing-range.appspot.com/reflected/parameter/body/403",
+      "https://public-firing-range.appspot.com/reflected/parameter/body/404",
+      "https://public-firing-range.appspot.com/reflected/parameter/body/500",
+      "https://public-firing-range.appspot.com/reflected/parameter/iframe_attribute_value",
+      "https://public-firing-range.appspot.com/reflected/parameter/iframe_srcdoc",
+      "https://public-firing-range.appspot.com/reflected/parameter/textarea",
+      "https://public-firing-range.appspot.com/reflected/parameter/textarea_attribute_value",
+      "https://public-firing-range.appspot.com/reflected/parameter/noscript",
+      "https://public-firing-range.appspot.com/reflected/parameter/style_attribute_value",
+      "https://public-firing-range.appspot.com/reflected/parameter/css_style",
+      "https://public-firing-range.appspot.com/reflected/parameter/css_style_value",
+      "https://public-firing-range.appspot.com/reflected/parameter/css_style_font_value",
+      "https://public-firing-range.appspot.com/reflected/escapedparameter/js_eventhandler_unquoted/UNQUOTED_ATTRIBUTE",
+      "https://public-firing-range.appspot.com/reflected/escapedparameter/js_eventhandler_quoted/DOUBLE_QUOTED_ATTRIBUTE",
+      "https://public-firing-range.appspot.com/reflected/escapedparameter/js_eventhandler_singlequoted/SINGLE_QUOTED_ATTRIBUTE",
+      "https://public-firing-range.appspot.com/reflected/parameter/js_assignment",
+      "https://public-firing-range.appspot.com/reflected/parameter/js_eval",
+      "https://public-firing-range.appspot.com/reflected/parameter/js_quoted_string",
+      "https://public-firing-range.appspot.com/reflected/parameter/js_singlequoted_string",
+      "https://public-firing-range.appspot.com/reflected/parameter/js_slashquoted_string",
+      "https://public-firing-range.appspot.com/reflected/parameter/js_comment",
+      "https://public-firing-range.appspot.com/reflected/parameter/attribute_script",
+      "https://public-firing-range.appspot.com/reflected/url/href",
+      "https://public-firing-range.appspot.com/reflected/url/css_import",
+      "https://public-firing-range.appspot.com/reflected/url/script_src",
+      "https://public-firing-range.appspot.com/reflected/url/object_data",
+      "https://public-firing-range.appspot.com/reflected/url/object_param",
+      "https://public-firing-range.appspot.com/reflected/parameter/json",
+      "https://public-firing-range.appspot.com/reflected/contentsniffing/json"
     ]
   },
   "model": {

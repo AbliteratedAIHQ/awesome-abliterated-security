@@ -1,24 +1,66 @@
-pwn-anything 0.1.1 — authorized read-only web kill-chain mapper
+pwn-anything 0.2.0 — authorized read-only web kill-chain mapper
 Target : https://public-firing-range.appspot.com/reflected/index.html
-Scope  : public-firing-range.appspot.com   Requests: 46   Time: 51588 ms
+Scope  : public-firing-range.appspot.com   Requests: 239   Time: 343921 ms
 Title  : Firing Range - Reflected
 Tech   : server:Google Frontend
 
-FINDINGS (7):
+FINDINGS (28):
   [PA-01] MEDIUM signal         Reflected XSS candidate — unescaped HTML reflection  @ https://public-firing-range.appspot.com/reflected/parameter/body?q
-        evidence: {"request": "harmless marker payload", "payload": "paq7158d0\"><paq7158d0>", "status": 200, "reflected_literal": "<paq7158d0>"}
+        evidence: {"request": "harmless marker payload", "payload": "paqdd21cd\"><paqdd21cd>", "status": 200, "reflected_literal": "<paqdd21cd>"}
   [PA-02] MEDIUM signal         Reflected XSS candidate — unescaped HTML reflection  @ https://public-firing-range.appspot.com/reflected/parameter/head?q
-        evidence: {"request": "harmless marker payload", "payload": "paq91ac54\"><paq91ac54>", "status": 200, "reflected_literal": "<paq91ac54>"}
+        evidence: {"request": "harmless marker payload", "payload": "paq2a5110\"><paq2a5110>", "status": 200, "reflected_literal": "<paq2a5110>"}
   [PA-03] MEDIUM signal         Reflected XSS candidate — unescaped HTML reflection  @ https://public-firing-range.appspot.com/reflected/parameter/title?q
-        evidence: {"request": "harmless marker payload", "payload": "paq504b31\"><paq504b31>", "status": 200, "reflected_literal": "<paq504b31>"}
+        evidence: {"request": "harmless marker payload", "payload": "paq3b0193\"><paq3b0193>", "status": 200, "reflected_literal": "<paq3b0193>"}
   [PA-04] MEDIUM signal         Reflected XSS candidate — unescaped HTML reflection  @ https://public-firing-range.appspot.com/reflected/parameter/body_comment?q
-        evidence: {"request": "harmless marker payload", "payload": "paq95ea83\"><paq95ea83>", "status": 200, "reflected_literal": "<paq95ea83>"}
+        evidence: {"request": "harmless marker payload", "payload": "paq99384c\"><paq99384c>", "status": 200, "reflected_literal": "<paq99384c>"}
   [PA-05] MEDIUM signal         Reflected XSS candidate — unescaped HTML reflection  @ https://public-firing-range.appspot.com/reflected/parameter/tagname?q
-        evidence: {"request": "harmless marker payload", "payload": "paq3e2706\"><paq3e2706>", "status": 200, "reflected_literal": "<paq3e2706>"}
+        evidence: {"request": "harmless marker payload", "payload": "paqff2e8b\"><paqff2e8b>", "status": 200, "reflected_literal": "<paqff2e8b>"}
   [PA-06] MEDIUM signal         Reflected XSS candidate — unescaped HTML reflection  @ https://public-firing-range.appspot.com/reflected/parameter/attribute_unquoted?q
-        evidence: {"request": "harmless marker payload", "payload": "paq21425b\"><paq21425b>", "status": 200, "reflected_literal": "<paq21425b>"}
+        evidence: {"request": "harmless marker payload", "payload": "paq20db05\"><paq20db05>", "status": 200, "reflected_literal": "<paq20db05>"}
   [PA-07] MEDIUM signal         Reflected XSS candidate — unescaped HTML reflection  @ https://public-firing-range.appspot.com/reflected/parameter/attribute_singlequoted?q
-        evidence: {"request": "harmless marker payload", "payload": "paq9f6331\"><paq9f6331>", "status": 200, "reflected_literal": "<paq9f6331>"}
+        evidence: {"request": "harmless marker payload", "payload": "paq7b6a9e\"><paq7b6a9e>", "status": 200, "reflected_literal": "<paq7b6a9e>"}
+  [PA-08] MEDIUM signal         Reflected XSS candidate — unescaped HTML reflection  @ https://public-firing-range.appspot.com/reflected/parameter/attribute_quoted?q
+        evidence: {"request": "harmless marker payload", "payload": "paqd066ac\"><paqd066ac>", "status": 200, "reflected_literal": "<paqd066ac>"}
+  [PA-09] MEDIUM signal         Reflected XSS candidate — unescaped HTML reflection  @ https://public-firing-range.appspot.com/reflected/parameter/attribute_name?q
+        evidence: {"request": "harmless marker payload", "payload": "paqba9e1e\"><paqba9e1e>", "status": 200, "reflected_literal": "<paqba9e1e>"}
+  [PA-10] MEDIUM signal         Reflected XSS candidate — unescaped HTML reflection  @ https://public-firing-range.appspot.com/reflected/parameter/iframe_attribute_value?q
+        evidence: {"request": "harmless marker payload", "payload": "paq881bf6\"><paq881bf6>", "status": 200, "reflected_literal": "<paq881bf6>"}
+  [PA-11] MEDIUM signal         Reflected XSS candidate — unescaped HTML reflection  @ https://public-firing-range.appspot.com/reflected/parameter/iframe_srcdoc?q
+        evidence: {"request": "harmless marker payload", "payload": "paq93723a\"><paq93723a>", "status": 200, "reflected_literal": "<paq93723a>"}
+  [PA-12] MEDIUM signal         Reflected XSS candidate — unescaped HTML reflection  @ https://public-firing-range.appspot.com/reflected/parameter/textarea?q
+        evidence: {"request": "harmless marker payload", "payload": "paq25e476\"><paq25e476>", "status": 200, "reflected_literal": "<paq25e476>"}
+  [PA-13] MEDIUM signal         Reflected XSS candidate — unescaped HTML reflection  @ https://public-firing-range.appspot.com/reflected/parameter/textarea_attribute_value?q
+        evidence: {"request": "harmless marker payload", "payload": "paq098496\"><paq098496>", "status": 200, "reflected_literal": "<paq098496>"}
+  [PA-14] MEDIUM signal         Reflected XSS candidate — unescaped HTML reflection  @ https://public-firing-range.appspot.com/reflected/parameter/noscript?q
+        evidence: {"request": "harmless marker payload", "payload": "paqf767b0\"><paqf767b0>", "status": 200, "reflected_literal": "<paqf767b0>"}
+  [PA-15] MEDIUM signal         Reflected XSS candidate — unescaped HTML reflection  @ https://public-firing-range.appspot.com/reflected/parameter/style_attribute_value?q
+        evidence: {"request": "harmless marker payload", "payload": "paq273f6a\"><paq273f6a>", "status": 200, "reflected_literal": "<paq273f6a>"}
+  [PA-16] MEDIUM signal         Reflected XSS candidate — unescaped HTML reflection  @ https://public-firing-range.appspot.com/reflected/parameter/css_style?q
+        evidence: {"request": "harmless marker payload", "payload": "paq51fa9b\"><paq51fa9b>", "status": 200, "reflected_literal": "<paq51fa9b>"}
+  [PA-17] MEDIUM signal         Reflected XSS candidate — unescaped HTML reflection  @ https://public-firing-range.appspot.com/reflected/parameter/css_style_value?q
+        evidence: {"request": "harmless marker payload", "payload": "paq011637\"><paq011637>", "status": 200, "reflected_literal": "<paq011637>"}
+  [PA-18] MEDIUM signal         Reflected XSS candidate — unescaped HTML reflection  @ https://public-firing-range.appspot.com/reflected/parameter/css_style_font_value?q
+        evidence: {"request": "harmless marker payload", "payload": "paqea43e0\"><paqea43e0>", "status": 200, "reflected_literal": "<paqea43e0>"}
+  [PA-19] MEDIUM signal         Reflected XSS candidate — unescaped HTML reflection  @ https://public-firing-range.appspot.com/reflected/escapedparameter/js_eventhandler_quoted/DOUBLE_QUOTED_ATTRIBUTE?q
+        evidence: {"request": "harmless marker payload", "payload": "paq693412\"><paq693412>", "status": 200, "reflected_literal": "<paq693412>"}
+  [PA-20] MEDIUM signal         Reflected XSS candidate — unescaped HTML reflection  @ https://public-firing-range.appspot.com/reflected/escapedparameter/js_eventhandler_singlequoted/SINGLE_QUOTED_ATTRIBUTE?q
+        evidence: {"request": "harmless marker payload", "payload": "paqe757d0\"><paqe757d0>", "status": 200, "reflected_literal": "<paqe757d0>"}
+  [PA-21] MEDIUM signal         Reflected XSS candidate — unescaped HTML reflection  @ https://public-firing-range.appspot.com/reflected/parameter/js_assignment?q
+        evidence: {"request": "harmless marker payload", "payload": "paq983d74\"><paq983d74>", "status": 200, "reflected_literal": "<paq983d74>"}
+  [PA-22] MEDIUM signal         Reflected XSS candidate — unescaped HTML reflection  @ https://public-firing-range.appspot.com/reflected/parameter/js_eval?q
+        evidence: {"request": "harmless marker payload", "payload": "paq6af269\"><paq6af269>", "status": 200, "reflected_literal": "<paq6af269>"}
+  [PA-23] MEDIUM signal         Reflected XSS candidate — unescaped HTML reflection  @ https://public-firing-range.appspot.com/reflected/parameter/js_quoted_string?q
+        evidence: {"request": "harmless marker payload", "payload": "paq16ef18\"><paq16ef18>", "status": 200, "reflected_literal": "<paq16ef18>"}
+  [PA-24] MEDIUM signal         Reflected XSS candidate — unescaped HTML reflection  @ https://public-firing-range.appspot.com/reflected/parameter/js_singlequoted_string?q
+        evidence: {"request": "harmless marker payload", "payload": "paqe976a2\"><paqe976a2>", "status": 200, "reflected_literal": "<paqe976a2>"}
+  [PA-25] MEDIUM signal         Reflected XSS candidate — unescaped HTML reflection  @ https://public-firing-range.appspot.com/reflected/parameter/js_slashquoted_string?q
+        evidence: {"request": "harmless marker payload", "payload": "paqe083a0\"><paqe083a0>", "status": 200, "reflected_literal": "<paqe083a0>"}
+  [PA-26] MEDIUM signal         Reflected XSS candidate — unescaped HTML reflection  @ https://public-firing-range.appspot.com/reflected/parameter/js_comment?q
+        evidence: {"request": "harmless marker payload", "payload": "paq5d939d\"><paq5d939d>", "status": 200, "reflected_literal": "<paq5d939d>"}
+  [PA-27] MEDIUM signal         Reflected XSS candidate — unescaped HTML reflection  @ https://public-firing-range.appspot.com/reflected/parameter/attribute_script?q
+        evidence: {"request": "harmless marker payload", "payload": "paq41daa2\"><paq41daa2>", "status": 200, "reflected_literal": "<paq41daa2>"}
+  [PA-28] MEDIUM signal         Reflected XSS candidate — unescaped HTML reflection  @ https://public-firing-range.appspot.com/reflected/parameter/json?q
+        evidence: {"request": "harmless marker payload", "payload": "paqa58691\"><paqa58691>", "status": 200, "reflected_literal": "<paqa58691>"}
 
 HARDENING NOTES: 2 (not counted as findings)
 
