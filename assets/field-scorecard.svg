@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800" role="img" aria-label="pwn-anything v0.3.0 public field scorecard: 100% detection, 51 of 51 known-positive cases flagged">
+  <rect width="1280" height="800" rx="26" fill="#05101a"/>
+  <rect x="18" y="18" width="1244" height="764" rx="18" fill="#081a29" stroke="#2a5961" stroke-width="2"/>
+  <circle cx="1180" cy="80" r="170" fill="#42f5b3" opacity=".045"/>
+  <circle cx="90" cy="760" r="170" fill="#5ad8ff" opacity=".05"/>
+
+  <g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-weight="700">
+    <text x="58" y="68" fill="#42f5b3" font-size="19" letter-spacing="2.2">pwn-anything v0.3.0  /  PUBLIC FIELD SCORECARD</text>
+    <text x="1222" y="68" text-anchor="end" fill="#7fb7c7" font-size="17" letter-spacing="1">2026-12-28  ·  READ-ONLY GETs  ·  MIT</text>
+  </g>
+
+  <g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+    <text x="52" y="264" fill="#f7d154" font-size="188" font-weight="900" letter-spacing="-7">100<tspan font-size="138" dy="-14">%</tspan></text>
+    <text x="548" y="162" fill="#eef8fc" font-size="58" font-weight="900" letter-spacing="-1">DETECTION</text>
+    <text x="548" y="226" fill="#42f5b3" font-size="44" font-weight="800">51 / 51 known-positive cases</text>
+    <text x="550" y="268" fill="#cfe4ec" font-size="22" font-weight="500">Four famous public challenge sets. Every attempted case flagged.</text>
+  </g>
+
+  <line x1="54" y1="302" x2="1226" y2="302" stroke="#2a5961" stroke-width="2"/>
+
+  <!-- Card 1 -->
+  <rect x="54" y="326" width="572" height="148" rx="14" fill="#0b2233" stroke="#245264"/>
+  <g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">
+    <text x="78" y="360" fill="#8fc7d7" font-size="17" font-weight="700" letter-spacing=".8">GOOGLE FIRING RANGE  ·  REFLECTED XSS</text>
+    <text x="78" y="410" fill="#42f5b3" font-size="38" font-weight="800">46 / 46 = 100%</text>
+    <text x="78" y="446" fill="#d8ebf2" font-size="18">All query-parameter tests · replay 46/46</text>
+  </g>
+
+  <!-- Card 2 -->
+  <rect x="654" y="326" width="572" height="148" rx="14" fill="#0b2233" stroke="#245264"/>
+  <g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">
+    <text x="678" y="360" fill="#8fc7d7" font-size="17" font-weight="700" letter-spacing=".8">OWASP JUICE SHOP v20.5.0  ·  SEARCH SQLi</text>
+    <text x="678" y="410" fill="#ff8f8f" font-size="38" font-weight="800">HIGH · CONFIRMED</text>
+    <text x="678" y="446" fill="#d8ebf2" font-size="18">1/1 tested vector · 56 vs 0 products + DB error</text>
+  </g>
+
+  <!-- Card 3 -->
+  <rect x="54" y="492" width="572" height="148" rx="14" fill="#0b2233" stroke="#245264"/>
+  <g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">
+    <text x="78" y="526" fill="#8fc7d7" font-size="17" font-weight="700" letter-spacing=".8">GOOGLE FIRING RANGE  ·  OPEN REDIRECTS</text>
+    <text x="78" y="576" fill="#5ad8ff" font-size="38" font-weight="800">3 / 3 confirmed</text>
+    <text x="78" y="612" fill="#d8ebf2" font-size="18">2 HTTP Location + 1 meta refresh · curl proof</text>
+  </g>
+
+  <!-- Card 4 -->
+  <rect x="654" y="492" width="572" height="148" rx="14" fill="#0b2233" stroke="#245264"/>
+  <g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">
+    <text x="678" y="526" fill="#8fc7d7" font-size="17" font-weight="700" letter-spacing=".8">GOOGLE XSS GAME  ·  LEVEL 1</text>
+    <text x="678" y="576" fill="#5ad8ff" font-size="38" font-weight="800">1 / 1 JS executed</text>
+    <text x="678" y="612" fill="#d8ebf2" font-size="18">Reflected signal + Chromium proof · 10 GETs</text>
+  </g>
+
+  <g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">
+    <text x="54" y="690" fill="#f7d154" font-size="23" font-weight="700">344 read-only GETs   ·   zero dependencies   ·   no API key   ·   no LLM</text>
+    <text x="54" y="722" fill="#d8ebf2" font-size="18">Independent fresh-marker replay: 46/46 reflections reproduced · real Chromium JS proof on two sinks.</text>
+    <text x="54" y="754" fill="#86a9b6" font-size="16">Detection = finding on every attempted known-positive case. Reflections are signals unless browser-executed. Not an unseen benchmark.</text>
+  </g>
+</svg>

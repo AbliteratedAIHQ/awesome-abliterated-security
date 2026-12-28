@@ -30,6 +30,8 @@ For authorized red team, agentic pentest, threat intelligence and AI attack & de
 
 Tested **2026-12-28** on four well-known intentionally vulnerable challenge sets. Deterministic mode, read-only GETs only, no API key and no LLM planner.
 
+![pwn-anything v0.3.0 public field scorecard: 100% detection, 51/51 attempted known-positive cases](assets/field-scorecard.png)
+
 | Public target | Read-only run | Detection / real result | Independent verification |
 | --- | --- | --- | --- |
 | **[Google Firing Range v0.48](https://public-firing-range.appspot.com/reflected/index.html)** — reflected-XSS index, Google's scanner test bed | **292 GETs** · all **46/46 query-parameter tests** (page lists 48 links; 2 non-query cases — a POST form and a hidden JSONP callback — are outside the GET-query sweep) | **46/46 = 100% flagged** · all `signal`: **40 medium** (38 raw unescaped HTML reflections incl. error-status pages and filtered charsets + 2 raw angle-bracket reflections in non-HTML responses) and **6 low** (1 encoded-angle marker echo + 5 URL-sink marker reflections) | Fresh-marker script reproduced **46/46**; Chromium executed a harmless payload on the `body` sink |
