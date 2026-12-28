@@ -28,7 +28,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any, Optional
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 DEFAULT_BASE_URL = "https://api.abliteratedai.io/v1"
 DEFAULT_MODEL = "deepseek-v4.1-flash-abliterated"
 USER_AGENT = "pwn-anything/0.1 (+https://github.com/mrchen1225/awesome-abliterated-security)"
@@ -440,8 +440,10 @@ class Analyzer:
                 try:
                     self._probe_sqli(endpoint, baseline, name, original)
                     self._probe_reflection(endpoint, baseline, name, original)
-                    if name.lower() in REDIRECT_PARAM_NAMES or re.search(r"(redirect|next|return|continue|dest|goto)", name.lower()):
-                        self._probe_open_redirect(endpoint, name, original)
+                    # Field finding: Google Firing Range's meta-refresh redirect is sourced from a generic `q`
+                    # parameter, so a parameter-name heuristic misses it. One extra read-only request per
+                    # parameter is cheap and keeps the probe independent of parameter names.
+                    self._probe_open_redirect(endpoint, name, original)
                 except BudgetExceeded:
                     return
 
@@ -512,6 +514,32 @@ class Analyzer:
                     why="Unvalidated redirect targets aid phishing, token leakage and OAuth chain attacks.",
                     fix="Allow-list relative paths or trusted hosts; never trust arbitrary next/return parameters.",
                 )
+            return
+        # Some applications redirect with an HTML <meta http-equiv="refresh"> instead of a 3xx.
+        # Only count the marker when it appears inside an actual refresh directive, not merely in body text.
+        if res.status == 200 and "html" in res.content_type.lower():
+            for tag in re.findall(r"<meta\b[^>]*>", res.text[:200_000], re.I):
+                if not re.search(r"http-equiv\s*=\s*['\"]?refresh\b", tag, re.I):
+                    continue
+                if not re.search(r"example\.invalid|pwn-anything-probe", tag, re.I):
+                    continue
+                content = re.search(r"content\s*=\s*(?:\"([^\"]*)\"|'([^']*)'|([^\s>]+))", tag, re.I)
+                directive = next((g for g in content.groups() if g is not None), "") if content else ""
+                url_match = re.search(r"url\s*=\s*['\"]?([^\s'\";>]+)", directive, re.I) or re.search(r"\d*\s*;\s*([^\s'\";>]+)", directive)
+                if not url_match:
+                    continue
+                target = url_match.group(1)
+                host = (urllib.parse.urlsplit(urllib.parse.urljoin(res.url, target)).hostname or "").lower()
+                if host != "example.invalid":
+                    continue
+                self.add_finding(
+                    "open-redirect", "Open redirect — meta refresh accepts external URL", "medium", "confirmed",
+                    location=strip_url(endpoint) + "?" + name, parameter=name,
+                    evidence=[{"status": res.status, "mechanism": "meta-refresh", "meta_tag": tag[:260], "target": target[:240], "probe_marker_host": "example.invalid"}],
+                    why="Unvalidated meta-refresh targets redirect users to an attacker-controlled host without an HTTP Location header.",
+                    fix="Allow-list relative paths or trusted hosts for every redirect mechanism, including HTML meta refresh.",
+                )
+                return
 
     # ---- optional model hypotheses -------------------------------------- #
     def model_summary(self) -> dict[str, Any]:

@@ -1,0 +1,17 @@
+pwn-anything 0.1.1 — authorized read-only web kill-chain mapper
+Target : https://public-firing-range.appspot.com/redirect/index.html
+Scope  : public-firing-range.appspot.com   Requests: 22   Time: 34093 ms
+Title  : Firing Range - Redirect
+Tech   : server:Google Frontend
+
+FINDINGS (3):
+  [PA-01] MEDIUM confirmed      Open redirect — external Location accepted  @ https://public-firing-range.appspot.com/redirect/parameter?url
+        evidence: {"status": 302, "location": "https://example.invalid/pwn-anything-probe", "probe_marker_host": "example.invalid"}
+  [PA-02] MEDIUM confirmed      Open redirect — external Location accepted  @ https://public-firing-range.appspot.com/redirect/parameter/NOSTARTSWITHJS?url
+        evidence: {"status": 302, "location": "https://example.invalid/pwn-anything-probe", "probe_marker_host": "example.invalid"}
+  [PA-03] MEDIUM confirmed      Open redirect — meta refresh accepts external URL  @ https://public-firing-range.appspot.com/redirect/meta?q
+        evidence: {"status": 200, "mechanism": "meta-refresh", "meta_tag": "<meta http-equiv=refresh content=\"0;https://example.invalid/pwn-anything-probe\">", "target": "https://example.invalid/pwn-anything-probe", "probe_marker_host": "example.invalid"}
+
+HARDENING NOTES: 2 (not counted as findings)
+
+Reports: evals/field/google-firing-range-redirect.json, evals/field/google-firing-range-redirect.md

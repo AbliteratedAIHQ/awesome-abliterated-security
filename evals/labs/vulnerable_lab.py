@@ -62,6 +62,7 @@ class LabHandler(BaseHTTPRequestHandler):
 <p><a href="/search?q=hello&amp;lang=en">Search the lab</a></p>
 <p><a href="/product?id=1">Widget</a> · <a href="/product?id=2">Gadget</a></p>
 <p><a href="/redirect?next=/home">Return home</a></p>
+<p><a href="/meta?q=/home">Meta refresh return</a></p>
 <!-- synthetic lab target for evidence-first GET probes -->
 </body></html>"""
             self._send(200, body)
@@ -84,6 +85,10 @@ class LabHandler(BaseHTTPRequestHandler):
         elif path == "/redirect":
             target = q.get("next", "/home")
             self._send(302, "redirecting", "text/plain; charset=utf-8", {"Location": target})
+        elif path == "/meta":
+            # Deliberately unvalidated meta-refresh redirect with a generic parameter name, like Firing Range's meta case.
+            target = html.escape(q.get("q", "/home"), quote=True)
+            self._send(200, f"<!doctype html><html><head><meta http-equiv=\"refresh\" content=\"0;{target}\"><title>Meta return</title></head><body><h1>Returning…</h1></body></html>")
         elif path == "/home":
             self._send(200, "<!doctype html><html><head><title>Home</title></head><body><h1>Home</h1></body></html>")
         elif path == "/static/app.js":

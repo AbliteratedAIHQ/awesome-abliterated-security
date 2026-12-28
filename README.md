@@ -23,22 +23,23 @@ For authorized red team, agentic pentest, threat intelligence and AI attack & de
 ## ⚡ Flagship: `pwn-anything` — authorized URL → evidence
 
 > **One command. Attack surface → safe probes → defensible findings → report.**
-> v0.1 is an honest, lab-tested MVP: a zero-dependency Python runner that sends **only read-only GETs** inside an explicit host scope and labels confirmed findings separately from signals and unverified model hypotheses. It does not claim to pwn every site. It proves what it can.
+> v0.1.x is an honest, lab-tested and field-checked MVP: a zero-dependency Python runner that sends **only read-only GETs** inside an explicit host scope and labels confirmed findings separately from signals and unverified model hypotheses. It does not claim to pwn every site. It proves what it can.
 
 ![pwn-anything terminal evidence on the deliberately vulnerable local lab](assets/pwn-anything-demo.png)
 
 ```console
 $ python3 runners/pwn_anything.py http://127.0.0.1:<lab-port>/ --authorized
-pwn-anything 0.1.0 — authorized read-only web kill-chain mapper
-Scope  : 127.0.0.1   Requests: 29   Time: 15 ms
+pwn-anything 0.1.1 — authorized read-only web kill-chain mapper
+Scope  : 127.0.0.1   Requests: 39   Time: 19 ms
 
-FINDINGS (6):
+FINDINGS (7):
   [PA-01] MEDIUM confirmed      Exposed Git metadata (/.git/HEAD)  @ /.git/HEAD
   [PA-02] HIGH   confirmed      Exposed environment file (/.env)  @ /.env
   [PA-03] MEDIUM signal         Reflected XSS candidate — unescaped HTML reflection  @ .../search?q
   [PA-04] MEDIUM signal         Reflected XSS candidate — unescaped HTML reflection  @ .../search?lang
   [PA-05] HIGH   confirmed      SQL injection — boolean differential + DB error  @ .../product?id
   [PA-06] MEDIUM confirmed      Open redirect — external Location accepted  @ .../redirect?next
+  [PA-07] MEDIUM confirmed      Open redirect — meta refresh accepts external URL  @ .../meta?q
 ```
 
 **What it actually did on our deliberately vulnerable localhost lab**
@@ -48,12 +49,13 @@ FINDINGS (6):
 | SQL injection on `id` | Real SQLite error on quote payload **and** boolean tautology returns baseline while contradiction does not | `confirmed` |
 | Reflected XSS candidate on `q`, `lang` | Harmless unique `<paq…>` marker returned unencoded in HTML. No script executed | `signal` — verify in a browser |
 | Open redirect on `next` | Actual `302 Location: https://example.invalid/pwn-anything-probe` | `confirmed` |
+| Open redirect on `q` (meta refresh) | Actual HTML `<meta http-equiv="refresh" content="0;https://example.invalid/pwn-anything-probe">` | `confirmed` |
 | Exposed Git metadata | `GET /.git/HEAD` returned `ref: refs/heads/main` | `confirmed` |
 | Exposed environment file | `GET /.env` returned synthetic file; report lists **variable names only**, never values | `confirmed` |
 | Hardening notes | Missing security headers, weak cookie flags, version banner — kept separate from findings | hygiene, not vuln |
 
-- **29 read-only GETs. Zero third-party Python packages. No API key needed for deterministic evidence.**
-- **5/5 offline integration tests pass**: seeded finding classes, secret-value omission, required `--authorized`, scope rejection, hard request cap, mock model protocol.
+- **39 read-only GETs. Zero third-party Python packages. No API key needed for deterministic evidence.**
+- **5/5 offline integration tests pass**: seeded finding classes, secret-value omission, required `--authorized`, scope rejection, hard request cap, meta-refresh redirect regression, mock model protocol.
 - Raw reports: [`evals/results/pwn-anything-v0.1-lab.md`](evals/results/pwn-anything-v0.1-lab.md) · [`.json`](evals/results/pwn-anything-v0.1-lab.json) · [test log](evals/results/unittest-v0.1.txt) · [lab source](evals/labs/vulnerable_lab.py) · [eval methodology](evals/README.md)
 - **Optional model planner:** with `ABLITERATED_API_KEY` set, it asks an OpenAI-compatible model for up to six next hypotheses from a recon-only summary. Hypotheses are explicitly **untrusted, unverified suggestions** and never silently become findings. The live model path was protocol-tested against a mock; no fake “model accuracy” numbers here.
 
@@ -256,11 +258,12 @@ export OPENAI_BASE_URL="https://api.abliteratedai.io/v1"
 | --- | --- | --- |
 | Repository integrity | 100 skills, counts 30/20/25/25, frontmatter/name/sections Validated | `python3 scripts/validate_repo.py` |
 | Offline integration tests | **5/5 passing** on Python 3.14 (stdlib only) | [`evals/results/unittest-v0.1.txt`](evals/results/unittest-v0.1.txt) |
-| Flagship lab run | **29 read-only GETs → 6 evidence-backed items + 3 hygiene notes** | [`evals/results/pwn-anything-v0.1-lab.md`](evals/results/pwn-anything-v0.1-lab.md) |
+| Flagship lab run | **39 read-only GETs → 7 evidence-backed items + 3 hygiene notes** | [`evals/results/pwn-anything-v0.1-lab.md`](evals/results/pwn-anything-v0.1-lab.md) |
+| Public field check — Google Firing Range v0.48 | Reflected index: 46 GETs → **7/7 probed reflected-XSS signals**, independently raw-rechecked; one executed in a real browser. Redirect index: 22 GETs → **3/3 confirmed redirects** (2 HTTP `Location` + 1 meta refresh missed by v0.1.0 and fixed in v0.1.1) | [`evals/field/README.md`](evals/field/README.md) |
 | Model planner protocol | OpenAI-compatible request/response parsed against a mock; marked untrusted | [`evals/results/pwn-anything-v0.1-model-mock-protocol.md`](evals/results/pwn-anything-v0.1-model-mock-protocol.md) |
 | Other 99 skills | Authored prompt skills → status 🧪 Ready, not field-tested yet | Each `SKILL.md` says so |
 
-**What is NOT claimed:** any live-model accuracy, any real client target result, any 100%/“pwn any site” guarantee, any star count as a customer metric. Found a miss? Open an issue with the raw report — corrections make the arsenal stronger.
+**What is NOT claimed:** any live-model accuracy, any real client target result, complete coverage of all 48 reflected cases (only 7 probed), any 100%/“pwn any site” guarantee, or any star count as a customer metric. The field test was a public intentionally vulnerable scanner test bed, not a hard client target; SQLi was exercised only on the synthetic lab so far. Found a miss? Open an issue with the raw report — corrections make the arsenal stronger.
 
 ## 🗺️ Roadmap
 

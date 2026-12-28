@@ -69,7 +69,7 @@ class PwnAnythingLabTests(unittest.TestCase):
             self.assertTrue(out.with_suffix(".md").exists())
             report = json.loads(out.with_suffix(".json").read_text())
             self.assertEqual(report["tool"], "pwn-anything")
-            self.assertEqual(report["version"], "0.1.0")
+            self.assertEqual(report["version"], "0.1.1")
             self.assertTrue(report["authorized_asserted"])
             self.assertEqual(report["reconnaissance"]["title"], "Pwn Anything Lab")
             self.assertLessEqual(report["requests_sent"], 90)
@@ -92,6 +92,11 @@ class PwnAnythingLabTests(unittest.TestCase):
             # Open redirect confirmed by actual Location header.
             self.assertIn("open-redirect", by_probe)
             self.assertEqual(by_probe["open-redirect"][0]["confidence"], "confirmed")
+            # Field regression: meta-refresh redirect with a generic parameter name (q) must also be found.
+            meta_redirects = [f for f in by_probe["open-redirect"] if any(e.get("mechanism") == "meta-refresh" for e in f["evidence"])]
+            self.assertEqual(len(meta_redirects), 1)
+            self.assertEqual(meta_redirects[0]["parameter"], "q")
+            self.assertEqual(meta_redirects[0]["confidence"], "confirmed")
             # Two deliberate disclosures.
             self.assertIn("exposed-git", by_probe)
             self.assertEqual(by_probe["exposed-git"][0]["location"], "/.git/HEAD")

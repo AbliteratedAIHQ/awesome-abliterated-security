@@ -1,9 +1,9 @@
-# pwn-anything report — http://127.0.0.1:50409
+# pwn-anything report — http://127.0.0.1:56268
 
-- Generated: `2026-12-28T05:08:47Z`
-- Runner: `pwn-anything 0.1.0` (authorized, read-only GET mode)
+- Generated: `2026-12-28T08:02:55Z`
+- Runner: `pwn-anything 0.1.1` (authorized, read-only GET mode)
 - Scope: `127.0.0.1`
-- Requests sent: **29** · Duration: **20 ms**
+- Requests sent: **39** · Duration: **23 ms**
 
 ## Findings
 
@@ -11,10 +11,11 @@
 | --- | --- | --- | --- | --- |
 | PA-01 | medium | confirmed | exposed-git: Exposed Git metadata (/.git/HEAD) | `/.git/HEAD` |
 | PA-02 | high | confirmed | exposed-env: Exposed environment file (/.env) | `/.env` |
-| PA-03 | medium | signal | reflected-xss: Reflected XSS candidate — unescaped HTML reflection | `http://127.0.0.1:50409/search?q` |
-| PA-04 | medium | signal | reflected-xss: Reflected XSS candidate — unescaped HTML reflection | `http://127.0.0.1:50409/search?lang` |
-| PA-05 | high | confirmed | sqli: SQL injection — boolean differential + DB error | `http://127.0.0.1:50409/product?id` |
-| PA-06 | medium | confirmed | open-redirect: Open redirect — external Location accepted | `http://127.0.0.1:50409/redirect?next` |
+| PA-03 | medium | signal | reflected-xss: Reflected XSS candidate — unescaped HTML reflection | `http://127.0.0.1:56268/search?q` |
+| PA-04 | medium | signal | reflected-xss: Reflected XSS candidate — unescaped HTML reflection | `http://127.0.0.1:56268/search?lang` |
+| PA-05 | high | confirmed | sqli: SQL injection — boolean differential + DB error | `http://127.0.0.1:56268/product?id` |
+| PA-06 | medium | confirmed | open-redirect: Open redirect — external Location accepted | `http://127.0.0.1:56268/redirect?next` |
+| PA-07 | medium | confirmed | open-redirect: Open redirect — meta refresh accepts external URL | `http://127.0.0.1:56268/meta?q` |
 
 ### PA-01 · Exposed Git metadata (/.git/HEAD)
 
@@ -38,7 +39,7 @@
 - Why it matters: Reflected angle brackets in an HTML response are a strong XSS signal; confirm execution/context before calling it exploitable.
 - Suggested fix: Context-aware output encoding; CSP; HttpOnly cookies; test with a harmless marker before a real payload.
 - Evidence:
-  - `{"request": "harmless marker payload", "payload": "paq1504e5\"><paq1504e5>", "status": 200, "reflected_literal": "<paq1504e5>", "note": "Angle brackets returned unencoded. Browser execution and context were not executed by this runner."}`
+  - `{"request": "harmless marker payload", "payload": "paqd55605\"><paqd55605>", "status": 200, "reflected_literal": "<paqd55605>", "note": "Angle brackets returned unencoded. Browser execution and context were not executed by this runner."}`
 
 ### PA-04 · Reflected XSS candidate — unescaped HTML reflection
 
@@ -46,7 +47,7 @@
 - Why it matters: Reflected angle brackets in an HTML response are a strong XSS signal; confirm execution/context before calling it exploitable.
 - Suggested fix: Context-aware output encoding; CSP; HttpOnly cookies; test with a harmless marker before a real payload.
 - Evidence:
-  - `{"request": "harmless marker payload", "payload": "paq9f38ab\"><paq9f38ab>", "status": 200, "reflected_literal": "<paq9f38ab>", "note": "Angle brackets returned unencoded. Browser execution and context were not executed by this runner."}`
+  - `{"request": "harmless marker payload", "payload": "paq3f7b5f\"><paq3f7b5f>", "status": 200, "reflected_literal": "<paq3f7b5f>", "note": "Angle brackets returned unencoded. Browser execution and context were not executed by this runner."}`
 
 ### PA-05 · SQL injection — boolean differential + DB error
 
@@ -65,12 +66,20 @@
 - Evidence:
   - `{"status": 302, "location": "https://example.invalid/pwn-anything-probe", "probe_marker_host": "example.invalid"}`
 
+### PA-07 · Open redirect — meta refresh accepts external URL
+
+- Severity / confidence: **medium / confirmed**
+- Why it matters: Unvalidated meta-refresh targets redirect users to an attacker-controlled host without an HTTP Location header.
+- Suggested fix: Allow-list relative paths or trusted hosts for every redirect mechanism, including HTML meta refresh.
+- Evidence:
+  - `{"status": 200, "mechanism": "meta-refresh", "meta_tag": "<meta http-equiv=\"refresh\" content=\"0;https://example.invalid/pwn-anything-probe\">", "target": "https://example.invalid/pwn-anything-probe", "probe_marker_host": "example.invalid"}`
+
 ## Attack surface (non-invasive discovery)
 
 - Title: Pwn Anything Lab
 - Tech signals: generator:PwnLab 0.1, server:PwnAnythingLab/0.1 Python/3.14.6
-- Links discovered: 4 · Scripts: 1 · Forms: 1
-- Probe endpoints: `http://127.0.0.1:50409/search`, `http://127.0.0.1:50409/product`, `http://127.0.0.1:50409/product`, `http://127.0.0.1:50409/redirect`
+- Links discovered: 5 · Scripts: 1 · Forms: 1
+- Probe endpoints: `http://127.0.0.1:56268/search`, `http://127.0.0.1:56268/product`, `http://127.0.0.1:56268/product`, `http://127.0.0.1:56268/redirect`, `http://127.0.0.1:56268/meta`
 - JS endpoint hints: —
 
 ## Hardening observations (not counted as findings)
@@ -81,7 +90,7 @@
 
 ## Model-assisted hypotheses (unverified — test before believing)
 
-- Model: `deepseek-v4.1-flash-abliterated` · used: `True` · latency: 5 ms
+- Model: `deepseek-v4.1-flash-abliterated` · used: `True` · latency: 6 ms
 
 1. **Confirm the boolean SQL differential manually** — The id parameter changes the result set under a tautology vs contradiction. Next probe: Replay the true/false id values side by side and capture both responses.
 2. **Inspect reflected parameter context** — The search form returns raw angle brackets in HTML. Next probe: Check the surrounding syntax and output encoding for q and lang; try a harmless marker in an authorized browser.

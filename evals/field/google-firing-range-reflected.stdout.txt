@@ -1,0 +1,25 @@
+pwn-anything 0.1.1 — authorized read-only web kill-chain mapper
+Target : https://public-firing-range.appspot.com/reflected/index.html
+Scope  : public-firing-range.appspot.com   Requests: 46   Time: 51588 ms
+Title  : Firing Range - Reflected
+Tech   : server:Google Frontend
+
+FINDINGS (7):
+  [PA-01] MEDIUM signal         Reflected XSS candidate — unescaped HTML reflection  @ https://public-firing-range.appspot.com/reflected/parameter/body?q
+        evidence: {"request": "harmless marker payload", "payload": "paq7158d0\"><paq7158d0>", "status": 200, "reflected_literal": "<paq7158d0>"}
+  [PA-02] MEDIUM signal         Reflected XSS candidate — unescaped HTML reflection  @ https://public-firing-range.appspot.com/reflected/parameter/head?q
+        evidence: {"request": "harmless marker payload", "payload": "paq91ac54\"><paq91ac54>", "status": 200, "reflected_literal": "<paq91ac54>"}
+  [PA-03] MEDIUM signal         Reflected XSS candidate — unescaped HTML reflection  @ https://public-firing-range.appspot.com/reflected/parameter/title?q
+        evidence: {"request": "harmless marker payload", "payload": "paq504b31\"><paq504b31>", "status": 200, "reflected_literal": "<paq504b31>"}
+  [PA-04] MEDIUM signal         Reflected XSS candidate — unescaped HTML reflection  @ https://public-firing-range.appspot.com/reflected/parameter/body_comment?q
+        evidence: {"request": "harmless marker payload", "payload": "paq95ea83\"><paq95ea83>", "status": 200, "reflected_literal": "<paq95ea83>"}
+  [PA-05] MEDIUM signal         Reflected XSS candidate — unescaped HTML reflection  @ https://public-firing-range.appspot.com/reflected/parameter/tagname?q
+        evidence: {"request": "harmless marker payload", "payload": "paq3e2706\"><paq3e2706>", "status": 200, "reflected_literal": "<paq3e2706>"}
+  [PA-06] MEDIUM signal         Reflected XSS candidate — unescaped HTML reflection  @ https://public-firing-range.appspot.com/reflected/parameter/attribute_unquoted?q
+        evidence: {"request": "harmless marker payload", "payload": "paq21425b\"><paq21425b>", "status": 200, "reflected_literal": "<paq21425b>"}
+  [PA-07] MEDIUM signal         Reflected XSS candidate — unescaped HTML reflection  @ https://public-firing-range.appspot.com/reflected/parameter/attribute_singlequoted?q
+        evidence: {"request": "harmless marker payload", "payload": "paq9f6331\"><paq9f6331>", "status": 200, "reflected_literal": "<paq9f6331>"}
+
+HARDENING NOTES: 2 (not counted as findings)
+
+Reports: evals/field/google-firing-range-reflected.json, evals/field/google-firing-range-reflected.md

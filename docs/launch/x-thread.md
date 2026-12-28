@@ -4,7 +4,7 @@
 **Recommended visual:** `assets/banner.png` (1280×420; source `assets/banner.svg`) + `assets/pwn-anything-demo.png` (1280×760 terminal evidence card; source SVG included). A 30–60s screen recording/GIF of `pwn-anything` on the local authorized lab is even better for post 1 or 2 if available.
 **Rule:** post the GitHub repo first, verify it is public, then publish this thread from the brand account / founder account. Attach media to posts 1 and 2 for the best reach. No fake metrics, no “guaranteed pwn any site”.
 
-> **Status: published 2026-12-28 from @abliteratedaiHQ.** Six-post thread with `assets/banner.png` on the root and `assets/pwn-anything-demo.png` on reply 1. Verified URLs, timestamps and baseline metrics are in [`publish-log.md`](publish-log.md). The copy below stays as the reusable launch playbook for future releases.
+> **Status: published 2026-12-28 from @abliteratedaiHQ.** Six-post thread with `assets/banner.png` on the root and `assets/pwn-anything-demo.png` on reply 1. Verified URLs, timestamps and baseline metrics are in [`publish-log.md`](publish-log.md). The copy below stays as the reusable launch playbook for future releases. **Historical note:** the posted thread described the v0.1.0 lab run (29 GETs → 6 evidence items); the later v0.1.1 field-driven fix and Google Firing Range validation are recorded in [`evals/field/README.md`](../../evals/field/README.md).
 
 ## Thread copy (English)
 

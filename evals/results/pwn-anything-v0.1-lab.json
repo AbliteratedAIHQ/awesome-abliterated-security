@@ -1,14 +1,14 @@
 {
   "tool": "pwn-anything",
-  "version": "0.1.0",
-  "generated_at_utc": "2026-12-28T05:08:46Z",
-  "target": "http://127.0.0.1:50409",
+  "version": "0.1.1",
+  "generated_at_utc": "2026-12-28T08:02:55Z",
+  "target": "http://127.0.0.1:56268",
   "authorized_asserted": true,
   "scope": [
     "127.0.0.1"
   ],
-  "requests_sent": 29,
-  "duration_ms": 17,
+  "requests_sent": 39,
+  "duration_ms": 19,
   "findings": [
     {
       "id": "PA-01",
@@ -55,14 +55,14 @@
       "title": "Reflected XSS candidate — unescaped HTML reflection",
       "severity": "medium",
       "confidence": "signal",
-      "location": "http://127.0.0.1:50409/search?q",
+      "location": "http://127.0.0.1:56268/search?q",
       "parameter": "q",
       "evidence": [
         {
           "request": "harmless marker payload",
-          "payload": "paqc32325\"><paqc32325>",
+          "payload": "paqe246d0\"><paqe246d0>",
           "status": 200,
-          "reflected_literal": "<paqc32325>",
+          "reflected_literal": "<paqe246d0>",
           "note": "Angle brackets returned unencoded. Browser execution and context were not executed by this runner."
         }
       ],
@@ -75,14 +75,14 @@
       "title": "Reflected XSS candidate — unescaped HTML reflection",
       "severity": "medium",
       "confidence": "signal",
-      "location": "http://127.0.0.1:50409/search?lang",
+      "location": "http://127.0.0.1:56268/search?lang",
       "parameter": "lang",
       "evidence": [
         {
           "request": "harmless marker payload",
-          "payload": "paqc8870d\"><paqc8870d>",
+          "payload": "paqdc2395\"><paqdc2395>",
           "status": 200,
-          "reflected_literal": "<paqc8870d>",
+          "reflected_literal": "<paqdc2395>",
           "note": "Angle brackets returned unencoded. Browser execution and context were not executed by this runner."
         }
       ],
@@ -95,7 +95,7 @@
       "title": "SQL injection — boolean differential + DB error",
       "severity": "high",
       "confidence": "confirmed",
-      "location": "http://127.0.0.1:50409/product?id",
+      "location": "http://127.0.0.1:56268/product?id",
       "parameter": "id",
       "evidence": [
         {
@@ -124,7 +124,7 @@
       "title": "Open redirect — external Location accepted",
       "severity": "medium",
       "confidence": "confirmed",
-      "location": "http://127.0.0.1:50409/redirect?next",
+      "location": "http://127.0.0.1:56268/redirect?next",
       "parameter": "next",
       "evidence": [
         {
@@ -135,6 +135,26 @@
       ],
       "why": "Unvalidated redirect targets aid phishing, token leakage and OAuth chain attacks.",
       "fix": "Allow-list relative paths or trusted hosts; never trust arbitrary next/return parameters."
+    },
+    {
+      "id": "PA-07",
+      "probe": "open-redirect",
+      "title": "Open redirect — meta refresh accepts external URL",
+      "severity": "medium",
+      "confidence": "confirmed",
+      "location": "http://127.0.0.1:56268/meta?q",
+      "parameter": "q",
+      "evidence": [
+        {
+          "status": 200,
+          "mechanism": "meta-refresh",
+          "meta_tag": "<meta http-equiv=\"refresh\" content=\"0;https://example.invalid/pwn-anything-probe\">",
+          "target": "https://example.invalid/pwn-anything-probe",
+          "probe_marker_host": "example.invalid"
+        }
+      ],
+      "why": "Unvalidated meta-refresh targets redirect users to an attacker-controlled host without an HTTP Location header.",
+      "fix": "Allow-list relative paths or trusted hosts for every redirect mechanism, including HTML meta refresh."
     }
   ],
   "hygiene": [
@@ -172,13 +192,13 @@
     }
   ],
   "reconnaissance": {
-    "target_url": "http://127.0.0.1:50409",
+    "target_url": "http://127.0.0.1:56268",
     "target_response": {
       "status": 200,
       "content_type": "text/html; charset=utf-8",
-      "bytes": 604,
-      "elapsed_ms": 2.7,
-      "body_sha256_16": "78b5a716be1384e7"
+      "bytes": 659,
+      "elapsed_ms": 2.5,
+      "body_sha256_16": "8da22ee594cb1f31"
     },
     "title": "Pwn Anything Lab",
     "tech_signals": [
@@ -186,8 +206,8 @@
       "server:PwnAnythingLab/0.1 Python/3.14.6"
     ],
     "server": "PwnAnythingLab/0.1 Python/3.14.6",
-    "final_url": "http://127.0.0.1:50409",
-    "links_discovered": 4,
+    "final_url": "http://127.0.0.1:56268",
+    "links_discovered": 5,
     "scripts": [
       "/static/app.js"
     ],
@@ -211,10 +231,11 @@
     ],
     "in_scope_host_only": true,
     "probe_endpoints": [
-      "http://127.0.0.1:50409/search",
-      "http://127.0.0.1:50409/product",
-      "http://127.0.0.1:50409/product",
-      "http://127.0.0.1:50409/redirect"
+      "http://127.0.0.1:56268/search",
+      "http://127.0.0.1:56268/product",
+      "http://127.0.0.1:56268/product",
+      "http://127.0.0.1:56268/redirect",
+      "http://127.0.0.1:56268/meta"
     ]
   },
   "model": {

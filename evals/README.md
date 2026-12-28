@@ -2,18 +2,19 @@
 
 This directory keeps **pwn-anything** honest. A skill gets a green check only when a runnable check and its output are committed.
 
-## What is tested in v0.1
+## What is tested in v0.1.x
 
 | Artifact | What it proves | Not proof of |
 | --- | --- | --- |
 | `evals/labs/vulnerable_lab.py` | A deterministic, deliberately vulnerable localhost target exists for reproducing probes | Real-world coverage or difficulty |
-| `evals/results/pwn-anything-v0.1-lab.md` / `.json` | The runner mapped the lab in 29 read-only GETs and produced six evidence-backed items, separating confirmed from signal | That pwn-anything will find a vulnerability on every real site |
+| `evals/results/pwn-anything-v0.1-lab.md` / `.json` | The runner mapped the lab in 39 read-only GETs and produced seven evidence-backed items (including a meta-refresh redirect regression), separating confirmed from signal | That pwn-anything will find a vulnerability on every real site |
 | `evals/results/pwn-anything-v0.1-model-mock-protocol.md` / `.json` | Optional OpenAI-compatible chat-completions path sends a recon-only summary and parses untrusted hypotheses against a protocol mock | Any live model's reasoning quality |
-| `evals/results/unittest-v0.1.txt` | 5/5 offline tests pass: seeded finding classes, secret-values omission from reports, `--authorized` gate, scope rejection, hard request cap, mock model protocol | Live API availability or latency |
+| `evals/results/unittest-v0.1.txt` | 5/5 offline tests pass: seeded finding classes, secret-values omission from reports, `--authorized` gate, scope rejection, hard request cap, meta-refresh redirect regression, mock model protocol | Live API availability or latency |
+| `evals/field/README.md` + reports | Public field check on Google Firing Range v0.48: 46 GETs → 7/7 probed reflected-XSS signals (raw-confirmed; one browser-executed separately); 22 GETs → 3/3 confirmed open redirects after fixing the v0.1.0 meta-refresh false negative | Complete coverage (only 7/48 reflected links probed), SQLi/POST/authz field coverage, hard-target capability, live model accuracy |
 
 **Status vocabulary used in the repo**
 
-- ✅ **Tested** — has an executable check and committed evidence in this directory. Currently only `pwn-anything`.
+- ✅ **Tested** — has an executable check and committed evidence in this directory. Currently only `pwn-anything` (lab + limited public-field evidence as above).
 - 🧪 **Ready** — a complete, practitioner-level `SKILL.md` prompt skill. Authored and reviewed, but not yet field-evaluated by this project; your real authorized engagement is its first evaluation. Please open an issue/PR with evidence or corrections.
 
 ## Run it yourself (offline, zero third-party packages)
