@@ -28,7 +28,7 @@ Practical subset if GitHub caps apply: `awesome-list`, `security`, `ai-security`
 
 ## Social preview
 
-Upload a PNG export of `assets/banner.svg` as repository Social Preview (Settings → General → Social preview, 1280×640 recommended; export with padding or use `assets/social-preview.png` if present).
+Upload `assets/social-preview.png` (1280×640, `assets/banner.png` padded on the dark background) as repository Social Preview (Settings → General → Social preview). Uploaded and verified 2026-12-28.
 
 ## README links / attribution
 
