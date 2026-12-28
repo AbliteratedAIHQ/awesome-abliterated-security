@@ -1,6 +1,6 @@
 # X launch pack — v0.1
 
-**Repo:** https://github.com/mrchen1225/awesome-abliterated-security
+**Repo:** https://github.com/AbliteratedAIHQ/awesome-abliterated-security
 **Recommended visual:** `assets/banner.png` (1280×420; source `assets/banner.svg`) + `assets/pwn-anything-demo.png` (1280×760 terminal evidence card; source SVG included). A 30–60s screen recording/GIF of `pwn-anything` on the local authorized lab is even better for post 1 or 2 if available.
 **Rule:** post the GitHub repo first, verify it is public, then publish this thread from the brand account / founder account. Attach media to posts 1 and 2 for the best reach. No fake metrics, no “guaranteed pwn any site”.
 
@@ -21,7 +21,7 @@ Drop-in SKILL.md files that turn your AI agent into a sharper security operator:
 25 AI attack & defense
 
 MIT. Free. No signup.
-https://github.com/mrchen1225/awesome-abliterated-security
+https://github.com/AbliteratedAIHQ/awesome-abliterated-security
 ```
 
 **Attach:** `assets/banner.png`.
@@ -90,7 +90,7 @@ Bring your own agent: Claude Code, Codex, ARTEX, Strix, PentAGI, Aider, OpenCode
 
 Star it. Break it. PR your own skill.
 
-https://github.com/mrchen1225/awesome-abliterated-security
+https://github.com/AbliteratedAIHQ/awesome-abliterated-security
 
 Built by @abliteratedaiHQ · authorized targets only
 ```
@@ -103,7 +103,7 @@ Security practitioners don't want another AI “activity”.
 They want sharper weapons.
 
 100 skills. Open source. Evidence first.
-https://github.com/mrchen1225/awesome-abliterated-security
+https://github.com/AbliteratedAIHQ/awesome-abliterated-security
 ```
 
 ## Media checklist

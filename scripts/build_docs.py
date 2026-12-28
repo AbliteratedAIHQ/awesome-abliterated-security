@@ -10,7 +10,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-REPO_URL = "https://github.com/mrchen1225/awesome-abliterated-security"
+REPO_URL = "https://github.com/AbliteratedAIHQ/awesome-abliterated-security"
 API_URL = "https://abliteratedai.io/?utm_source=github&utm_medium=referral&utm_campaign=awesome_abliterated_security&utm_content=llms"
 
 CATALOG = {

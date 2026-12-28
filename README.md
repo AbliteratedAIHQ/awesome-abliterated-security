@@ -244,7 +244,7 @@ Each skill is one folder with a `SKILL.md`: **what it gets you → when to use �
 **Option A — add to an agent that reads skills** (Claude Code shown; use your agent's skills directory for others):
 
 ```bash
-git clone https://github.com/mrchen1225/awesome-abliterated-security.git
+git clone https://github.com/AbliteratedAIHQ/awesome-abliterated-security.git
 cp -R awesome-abliterated-security/skills/web-pwn/pwn-anything ~/.claude/skills/
 ```
 
@@ -296,7 +296,7 @@ export OPENAI_BASE_URL="https://api.abliteratedai.io/v1"
 
 - **v0.3.0 — this release:** 100 authored skills; flagship `pwn-anything` v0.3.0 with context-adaptive reflection detection, expanded SQLi evidence and configurable scan breadth; synthetic lab + four famous public challenge sets with raw evidence, **100% detection on 51/51 attempted known-positive cases**, browser proof and tests, MIT.
 - **Next:** deeper `pwn-anything` coverage (authenticated sessions, POST/JSON inputs, more evidence classes) and executable evals/adapters for the top skills driven by practitioner field reports.
-- **Always:** more concrete weapons for red team, threat intel and defending AI attacks, checked by reproducible evidence — never hype. Which skill should we build next? [Open an issue](https://github.com/mrchen1225/awesome-abliterated-security/issues) or PR it.
+- **Always:** more concrete weapons for red team, threat intel and defending AI attacks, checked by reproducible evidence — never hype. Which skill should we build next? [Open an issue](https://github.com/AbliteratedAIHQ/awesome-abliterated-security/issues) or PR it.
 
 ## 🤝 Contributing
 

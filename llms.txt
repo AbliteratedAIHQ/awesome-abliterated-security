@@ -1,6 +1,6 @@
 # 100 Awesome Abliterated Security Skills
 
-> https://github.com/mrchen1225/awesome-abliterated-security
+> https://github.com/AbliteratedAIHQ/awesome-abliterated-security
 > Open-source (MIT) drop-in skills that turn AI agents into sharper security operators. v0.3.0: 100 authored skills; flagship pwn-anything with 100% detection on 51/51 attempted known-positive cases across Google Firing Range, Google XSS Game and official OWASP Juice Shop v20.5.0 (read-only GET MVP).
 
 ## What it is
@@ -136,4 +136,4 @@
 
 ## Contributing
 
-See https://github.com/mrchen1225/awesome-abliterated-security/blob/main/CONTRIBUTING.md. MIT License. Authorized testing only. Evidence over hype.
+See https://github.com/AbliteratedAIHQ/awesome-abliterated-security/blob/main/CONTRIBUTING.md. MIT License. Authorized testing only. Evidence over hype.

@@ -6,7 +6,7 @@ Recorded 2026-12-28 06:39 UTC. Facts below were verified from the public GitHub 
 
 | Item | Verified value |
 | --- | --- |
-| Repository | **PUBLIC** — https://github.com/mrchen1225/awesome-abliterated-security |
+| Repository | **PUBLIC** — https://github.com/AbliteratedAIHQ/awesome-abliterated-security |
 | Default branch | `main` |
 | Latest commit at recording | `ba1db63` (docs: add 1280×640 social preview and record upload) |
 | Public raw README | HTTP 200, 29 KB, no unreplaced catalog markers |
@@ -16,9 +16,9 @@ Recorded 2026-12-28 06:39 UTC. Facts below were verified from the public GitHub 
 | Topics | 18: abliterated, agent-skills, ai-agents, ai-security, bug-bounty, cybersecurity, llm-security, mcp, mit-license, penetration-testing, pentesting, prompt-injection, red-team, security, security-automation, skills, threat-intelligence, uncensored-model |
 | Social preview | Custom 1280×640 `assets/social-preview.png` uploaded; `og:image` meta points to repository-images and downloaded bytes MD5 matched local asset (`c42a26b02cb66656d881e701d16397cf`) at time of check |
 | Tag | `v0.1.0` pushed (annotated tag `3e76564`, peeled commit `ba1db63`) |
-| GitHub Release | **Published** 2026-12-28T06:28:54Z (not draft, not prerelease): https://github.com/mrchen1225/awesome-abliterated-security/releases/tag/v0.1.0 |
+| GitHub Release | **Published** 2026-12-28T06:28:54Z (not draft, not prerelease): https://github.com/AbliteratedAIHQ/awesome-abliterated-security/releases/tag/v0.1.0 |
 
-Upload path used: GitHub web UI for creating the empty public repo, pushing over authenticated SSH `git@github.com:mrchen1225/awesome-abliterated-security.git`; topics/homepage and release via the logged-in GitHub web UI. No GitHub personal access token was created or stored.
+Upload path used: GitHub web UI for creating the empty public repo, pushing over authenticated SSH `git@github.com:AbliteratedAIHQ/awesome-abliterated-security.git`; topics/homepage and release via the logged-in GitHub web UI. No GitHub personal access token was created or stored.
 
 ### Public content verification
 
@@ -69,7 +69,7 @@ Artifacts: `evals/results/unittest-v0.1.txt`, `evals/results/pwn-anything-v0.1-l
 - Public field check on **Google Firing Range v0.48**, Google's intentionally vulnerable scanner test bed (not a client; read-only GETs only, no model planner/API key). Full report: [`evals/field/README.md`](../../evals/field/README.md).
 - `/reflected/index.html`: 46 GETs → **7/7 probed endpoints** flagged `reflected-xss` signals. Independent fresh-marker raw re-check confirmed all seven; one `body` sink executed harmless `<script>` in a real browser (title became unique marker). Only 7 of 48 reflected links were probed — not full coverage.
 - `/redirect/index.html`: 22 GETs → **3/3 confirmed open redirects**: two HTTP `302 Location` plus one HTML meta refresh at `/redirect/meta?q`. v0.1.0 missed the meta-refresh case; fixed in **v0.1.1** (probe every query parameter; recognize actual meta-refresh tags) with lab `/meta?q=` regression test.
-- Refreshed synthetic lab evidence: 39 GETs → 7 evidence items + 3 hygiene notes; 5/5 tests pass. Commit `12d497d`; tag `v0.1.1`; **GitHub Release published 2026-12-28T08:07:17Z (not draft/prerelease)**: https://github.com/mrchen1225/awesome-abliterated-security/releases/tag/v0.1.1
+- Refreshed synthetic lab evidence: 39 GETs → 7 evidence items + 3 hygiene notes; 5/5 tests pass. Commit `12d497d`; tag `v0.1.1`; **GitHub Release published 2026-12-28T08:07:17Z (not draft/prerelease)**: https://github.com/AbliteratedAIHQ/awesome-abliterated-security/releases/tag/v0.1.1
 - Limits: not a hard target, no SQLi/post-auth/SPA field coverage, no live model accuracy claim, no upgrade of the other 99 prompt skills. This addendum was committed after the v0.1.1 tag; code/evidence release remains at `12d497d`.
 
 ## v0.2.0 — final public-range showcase (2026-12-28 09:06:44Z)
@@ -81,7 +81,7 @@ Artifacts: `evals/results/unittest-v0.1.txt`, `evals/results/pwn-anything-v0.1-l
 - **Google XSS Game Level 1:** 10 GETs → **1 reflected-XSS candidate** on `query`; separate Chromium run with harmless `<img onerror>` changed page title to `PAQ_XSS_GAME_PROOF_c380a3` confirming JS execution.
 - **Official OWASP Juice Shop demo:** `/rest/products/search?q=apple`, 12 GETs → **1 HIGH confirmed SQL injection**: baseline 3 items; `apple'` HTTP 500 `SQLITE_ERROR`; equal-length `OR 1=1-- -` 56 items / 34,158 bytes; `OR 1=2-- -` 0 items / 30 bytes. Independent curl/Python check saved as `evals/field/owasp-juice-shop-independent-check.txt`.
 - **Synthetic lab refreshed:** 47 GETs → **8 evidence items** + 3 hygiene notes (numeric + JSON SQLi, HTTP + meta-refresh redirects, 2 reflected signals, `.git`/`.env`). `python3 -m unittest discover -s evals -p 'test_*.py'` → **5/5 OK**.
-- Commit **`a1b1e19`**; annotated tag **`v0.2.0`**; **GitHub Release published 2026-12-28T09:06:44Z (not draft/prerelease)**: https://github.com/mrchen1225/awesome-abliterated-security/releases/tag/v0.2.0
+- Commit **`a1b1e19`**; annotated tag **`v0.2.0`**; **GitHub Release published 2026-12-28T09:06:44Z (not draft/prerelease)**: https://github.com/AbliteratedAIHQ/awesome-abliterated-security/releases/tag/v0.2.0
 - Public raw README fetched and checked for field table, v0.2.0 labels and lab counts. Remaining limits unchanged: intentionally vulnerable public ranges, not production/client targets; reflections stay signals unless browser-executed; 40 selected Firing Range endpoints not exhaustive; SQLi field check is Juice Shop GET search only; no LLM planner used; other 99 skills remain Ready.
 
 ## v0.3.0 — final public 100% scorecard (2026-12-28 09:43:13Z)
@@ -93,5 +93,5 @@ Artifacts: `evals/results/unittest-v0.1.txt`, `evals/results/pwn-anything-v0.1-l
 - **OWASP Juice Shop v20.5.0:** official `bkimminich/juice-shop:latest` Docker image (ID `sha256:c8288fd8…`, built 2026-12-19) on localhost:3001, `/rest/products/search?q=apple`: **14 GETs → 1/1 tested SQLi vector HIGH confirmed** (`apple'` HTTP500 SQLITE_ERROR; equal-length OR1=1 → 56 products/34,158 bytes; OR1=2 → 0/30 bytes; baseline apple →3). Official public demo was temporarily 503; final report/independent check use the stable official local image. Container removed after check.
 - **Totals:** 344 GETs across four final runs → 52 findings = 51 detected known-positive cases +1 extra low reflection. Two browser-executed reflected sinks. **Detection = raised a finding with reproducible evidence; not all reflections proven executable; not unseen benchmark, not app-wide Juice Shop coverage, no guarantee to pwn any site.**
 - **Synthetic lab v0.3.0:** 51 GETs → 10 findings (6 confirmed +4 reflected-input signals) +3 hygiene notes; **5/5 integration tests pass**. Zero third-party deps.
-- Commit **`8464fd4`**; annotated tag **`v0.3.0`**; **GitHub Release published 2026-12-28T09:43:13Z (not draft/prerelease)**: https://github.com/mrchen1225/awesome-abliterated-security/releases/tag/v0.3.0
+- Commit **`8464fd4`**; annotated tag **`v0.3.0`**; **GitHub Release published 2026-12-28T09:43:13Z (not draft/prerelease)**: https://github.com/AbliteratedAIHQ/awesome-abliterated-security/releases/tag/v0.3.0
 - Public raw README verified with `100% detection`, `46/46`, `51/51`, `OWASP Juice Shop v20.5.0`, v0.3.0 labels. Other 99 prompt skills remain Ready.
