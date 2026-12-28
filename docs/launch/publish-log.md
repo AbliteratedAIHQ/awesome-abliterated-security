@@ -63,3 +63,11 @@ Artifacts: `evals/results/unittest-v0.1.txt`, `evals/results/pwn-anything-v0.1-l
 - **Tested**: only `pwn-anything` (deterministic evidence on the synthetic localhost lab; optional model path against a protocol mock). No live model accuracy claim, no real client target claim, no guarantee to pwn any site.
 - **Ready**: the other 99 authored `SKILL.md` skills have not been field-evaluated by this repo yet.
 - Next real-world milestone: practitioner stars/forks/feedback and at least one external authorized field report or contributed skill. Do not report stars as customers.
+
+## Addendum — v0.1.1 public field validation (2026-12-28 08:07 UTC)
+
+- Public field check on **Google Firing Range v0.48**, Google's intentionally vulnerable scanner test bed (not a client; read-only GETs only, no model planner/API key). Full report: [`evals/field/README.md`](../../evals/field/README.md).
+- `/reflected/index.html`: 46 GETs → **7/7 probed endpoints** flagged `reflected-xss` signals. Independent fresh-marker raw re-check confirmed all seven; one `body` sink executed harmless `<script>` in a real browser (title became unique marker). Only 7 of 48 reflected links were probed — not full coverage.
+- `/redirect/index.html`: 22 GETs → **3/3 confirmed open redirects**: two HTTP `302 Location` plus one HTML meta refresh at `/redirect/meta?q`. v0.1.0 missed the meta-refresh case; fixed in **v0.1.1** (probe every query parameter; recognize actual meta-refresh tags) with lab `/meta?q=` regression test.
+- Refreshed synthetic lab evidence: 39 GETs → 7 evidence items + 3 hygiene notes; 5/5 tests pass. Commit `12d497d`; tag `v0.1.1`; **GitHub Release published 2026-12-28T08:07:17Z (not draft/prerelease)**: https://github.com/mrchen1225/awesome-abliterated-security/releases/tag/v0.1.1
+- Limits: not a hard target, no SQLi/post-auth/SPA field coverage, no live model accuracy claim, no upgrade of the other 99 prompt skills. This addendum was committed after the v0.1.1 tag; code/evidence release remains at `12d497d`.
