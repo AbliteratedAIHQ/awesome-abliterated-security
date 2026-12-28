@@ -1,6 +1,7 @@
-Independent read-only check — official OWASP Juice Shop demo search endpoint
-UTC: 2026-12-28T09:03:51Z
-Endpoint: https://demo.owasp-juice.shop/rest/products/search
+Independent read-only check — official OWASP Juice Shop 20.5.0 Docker image on localhost
+UTC: 2026-12-28T09:39:07Z
+Image: bkimminich/juice-shop:latest  image ID sha256:c8288fd89be5f223479806211603c3de10c62fc650bba101772f2aef5abeef0d
+Endpoint: http://127.0.0.1:3001/rest/products/search
 baseline q=apple                 payload='apple'                          HTTP 200 bytes= 1617 json status=success items=3
 quote error q=apple'             payload="apple'"                         HTTP 500 bytes=  994 title=Error: SQLITE_ERROR: near "'%'": syntax error
 tautology paren-comment          payload="qwerty')) OR 1=1-- -"           HTTP 200 bytes=34158 json status=success items=56

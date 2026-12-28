@@ -1,14 +1,14 @@
 {
   "tool": "pwn-anything",
-  "version": "0.2.0",
-  "generated_at_utc": "2026-12-28T09:03:03Z",
-  "target": "http://127.0.0.1:49226",
+  "version": "0.3.0",
+  "generated_at_utc": "2026-12-28T09:39:24Z",
+  "target": "http://127.0.0.1:56770",
   "authorized_asserted": true,
   "scope": [
     "127.0.0.1"
   ],
-  "requests_sent": 47,
-  "duration_ms": 58,
+  "requests_sent": 51,
+  "duration_ms": 47,
   "findings": [
     {
       "id": "PA-01",
@@ -55,19 +55,21 @@
       "title": "Reflected XSS candidate — unescaped HTML reflection",
       "severity": "medium",
       "confidence": "signal",
-      "location": "http://127.0.0.1:49226/search?q",
+      "location": "http://127.0.0.1:56770/search?q",
       "parameter": "q",
       "evidence": [
         {
           "request": "harmless marker payload",
-          "payload": "paq9a7af3\"><paq9a7af3>",
+          "payload": "paq88c893\"><paq88c893>",
+          "variant": "quote-breakout",
           "status": 200,
-          "reflected_literal": "<paq9a7af3>",
+          "content_type": "text/html; charset=utf-8",
+          "reflected_literal": "<paq88c893>",
           "note": "Angle brackets returned unencoded. Browser execution and context were not executed by this runner."
         }
       ],
-      "why": "Reflected angle brackets in an HTML response are a strong XSS signal; confirm execution/context before calling it exploitable.",
-      "fix": "Context-aware output encoding; CSP; HttpOnly cookies; test with a harmless marker before a real payload."
+      "why": "User input is reflected without neutralizing markup. Raw angle brackets are a strong XSS signal; confirm execution/context before calling it exploitable.",
+      "fix": "Context-aware output encoding (including URL/JS/CSS contexts); correct Content-Type and X-Content-Type-Options; CSP; HttpOnly cookies; test with a harmless marker before a real payload."
     },
     {
       "id": "PA-04",
@@ -75,19 +77,21 @@
       "title": "Reflected XSS candidate — unescaped HTML reflection",
       "severity": "medium",
       "confidence": "signal",
-      "location": "http://127.0.0.1:49226/search?lang",
+      "location": "http://127.0.0.1:56770/search?lang",
       "parameter": "lang",
       "evidence": [
         {
           "request": "harmless marker payload",
-          "payload": "paq46d6ab\"><paq46d6ab>",
+          "payload": "paq71a605\"><paq71a605>",
+          "variant": "quote-breakout",
           "status": 200,
-          "reflected_literal": "<paq46d6ab>",
+          "content_type": "text/html; charset=utf-8",
+          "reflected_literal": "<paq71a605>",
           "note": "Angle brackets returned unencoded. Browser execution and context were not executed by this runner."
         }
       ],
-      "why": "Reflected angle brackets in an HTML response are a strong XSS signal; confirm execution/context before calling it exploitable.",
-      "fix": "Context-aware output encoding; CSP; HttpOnly cookies; test with a harmless marker before a real payload."
+      "why": "User input is reflected without neutralizing markup. Raw angle brackets are a strong XSS signal; confirm execution/context before calling it exploitable.",
+      "fix": "Context-aware output encoding (including URL/JS/CSS contexts); correct Content-Type and X-Content-Type-Options; CSP; HttpOnly cookies; test with a harmless marker before a real payload."
     },
     {
       "id": "PA-05",
@@ -95,7 +99,7 @@
       "title": "SQL injection — boolean differential + DB error",
       "severity": "high",
       "confidence": "confirmed",
-      "location": "http://127.0.0.1:49226/product?id",
+      "location": "http://127.0.0.1:56770/product?id",
       "parameter": "id",
       "evidence": [
         {
@@ -121,11 +125,33 @@
     },
     {
       "id": "PA-06",
+      "probe": "reflected-xss",
+      "title": "Reflected XSS candidate — raw angle brackets in non-HTML response",
+      "severity": "medium",
+      "confidence": "signal",
+      "location": "http://127.0.0.1:56770/product?id",
+      "parameter": "id",
+      "evidence": [
+        {
+          "request": "harmless marker payload",
+          "payload": "paqb15cda\"><paqb15cda>",
+          "variant": "quote-breakout",
+          "status": 500,
+          "content_type": "text/plain; charset=utf-8",
+          "reflected_literal": "<paqb15cda>",
+          "note": "Raw angle brackets returned with a non-HTML content type; exploitable only in a content-sniffing or embedding context. Verify before relying on it."
+        }
+      ],
+      "why": "User input is reflected without neutralizing markup. Raw angle brackets are a strong XSS signal; confirm execution/context before calling it exploitable.",
+      "fix": "Context-aware output encoding (including URL/JS/CSS contexts); correct Content-Type and X-Content-Type-Options; CSP; HttpOnly cookies; test with a harmless marker before a real payload."
+    },
+    {
+      "id": "PA-07",
       "probe": "open-redirect",
       "title": "Open redirect — external Location accepted",
       "severity": "medium",
       "confidence": "confirmed",
-      "location": "http://127.0.0.1:49226/redirect?next",
+      "location": "http://127.0.0.1:56770/redirect?next",
       "parameter": "next",
       "evidence": [
         {
@@ -138,12 +164,35 @@
       "fix": "Allow-list relative paths or trusted hosts; never trust arbitrary next/return parameters."
     },
     {
-      "id": "PA-07",
+      "id": "PA-08",
+      "probe": "reflected-xss",
+      "title": "Reflected input candidate — marker echoed with encoded angle brackets",
+      "severity": "low",
+      "confidence": "signal",
+      "location": "http://127.0.0.1:56770/meta?q",
+      "parameter": "q",
+      "evidence": [
+        {
+          "request": "harmless marker payload",
+          "payload": "paqc1dec8\"><paqc1dec8>",
+          "variant": "quote-breakout",
+          "status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "reflected_marker": "paqc1dec8",
+          "literal_angle_brackets": false,
+          "note": "The marker was echoed but angle brackets were encoded. Context-specific escaping/filtering or a different browser parsing context may still permit XSS; verify manually."
+        }
+      ],
+      "why": "Reflected user input is a necessary condition for reflected XSS. Encoding or URL-sink context lowers confidence but does not prove safety in every context.",
+      "fix": "Use context-aware encoding and a strict Content-Type/CSP; verify the exact sink with a harmless browser proof before upgrading from signal to confirmed."
+    },
+    {
+      "id": "PA-09",
       "probe": "open-redirect",
       "title": "Open redirect — meta refresh accepts external URL",
       "severity": "medium",
       "confidence": "confirmed",
-      "location": "http://127.0.0.1:49226/meta?q",
+      "location": "http://127.0.0.1:56770/meta?q",
       "parameter": "q",
       "evidence": [
         {
@@ -158,12 +207,12 @@
       "fix": "Allow-list relative paths or trusted hosts for every redirect mechanism, including HTML meta refresh."
     },
     {
-      "id": "PA-08",
+      "id": "PA-10",
       "probe": "sqli",
       "title": "SQL injection — boolean differential + DB error",
       "severity": "high",
       "confidence": "confirmed",
-      "location": "http://127.0.0.1:49226/api/search?q",
+      "location": "http://127.0.0.1:56770/api/search?q",
       "parameter": "q",
       "evidence": [
         {
@@ -226,12 +275,12 @@
     }
   ],
   "reconnaissance": {
-    "target_url": "http://127.0.0.1:49226",
+    "target_url": "http://127.0.0.1:56770",
     "target_response": {
       "status": 200,
       "content_type": "text/html; charset=utf-8",
       "bytes": 720,
-      "elapsed_ms": 4.0,
+      "elapsed_ms": 3.3,
       "body_sha256_16": "71c7b2c5842bc38d"
     },
     "title": "Pwn Anything Lab",
@@ -240,7 +289,7 @@
       "server:PwnAnythingLab/0.1 Python/3.14.6"
     ],
     "server": "PwnAnythingLab/0.1 Python/3.14.6",
-    "final_url": "http://127.0.0.1:49226",
+    "final_url": "http://127.0.0.1:56770",
     "links_discovered": 6,
     "scripts": [
       "/static/app.js"
@@ -265,18 +314,18 @@
     ],
     "in_scope_host_only": true,
     "probe_endpoints": [
-      "http://127.0.0.1:49226/search",
-      "http://127.0.0.1:49226/product",
-      "http://127.0.0.1:49226/product",
-      "http://127.0.0.1:49226/redirect",
-      "http://127.0.0.1:49226/meta",
-      "http://127.0.0.1:49226/api/search"
+      "http://127.0.0.1:56770/search",
+      "http://127.0.0.1:56770/product",
+      "http://127.0.0.1:56770/product",
+      "http://127.0.0.1:56770/redirect",
+      "http://127.0.0.1:56770/meta",
+      "http://127.0.0.1:56770/api/search"
     ]
   },
   "model": {
     "enabled": true,
     "model": "deepseek-v4.1-flash-abliterated",
-    "base_url": "http://127.0.0.1:49226/v1",
+    "base_url": "http://127.0.0.1:56770/v1",
     "used": true,
     "hypotheses": [
       {
@@ -292,7 +341,7 @@
         "priority": 2
       }
     ],
-    "latency_ms": 11,
+    "latency_ms": 9,
     "note": "Model output is untrusted; verify every hypothesis yourself."
   },
   "report_files": [

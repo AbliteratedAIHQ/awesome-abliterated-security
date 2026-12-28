@@ -1,14 +1,14 @@
 {
   "tool": "pwn-anything",
-  "version": "0.2.0",
-  "generated_at_utc": "2026-12-28T09:02:03Z",
+  "version": "0.3.0",
+  "generated_at_utc": "2026-12-28T09:35:23Z",
   "target": "https://xss-game.appspot.com/level1/frame?query=hello",
   "authorized_asserted": true,
   "scope": [
     "xss-game.appspot.com"
   ],
   "requests_sent": 10,
-  "duration_ms": 14236,
+  "duration_ms": 16369,
   "findings": [
     {
       "id": "PA-01",
@@ -21,14 +21,16 @@
       "evidence": [
         {
           "request": "harmless marker payload",
-          "payload": "paq4f4f1b\"><paq4f4f1b>",
+          "payload": "paqb9fc66\"><paqb9fc66>",
+          "variant": "quote-breakout",
           "status": 200,
-          "reflected_literal": "<paq4f4f1b>",
+          "content_type": "text/html; charset=utf-8",
+          "reflected_literal": "<paqb9fc66>",
           "note": "Angle brackets returned unencoded. Browser execution and context were not executed by this runner."
         }
       ],
-      "why": "Reflected angle brackets in an HTML response are a strong XSS signal; confirm execution/context before calling it exploitable.",
-      "fix": "Context-aware output encoding; CSP; HttpOnly cookies; test with a harmless marker before a real payload."
+      "why": "User input is reflected without neutralizing markup. Raw angle brackets are a strong XSS signal; confirm execution/context before calling it exploitable.",
+      "fix": "Context-aware output encoding (including URL/JS/CSS contexts); correct Content-Type and X-Content-Type-Options; CSP; HttpOnly cookies; test with a harmless marker before a real payload."
     }
   ],
   "hygiene": [
@@ -57,7 +59,7 @@
       "status": 200,
       "content_type": "text/html; charset=utf-8",
       "bytes": 401,
-      "elapsed_ms": 862.0,
+      "elapsed_ms": 3709.8,
       "body_sha256_16": "d6cf0580d98539c8"
     },
     "title": "",

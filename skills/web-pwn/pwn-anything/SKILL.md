@@ -7,16 +7,16 @@ description: "Authorized, evidence-first web kill-chain mapper. Use when a secur
 
 **One command. Authorized URL → attack surface → payload hypotheses → evidence → report.**
 
-**Category:** Web / Offensive · **Status:** ✅ Tested (v0.2.0 field-validated) · **Runner:** `runners/pwn_anything.py` · **License:** MIT
+**Category:** Web / Offensive · **Status:** ✅ Tested (v0.3.0 field-validated · 100% on 51/51 attempted known-positive cases) · **Runner:** `runners/pwn_anything.py` · **License:** MIT
 
-> The flagship skill of **100 Awesome Abliterated Security Skills**. v0.2.0 is a read-only GET evidence mapper with an optional model planner. Field-tested on Google Firing Range, Google XSS Game and the official OWASP Juice Shop demo. It does **not** claim to pwn every site; it proves what it can and labels the rest as hypotheses. That honesty is part of the weapon.
+> The flagship skill of **100 Awesome Abliterated Security Skills**. v0.3.0 is a read-only GET evidence mapper with an optional model planner. Field-tested on Google Firing Range, Google XSS Game and the official OWASP Juice Shop v20.5.0 Docker image: **100% detection (51/51) on the known-positive cases attempted**. It does **not** claim to pwn every site; it proves what it can and labels the rest as hypotheses. That honesty is part of the weapon.
 
 ## What it gets you
 
 Instead of a wall of scanner output, you get a short list of **defensible findings** plus next hypotheses:
 
 - attack surface: title, tech hints, forms, GET endpoints, JS endpoint hints;
-- deterministic findings with raw evidence: SQL injection (quote-error signature and controlled true/false differentials — numeric, stacked-predicate JSON APIs and HTML responses), reflected XSS candidates (unescaped marker), HTTP and meta-refresh open redirects, exposed `/.git/HEAD`, exposed `/.env` (variable names only — values never printed);
+- deterministic findings with raw evidence: SQL injection (quote-error signature and controlled true/false differentials — numeric, stacked-predicate JSON APIs and HTML responses), reflected-XSS / input candidates via context-adaptive harmless markers (quote breakout, tag-shaped token, parseable URL marker; HTML, error-status, JSON/text content-sniffing, URL-sink and encoded-reflection evidence), HTTP and meta-refresh open redirects, exposed `/.git/HEAD`, exposed `/.env` (variable names only — values never printed);
 - hardening notes (missing headers, weak cookie flags, banners) kept separate from findings;
 - optional model-generated, clearly unverified next-probe hypotheses.
 
@@ -69,7 +69,7 @@ Install for an agent that reads skills: copy this directory to the agent's skill
 2. **Non-invasive recon.** GET the target, parse title/tech hints/forms/links/scripts, inspect `robots.txt` hints. No brute force, no directory fuzzing, no login attempts.
 3. **Probe the discovered GET inputs.** For each discovered query parameter:
    - SQLi: quote error signature plus boolean true/false differentials. Numeric and quoted tests compare with baseline; when a database error confirms injectable syntax, equal-length stacked-predicate pairs (e.g. `OR 1=1` vs `OR 1=2`) test for an expanded or reduced result set. JSON collection counts (`json_items_true`/`json_items_false`) and/or large same-format body differentials become explicit evidence.
-   - Reflection: harmless unique angle-bracket marker, only reports when returned unencoded in HTML as a **signal**.
+   - Reflection: unique markers adapted to the observed filter/context, always a **signal** until browser execution is shown. Reports unescaped raw `<marker>` in HTML, raw angle brackets in JSON/text responses (content-sniffing/embedding candidate), lower-confidence echoed marker with encoded brackets, and lower-confidence reflected valid URL carrying the marker. Evidence records payload, variant, HTTP status and content type.
    - Open redirect: every query parameter is tested using reserved `example.invalid` as marker host; both HTTP `3xx Location` and actual HTML `<meta http-equiv="refresh">` directives count as confirmed evidence.
 4. **Check two classic disclosures.** `/.git/HEAD` and `/.env` (values never echoed, only variable names).
 5. **Optional model planner.** Send the *recon summary only* to an OpenAI-compatible endpoint; receive up to 6 hypotheses. Hypotheses are untrusted and never silently become findings.
@@ -96,15 +96,16 @@ Install for an agent that reads skills: copy this directory to the agent's skill
 
 Payloads, SQL fragments, gadget notes and exploit explanations often look “malicious” to over-aligned models, which respond with hedging or refusal instead of useful next probes. AbliteratedAI’s DeepSeek V4.1 Flash Abliterated is a good fast planner for high-volume payload ideas; GLM‑5.4 Abliterated suits longer chain planning. Deterministic probes remain the ground truth.
 
-## Tested evidence (v0.2.0)
+## Tested evidence (v0.3.0)
 
 - Offline integration suite: `python3 -m unittest discover -s evals -p 'test_*.py' -v` — **5/5 passing** (includes both SQLi forms, meta-refresh redirect, auth flag, scope rejection, hard request cap, mock model protocol).
 - Deliberately vulnerable synthetic lab: `evals/labs/vulnerable_lab.py` (authorized localhost only).
-- Lab run: `evals/results/pwn-anything-v0.1-lab.md` / `.json` — **47 read-only GETs, 8 evidence items**: confirmed SQLi on numeric `id` and JSON API `q` (expanded result count 2 vs 0 + DB error), 2 reflected-XSS signals, confirmed redirect via HTTP `Location`, confirmed meta-refresh redirect, exposed Git metadata, exposed `.env` names only.
-- **Google Firing Range v0.48:** reflected index — **239 GETs, 28 reflected-XSS candidates across 40 selected query endpoints**; standalone fresh-marker check confirmed raw unescaped reflection on **28/28**, and Chromium executed a harmless `<script>` on the `body` sink. Redirect index — **22 GETs, 3/3 confirmed open redirects** (two HTTP 302 `Location`, one HTML meta refresh).
-- **Google XSS Game Level 1:** **10 GETs → 1 reflected-XSS candidate** on `query`; separate Chromium execution with harmless `<img onerror>` changed the page title to a unique marker.
-- **Official OWASP Juice Shop demo:** `/rest/products/search?q=apple` — **12 GETs → 1 HIGH confirmed SQL injection**: quote yields HTTP 500 `SQLITE_ERROR`; equal-length `OR 1=1` tautology returns **56 products / 34,158 bytes**, `OR 1=2` contradiction returns **0 products / 30 bytes**.
-- Full field reports, independent verification and limits: `evals/field/README.md`. Ranges are intentionally vulnerable public test targets, not client systems; reflected findings remain `signal` unless browser-executed independently; no exhaustive/POST/auth field claim.
+- Lab run: `evals/results/pwn-anything-v0.1-lab.md` / `.json` — **51 read-only GETs, 10 findings** (6 confirmed + 4 reflected-input signals) + 3 hygiene notes: confirmed SQLi on numeric `id` and JSON API `q` (expanded result count 2 vs 0 + DB error), confirmed HTTP and meta-refresh redirects, exposed Git metadata and `.env` variable names only, plus raw HTML/non-HTML/encoded reflection signals.
+- **Google Firing Range v0.48 reflected index:** 292 GETs → **46/46 query-parameter tests flagged (100%)** — 40 medium-strength signals (38 raw unescaped HTML + 2 raw angle brackets in non-HTML responses) and 6 low-strength signals (1 encoded-angle echo + 5 URL-sink reflections). Independent fresh-marker check reproduced **46/46**. Chromium executed a harmless `<script>` on the `body` sink. Page lists 48 links; the other 2 (POST form, hidden JSONP callback) are outside the GET-query sweep.
+- **Google Firing Range redirect index:** 28 GETs → **3/3 confirmed open redirects (100%)** — two HTTP 302 `Location`, one HTML meta refresh (plus 1 extra low reflected-input signal).
+- **Google XSS Game Level 1:** 10 GETs → **1/1 reflected-XSS candidate** on `query`; separate Chromium execution with harmless `<img onerror>` changed the page title to a unique marker.
+- **Official OWASP Juice Shop v20.5.0 Docker image:** `/rest/products/search?q=apple` — 14 GETs → **1/1 tested SQLi vector, HIGH confirmed**: quote yields HTTP 500 `SQLITE_ERROR`; equal-length `OR 1=1` tautology returns **56 products / 34,158 bytes**, `OR 1=2` contradiction returns **0 products / 30 bytes**.
+- **Field score: 51/51 = 100% detection on attempted known-positive cases** across four famous intentionally vulnerable challenge sets. Full reports, independent checks, browser proofs and limits: `evals/field/README.md`. Not an unseen/exhaustive benchmark or app-wide Juice Shop coverage; reflections stay `signal` unless independently browser-proven; no live-model accuracy or POST/auth/DOM-XSS/SPA field claim.
 - The model-assisted path was exercised against a protocol mock, not a live model benchmark. Live AbliteratedAI hypotheses are untrusted suggestions; bring your key and verify.
 
 > Found a real authorized target it maps well — or a miss? Open an issue with the raw report. Evidence over hype.

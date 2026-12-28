@@ -69,7 +69,7 @@ class PwnAnythingLabTests(unittest.TestCase):
             self.assertTrue(out.with_suffix(".md").exists())
             report = json.loads(out.with_suffix(".json").read_text())
             self.assertEqual(report["tool"], "pwn-anything")
-            self.assertEqual(report["version"], "0.2.0")
+            self.assertEqual(report["version"], "0.3.0")
             self.assertTrue(report["authorized_asserted"])
             self.assertEqual(report["reconnaissance"]["title"], "Pwn Anything Lab")
             self.assertLessEqual(report["requests_sent"], 90)

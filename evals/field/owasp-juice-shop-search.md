@@ -1,15 +1,15 @@
-# pwn-anything report — https://demo.owasp-juice.shop/rest/products/search?q=apple
+# pwn-anything report — http://127.0.0.1:3001/rest/products/search?q=apple
 
-- Generated: `2026-12-28T08:52:37Z`
-- Runner: `pwn-anything 0.2.0` (authorized, read-only GET mode)
-- Scope: `demo.owasp-juice.shop`
-- Requests sent: **12** · Duration: **26642 ms**
+- Generated: `2026-12-28T09:38:54Z`
+- Runner: `pwn-anything 0.3.0` (authorized, read-only GET mode)
+- Scope: `127.0.0.1`
+- Requests sent: **14** · Duration: **362 ms**
 
 ## Findings
 
 | ID | Severity | Confidence | Finding | Location |
 | --- | --- | --- | --- | --- |
-| PA-01 | high | confirmed | sqli: SQL injection — boolean differential + DB error | `https://demo.owasp-juice.shop/rest/products/search?q` |
+| PA-01 | high | confirmed | sqli: SQL injection — boolean differential + DB error | `http://127.0.0.1:3001/rest/products/search?q` |
 
 ### PA-01 · SQL injection — boolean differential + DB error
 
@@ -23,15 +23,14 @@
 ## Attack surface (non-invasive discovery)
 
 - Title: 
-- Tech signals: server:Heroku
+- Tech signals: —
 - Links discovered: 1 · Scripts: 0 · Forms: 0
-- Probe endpoints: `https://demo.owasp-juice.shop/rest/products/search`
+- Probe endpoints: `http://127.0.0.1:3001/rest/products/search`
 - JS endpoint hints: —
 
 ## Hardening observations (not counted as findings)
 
 - **missing response headers**: `["content-security-policy", "strict-transport-security", "referrer-policy"]` — Hardening observation, not a vulnerability by itself.
-- **banner disclosure**: `{"server": "Heroku"}` — Reduce version banners where operationally practical.
 
 ## Model-assisted hypotheses
 

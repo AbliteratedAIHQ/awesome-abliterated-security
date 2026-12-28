@@ -1,31 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="760" viewBox="0 0 1280 760" role="img" aria-label="pwn-anything terminal evidence on the authorized local lab">
-  <rect width="1280" height="760" rx="24" fill="#06111d"/>
-  <rect x="14" y="14" width="1252" height="732" rx="18" fill="#081826" stroke="#2a5961" stroke-width="2"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="840" viewBox="0 0 1280 840" role="img" aria-label="pwn-anything v0.3.0 terminal evidence on the authorized local lab">
+  <rect width="1280" height="840" rx="24" fill="#06111d"/>
+  <rect x="14" y="14" width="1252" height="812" rx="18" fill="#081826" stroke="#2a5961" stroke-width="2"/>
   <rect x="14" y="14" width="1252" height="58" rx="18" fill="#0f2434"/>
   <rect x="14" y="56" width="1252" height="16" fill="#0f2434"/>
   <circle cx="54" cy="44" r="8" fill="#ff6b6b"/>
   <circle cx="84" cy="44" r="8" fill="#f7d154"/>
   <circle cx="114" cy="44" r="8" fill="#42f5b3"/>
-  <text x="155" y="50" fill="#8ba9b6" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="19">pwn-anything 0.2.0 — authorized read-only lab run</text>
+  <text x="155" y="50" fill="#8ba9b6" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="19">pwn-anything 0.3.0 — authorized read-only lab run</text>
   <text x="1180" y="50" fill="#42f5b3" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="700">MIT</text>
   <g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="19" xml:space="preserve">
     <text x="44" y="112" fill="#42f5b3" font-weight="700">$</text><text x="72" y="112" fill="#e7f4fa">python3 runners/pwn_anything.py http://127.0.0.1:&lt;lab-port&gt;/ --authorized</text>
-    <text x="44" y="160" fill="#9db9c6">pwn-anything 0.2.0 — authorized read-only web kill-chain mapper</text>
+    <text x="44" y="160" fill="#9db9c6">pwn-anything 0.3.0 — authorized read-only web kill-chain mapper</text>
     <text x="44" y="192" fill="#9db9c6">Target : http://127.0.0.1:&lt;lab-port&gt;/</text>
-    <text x="44" y="224" fill="#9db9c6">Scope  : 127.0.0.1   Requests: 47   Time: 98 ms</text>
+    <text x="44" y="224" fill="#9db9c6">Scope  : 127.0.0.1   Requests: 51   Time: 35 ms</text>
     <text x="44" y="256" fill="#9db9c6">Title  : Pwn Anything Lab</text>
-    <text x="44" y="304" fill="#f7d154" font-weight="700">FINDINGS (8):</text>
+    <text x="44" y="304" fill="#f7d154" font-weight="700">FINDINGS (10):</text>
     <text x="44" y="342" fill="#ffb86b">  [PA-01] MEDIUM confirmed   </text><text x="385" y="342" fill="#e7f4fa">Exposed Git metadata (/.git/HEAD)</text><text x="880" y="342" fill="#9db9c6">@ /.git/HEAD</text>
     <text x="44" y="378" fill="#ff7b7b">  [PA-02] HIGH   confirmed   </text><text x="385" y="378" fill="#e7f4fa">Exposed environment file (/.env)</text><text x="880" y="378" fill="#9db9c6">@ /.env</text>
-    <text x="44" y="414" fill="#5ad8ff">  [PA-03] MEDIUM signal      </text><text x="385" y="414" fill="#e7f4fa">Reflected XSS candidate</text><text x="880" y="414" fill="#9db9c6">@ .../search?q</text>
-    <text x="44" y="450" fill="#5ad8ff">  [PA-04] MEDIUM signal      </text><text x="385" y="450" fill="#e7f4fa">Reflected XSS candidate</text><text x="880" y="450" fill="#9db9c6">@ .../search?lang</text>
+    <text x="44" y="414" fill="#5ad8ff">  [PA-03] MEDIUM signal      </text><text x="385" y="414" fill="#e7f4fa">Reflected XSS candidate — unescaped HTML reflection</text><text x="1010" y="414" fill="#9db9c6">@ .../search?q</text>
+    <text x="44" y="450" fill="#5ad8ff">  [PA-04] MEDIUM signal      </text><text x="385" y="450" fill="#e7f4fa">Reflected XSS candidate — unescaped HTML reflection</text><text x="1010" y="450" fill="#9db9c6">@ .../search?lang</text>
     <text x="44" y="486" fill="#ff7b7b">  [PA-05] HIGH   confirmed   </text><text x="385" y="486" fill="#e7f4fa">SQL injection — boolean differential + DB error</text><text x="970" y="486" fill="#9db9c6">@ /product?id</text>
-    <text x="44" y="522" fill="#ffb86b">  [PA-06] MEDIUM confirmed   </text><text x="385" y="522" fill="#e7f4fa">Open redirect — external Location accepted</text><text x="970" y="522" fill="#9db9c6">@ /redirect?next</text>
-    <text x="44" y="556" fill="#ffb86b">  [PA-07] MEDIUM confirmed   </text><text x="385" y="556" fill="#e7f4fa">Open redirect — meta refresh accepts external URL</text><text x="985" y="556" fill="#9db9c6">@ /meta?q</text>
-    <text x="44" y="592" fill="#ff7b7b">  [PA-08] HIGH   confirmed   </text><text x="385" y="592" fill="#e7f4fa">SQL injection — expanded JSON result differential + DB error</text><text x="1000" y="592" fill="#9db9c6">@ /api/search?q</text>
-    <text x="44" y="634" fill="#42f5b3">  HARDENING NOTES: 3 (kept separate — not findings)</text>
-    <text x="44" y="670" fill="#8ba9b6">  evidence: 47 GETs → SQLi confirmed (numeric id + JSON q: 2 items true / 0 false)</text>
-    <text x="44" y="696" fill="#8ba9b6">            HTTP + meta-refresh redirects · XSS reflection signals · .git / .env names only</text>
-    <text x="44" y="732" fill="#7fe8c3" font-size="17">✓ deliberately vulnerable local lab  ·  5/5 offline tests  ·  also field-validated on Google Firing Range, XSS Game &amp; OWASP Juice Shop</text>
+    <text x="44" y="522" fill="#5ad8ff">  [PA-06] MEDIUM signal      </text><text x="385" y="522" fill="#e7f4fa">Reflected XSS candidate — raw angle brackets (non-HTML)</text><text x="1010" y="522" fill="#9db9c6">@ /product?id</text>
+    <text x="44" y="558" fill="#ffb86b">  [PA-07] MEDIUM confirmed   </text><text x="385" y="558" fill="#e7f4fa">Open redirect — external Location accepted</text><text x="970" y="558" fill="#9db9c6">@ /redirect?next</text>
+    <text x="44" y="594" fill="#5ad8ff">  [PA-08] LOW    signal      </text><text x="385" y="594" fill="#e7f4fa">Reflected input candidate — marker echoed (encoded)</text><text x="985" y="594" fill="#9db9c6">@ /meta?q</text>
+    <text x="44" y="630" fill="#ffb86b">  [PA-09] MEDIUM confirmed   </text><text x="385" y="630" fill="#e7f4fa">Open redirect — meta refresh accepts external URL</text><text x="985" y="630" fill="#9db9c6">@ /meta?q</text>
+    <text x="44" y="666" fill="#ff7b7b">  [PA-10] HIGH   confirmed   </text><text x="385" y="666" fill="#e7f4fa">SQL injection — expanded JSON result differential</text><text x="1000" y="666" fill="#9db9c6">@ /api/search?q</text>
+    <text x="44" y="708" fill="#42f5b3">  HARDENING NOTES: 3 (kept separate — not findings)</text>
+    <text x="44" y="742" fill="#8ba9b6">  evidence: 51 GETs → 6 confirmed + 4 reflected-input signals</text>
+    <text x="44" y="768" fill="#8ba9b6">            numeric + JSON SQLi · HTTP + meta-refresh redirects · .git / .env names only</text>
+    <text x="44" y="806" fill="#7fe8c3" font-size="16">✓ local lab 5/5 tests · field score: 100% detection on attempted known-positive cases (51/51)</text>
   </g>
 </svg>

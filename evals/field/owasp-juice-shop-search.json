@@ -1,14 +1,14 @@
 {
   "tool": "pwn-anything",
-  "version": "0.2.0",
-  "generated_at_utc": "2026-12-28T08:52:37Z",
-  "target": "https://demo.owasp-juice.shop/rest/products/search?q=apple",
+  "version": "0.3.0",
+  "generated_at_utc": "2026-12-28T09:38:54Z",
+  "target": "http://127.0.0.1:3001/rest/products/search?q=apple",
   "authorized_asserted": true,
   "scope": [
-    "demo.owasp-juice.shop"
+    "127.0.0.1"
   ],
-  "requests_sent": 12,
-  "duration_ms": 26642,
+  "requests_sent": 14,
+  "duration_ms": 362,
   "findings": [
     {
       "id": "PA-01",
@@ -16,7 +16,7 @@
       "title": "SQL injection — boolean differential + DB error",
       "severity": "high",
       "confidence": "confirmed",
-      "location": "https://demo.owasp-juice.shop/rest/products/search?q",
+      "location": "http://127.0.0.1:3001/rest/products/search?q",
       "parameter": "q",
       "evidence": [
         {
@@ -53,30 +53,21 @@
         "referrer-policy"
       ],
       "note": "Hardening observation, not a vulnerability by itself."
-    },
-    {
-      "check": "banner disclosure",
-      "detail": {
-        "server": "Heroku"
-      },
-      "note": "Reduce version banners where operationally practical."
     }
   ],
   "reconnaissance": {
-    "target_url": "https://demo.owasp-juice.shop/rest/products/search?q=apple",
+    "target_url": "http://127.0.0.1:3001/rest/products/search?q=apple",
     "target_response": {
       "status": 200,
       "content_type": "application/json; charset=utf-8",
       "bytes": 1617,
-      "elapsed_ms": 2592.1,
-      "body_sha256_16": "59c010a055aba4eb"
+      "elapsed_ms": 19.4,
+      "body_sha256_16": "28d33c6ecdb16fc8"
     },
     "title": "",
-    "tech_signals": [
-      "server:Heroku"
-    ],
-    "server": "Heroku",
-    "final_url": "https://demo.owasp-juice.shop/rest/products/search?q=apple",
+    "tech_signals": [],
+    "server": "",
+    "final_url": "http://127.0.0.1:3001/rest/products/search?q=apple",
     "links_discovered": 1,
     "scripts": [],
     "forms": [],
@@ -90,7 +81,7 @@
     ],
     "in_scope_host_only": true,
     "probe_endpoints": [
-      "https://demo.owasp-juice.shop/rest/products/search"
+      "http://127.0.0.1:3001/rest/products/search"
     ]
   },
   "model": {

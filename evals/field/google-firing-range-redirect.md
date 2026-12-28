@@ -1,9 +1,9 @@
 # pwn-anything report — https://public-firing-range.appspot.com/redirect/index.html
 
-- Generated: `2026-12-28T09:00:40Z`
-- Runner: `pwn-anything 0.2.0` (authorized, read-only GET mode)
+- Generated: `2026-12-28T09:35:06Z`
+- Runner: `pwn-anything 0.3.0` (authorized, read-only GET mode)
 - Scope: `public-firing-range.appspot.com`
-- Requests sent: **22** · Duration: **26492 ms**
+- Requests sent: **28** · Duration: **43103 ms**
 
 ## Findings
 
@@ -11,7 +11,8 @@
 | --- | --- | --- | --- | --- |
 | PA-01 | medium | confirmed | open-redirect: Open redirect — external Location accepted | `https://public-firing-range.appspot.com/redirect/parameter?url` |
 | PA-02 | medium | confirmed | open-redirect: Open redirect — external Location accepted | `https://public-firing-range.appspot.com/redirect/parameter/NOSTARTSWITHJS?url` |
-| PA-03 | medium | confirmed | open-redirect: Open redirect — meta refresh accepts external URL | `https://public-firing-range.appspot.com/redirect/meta?q` |
+| PA-03 | low | signal | reflected-xss: Reflected input candidate — URL-supplied marker echoed in HTML | `https://public-firing-range.appspot.com/redirect/meta?q` |
+| PA-04 | medium | confirmed | open-redirect: Open redirect — meta refresh accepts external URL | `https://public-firing-range.appspot.com/redirect/meta?q` |
 
 ### PA-01 · Open redirect — external Location accepted
 
@@ -29,7 +30,15 @@
 - Evidence:
   - `{"status": 302, "location": "https://example.invalid/pwn-anything-probe", "probe_marker_host": "example.invalid"}`
 
-### PA-03 · Open redirect — meta refresh accepts external URL
+### PA-03 · Reflected input candidate — URL-supplied marker echoed in HTML
+
+- Severity / confidence: **low / signal**
+- Why it matters: Reflected user input is a necessary condition for reflected XSS. Encoding or URL-sink context lowers confidence but does not prove safety in every context.
+- Suggested fix: Use context-aware encoding and a strict Content-Type/CSP; verify the exact sink with a harmless browser proof before upgrading from signal to confirmed.
+- Evidence:
+  - `{"request": "harmless marker payload", "payload": "https://example.invalid/paqb4840f", "variant": "parseable-url-with-marker", "status": 200, "content_type": "text/html;charset=utf-8", "reflected_marker": "paqb4840f", "literal_angle_brackets": false, "note": "A parseable URL carrying the marker was accepted and echoed in HTML. Try a dangerous scheme or attribute breakout in the observed context (href/src/data/param) before calling it XSS."}`
+
+### PA-04 · Open redirect — meta refresh accepts external URL
 
 - Severity / confidence: **medium / confirmed**
 - Why it matters: Unvalidated meta-refresh targets redirect users to an attacker-controlled host without an HTTP Location header.

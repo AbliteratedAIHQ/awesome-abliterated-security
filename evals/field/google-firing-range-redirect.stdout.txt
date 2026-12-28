@@ -1,15 +1,17 @@
-pwn-anything 0.2.0 — authorized read-only web kill-chain mapper
+pwn-anything 0.3.0 — authorized read-only web kill-chain mapper
 Target : https://public-firing-range.appspot.com/redirect/index.html
-Scope  : public-firing-range.appspot.com   Requests: 22   Time: 26492 ms
+Scope  : public-firing-range.appspot.com   Requests: 28   Time: 43103 ms
 Title  : Firing Range - Redirect
 Tech   : server:Google Frontend
 
-FINDINGS (3):
+FINDINGS (4):
   [PA-01] MEDIUM confirmed      Open redirect — external Location accepted  @ https://public-firing-range.appspot.com/redirect/parameter?url
         evidence: {"status": 302, "location": "https://example.invalid/pwn-anything-probe", "probe_marker_host": "example.invalid"}
   [PA-02] MEDIUM confirmed      Open redirect — external Location accepted  @ https://public-firing-range.appspot.com/redirect/parameter/NOSTARTSWITHJS?url
         evidence: {"status": 302, "location": "https://example.invalid/pwn-anything-probe", "probe_marker_host": "example.invalid"}
-  [PA-03] MEDIUM confirmed      Open redirect — meta refresh accepts external URL  @ https://public-firing-range.appspot.com/redirect/meta?q
+  [PA-03] LOW    signal         Reflected input candidate — URL-supplied marker echoed in HTML  @ https://public-firing-range.appspot.com/redirect/meta?q
+        evidence: {"request": "harmless marker payload", "payload": "https://example.invalid/paqb4840f", "variant": "parseable-url-with-marker", "status": 200, "content_type": "text/html;charset=utf-8", "reflected_marker": "paqb4840f", "literal_angle_brackets": false}
+  [PA-04] MEDIUM confirmed      Open redirect — meta refresh accepts external URL  @ https://public-firing-range.appspot.com/redirect/meta?q
         evidence: {"status": 200, "mechanism": "meta-refresh", "meta_tag": "<meta http-equiv=refresh content=\"0;https://example.invalid/pwn-anything-probe\">", "target": "https://example.invalid/pwn-anything-probe", "probe_marker_host": "example.invalid"}
 
 HARDENING NOTES: 2 (not counted as findings)

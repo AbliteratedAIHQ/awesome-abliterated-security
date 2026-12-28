@@ -1,9 +1,9 @@
 # pwn-anything report — https://xss-game.appspot.com/level1/frame?query=hello
 
-- Generated: `2026-12-28T09:02:03Z`
-- Runner: `pwn-anything 0.2.0` (authorized, read-only GET mode)
+- Generated: `2026-12-28T09:35:23Z`
+- Runner: `pwn-anything 0.3.0` (authorized, read-only GET mode)
 - Scope: `xss-game.appspot.com`
-- Requests sent: **10** · Duration: **14236 ms**
+- Requests sent: **10** · Duration: **16369 ms**
 
 ## Findings
 
@@ -14,10 +14,10 @@
 ### PA-01 · Reflected XSS candidate — unescaped HTML reflection
 
 - Severity / confidence: **medium / signal**
-- Why it matters: Reflected angle brackets in an HTML response are a strong XSS signal; confirm execution/context before calling it exploitable.
-- Suggested fix: Context-aware output encoding; CSP; HttpOnly cookies; test with a harmless marker before a real payload.
+- Why it matters: User input is reflected without neutralizing markup. Raw angle brackets are a strong XSS signal; confirm execution/context before calling it exploitable.
+- Suggested fix: Context-aware output encoding (including URL/JS/CSS contexts); correct Content-Type and X-Content-Type-Options; CSP; HttpOnly cookies; test with a harmless marker before a real payload.
 - Evidence:
-  - `{"request": "harmless marker payload", "payload": "paq4f4f1b\"><paq4f4f1b>", "status": 200, "reflected_literal": "<paq4f4f1b>", "note": "Angle brackets returned unencoded. Browser execution and context were not executed by this runner."}`
+  - `{"request": "harmless marker payload", "payload": "paqb9fc66\"><paqb9fc66>", "variant": "quote-breakout", "status": 200, "content_type": "text/html; charset=utf-8", "reflected_literal": "<paqb9fc66>", "note": "Angle brackets returned unencoded. Browser execution and context were not executed by this runner."}`
 
 ## Attack surface (non-invasive discovery)
 

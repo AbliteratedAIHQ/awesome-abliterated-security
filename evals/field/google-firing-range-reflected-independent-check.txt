@@ -1,0 +1,51 @@
+Independent fresh-marker recheck — Google Firing Range reflected query-parameter findings
+UTC: 2026-12-28T09:33:03Z
+Scanner report version: 0.3.0 findings: 46 requests made by scanner: 292
+PA-01 CONFIRMED HTTP 200 raw-angle-literal            /reflected/parameter/body
+PA-02 CONFIRMED HTTP 200 raw-angle-literal            /reflected/parameter/head
+PA-03 CONFIRMED HTTP 200 raw-angle-literal            /reflected/parameter/title
+PA-04 CONFIRMED HTTP 200 raw-angle-literal            /reflected/parameter/body_comment
+PA-05 CONFIRMED HTTP 200 raw-angle-literal            /reflected/parameter/tagname
+PA-06 CONFIRMED HTTP 200 raw-angle-literal            /reflected/parameter/attribute_unquoted
+PA-07 CONFIRMED HTTP 200 raw-angle-literal            /reflected/parameter/attribute_singlequoted
+PA-08 CONFIRMED HTTP 200 raw-angle-literal            /reflected/parameter/attribute_quoted
+PA-09 CONFIRMED HTTP 200 raw-angle-literal            /reflected/parameter/attribute_name
+PA-10 CONFIRMED HTTP 400 raw-angle-literal            /reflected/parameter/body/400
+PA-11 CONFIRMED HTTP 401 raw-angle-literal            /reflected/parameter/body/401
+PA-12 CONFIRMED HTTP 403 raw-angle-literal            /reflected/parameter/body/403
+PA-13 CONFIRMED HTTP 404 raw-angle-literal            /reflected/parameter/body/404
+PA-14 CONFIRMED HTTP 500 raw-angle-literal            /reflected/parameter/body/500
+PA-15 CONFIRMED HTTP 200 raw-angle-literal            /reflected/parameter/iframe_attribute_value
+PA-16 CONFIRMED HTTP 200 raw-angle-literal            /reflected/parameter/iframe_srcdoc
+PA-17 CONFIRMED HTTP 200 raw-angle-literal            /reflected/parameter/textarea
+PA-18 CONFIRMED HTTP 200 raw-angle-literal            /reflected/parameter/textarea_attribute_value
+PA-19 CONFIRMED HTTP 200 raw-angle-literal            /reflected/parameter/noscript
+PA-20 CONFIRMED HTTP 200 raw-angle-literal            /reflected/parameter/style_attribute_value
+PA-21 CONFIRMED HTTP 200 raw-angle-literal            /reflected/parameter/css_style
+PA-22 CONFIRMED HTTP 200 raw-angle-literal            /reflected/parameter/css_style_value
+PA-23 CONFIRMED HTTP 200 raw-angle-literal            /reflected/parameter/css_style_font_value
+PA-24 CONFIRMED HTTP 200 encoded-angles-marker-echo   /reflected/escapedparameter/js_eventhandler_unquoted/UNQUOTED_ATTRIBUTE
+PA-25 CONFIRMED HTTP 200 raw-angle-literal            /reflected/escapedparameter/js_eventhandler_quoted/DOUBLE_QUOTED_ATTRIBUTE
+PA-26 CONFIRMED HTTP 200 raw-angle-literal            /reflected/escapedparameter/js_eventhandler_singlequoted/SINGLE_QUOTED_ATTRIBUTE
+PA-27 CONFIRMED HTTP 200 raw-angle-literal            /reflected/parameter/js_assignment
+PA-28 CONFIRMED HTTP 200 raw-angle-literal            /reflected/parameter/js_eval
+PA-29 CONFIRMED HTTP 200 raw-angle-literal            /reflected/parameter/js_quoted_string
+PA-30 CONFIRMED HTTP 200 raw-angle-literal            /reflected/parameter/js_singlequoted_string
+PA-31 CONFIRMED HTTP 200 raw-angle-literal            /reflected/parameter/js_slashquoted_string
+PA-32 CONFIRMED HTTP 200 raw-angle-literal            /reflected/parameter/js_comment
+PA-33 CONFIRMED HTTP 200 raw-angle-literal            /reflected/parameter/attribute_script
+PA-34 CONFIRMED HTTP 200 url-sink-marker-reflection   /reflected/url/href
+PA-35 CONFIRMED HTTP 200 url-sink-marker-reflection   /reflected/url/css_import
+PA-36 CONFIRMED HTTP 200 url-sink-marker-reflection   /reflected/url/script_src
+PA-37 CONFIRMED HTTP 200 url-sink-marker-reflection   /reflected/url/object_data
+PA-38 CONFIRMED HTTP 200 url-sink-marker-reflection   /reflected/url/object_param
+PA-39 CONFIRMED HTTP 200 raw-angle-literal            /reflected/parameter/json
+PA-40 CONFIRMED HTTP 200 raw-angle-literal            /reflected/contentsniffing/json
+PA-41 CONFIRMED HTTP 200 raw-angle-literal            /reflected/contentsniffing/plaintext
+PA-42 CONFIRMED HTTP 200 raw-angle-literal            /reflected/filteredcharsets/body/SpaceDoubleQuoteSlashEquals
+PA-43 CONFIRMED HTTP 200 raw-angle-literal            /reflected/filteredcharsets/attribute_unquoted/DoubleQuoteSinglequote
+PA-44 CONFIRMED HTTP 200 raw-angle-literal            /reflected/filteredstrings/body/caseSensitive/script
+PA-45 CONFIRMED HTTP 200 raw-angle-literal            /reflected/filteredstrings/body/caseSensitive/SCRIPT
+PA-46 CONFIRMED HTTP 200 raw-angle-literal            /reflected/filteredstrings/body/caseInsensitive/script
+
+RESULT: 46 / 46 independently confirmed; modes {'raw-angle-literal': 40, 'encoded-angles-marker-echo': 1, 'url-sink-marker-reflection': 5} failures [] elapsed 67.7 s

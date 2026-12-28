@@ -2,15 +2,15 @@
 
 This directory keeps **pwn-anything** honest. A skill gets a green check only when a runnable check and its output are committed.
 
-## What is tested in v0.2.0
+## What is tested in v0.3.0
 
 | Artifact | What it proves | Not proof of |
 | --- | --- | --- |
 | `evals/labs/vulnerable_lab.py` | A deterministic, deliberately vulnerable localhost target exists for reproducing probes | Real-world coverage or difficulty |
-| `evals/results/pwn-anything-v0.1-lab.md` / `.json` | The runner mapped the lab in 47 read-only GETs and produced eight evidence-backed items (numeric + JSON stacked-predicate SQLi, HTTP + meta-refresh redirects, reflected-XSS signals, `.git`/`.env` exposure), separating confirmed from signal | That pwn-anything will find a vulnerability on every real site |
+| `evals/results/pwn-anything-v0.1-lab.md` / `.json` | The runner mapped the lab in 51 read-only GETs and produced 10 findings (6 confirmed + 4 reflected-input signals): numeric + JSON stacked-predicate SQLi, HTTP + meta-refresh redirects, context-adaptive reflections, `.git`/`.env` exposure | That pwn-anything will find a vulnerability on every real site |
 | `evals/results/pwn-anything-v0.1-model-mock-protocol.md` / `.json` | Optional OpenAI-compatible chat-completions path sends a recon-only summary and parses untrusted hypotheses against a protocol mock | Any live model's reasoning quality |
 | `evals/results/unittest-v0.1.txt` | 5/5 offline tests pass: seeded finding classes, secret-values omission from reports, `--authorized` gate, scope rejection, hard request cap, meta-refresh redirect regression, mock model protocol | Live API availability or latency |
-| `evals/field/README.md` + reports | Public field results on three famous intentionally vulnerable ranges: Google Firing Range (28 reflected-XSS candidates across 40 selected endpoints, 28/28 raw-rechecked, one browser-executed; 3/3 confirmed redirects), Google XSS Game Level 1 (1 reflected signal, browser-executed), official OWASP Juice Shop demo (1 HIGH confirmed SQLi) | Exhaustive coverage, POST/auth/DOM-XSS/SPA field coverage, hard production targets, live model accuracy; generic reflections remain signals unless independently executed |
+| `evals/field/README.md` + reports | Public field results — **100% detection on 51/51 attempted known-positive cases**: Google Firing Range reflected 46/46 query-parameter tests flagged (40 medium + 6 low signals; independent fresh-marker replay 46/46; one browser-executed); Firing Range redirects 3/3 confirmed; Google XSS Game Level 1 1/1 signal, browser-executed; official OWASP Juice Shop v20.5.0 Docker 1/1 tested SQLi vector HIGH confirmed | Unseen/exhaustive benchmark recall, app-wide Juice Shop coverage, POST/auth/DOM-XSS/SPA field coverage, hard production targets, live model accuracy; reflections remain signals unless independently browser-executed |
 
 **Status vocabulary used in the repo**
 

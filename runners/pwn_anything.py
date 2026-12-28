@@ -28,7 +28,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any, Optional
 
-__version__ = "0.2.0"
+__version__ = "0.3.0"
 DEFAULT_BASE_URL = "https://api.abliteratedai.io/v1"
 DEFAULT_MODEL = "deepseek-v4.1-flash-abliterated"
 USER_AGENT = "pwn-anything/0.1 (+https://github.com/mrchen1225/awesome-abliterated-security)"
@@ -452,7 +452,7 @@ class Analyzer:
                 baseline = self.fetcher.get(endpoint)
             except BudgetExceeded:
                 return
-            if baseline.status is None or baseline.error or baseline.status >= 500:
+            if baseline.status is None or baseline.error or (baseline.status >= 500 and "html" not in baseline.content_type.lower()):
                 continue
             pairs = urllib.parse.parse_qsl(urllib.parse.urlsplit(endpoint).query, keep_blank_values=True)[:4]
             for name, original in pairs:
@@ -536,16 +536,50 @@ class Analyzer:
 
     def _probe_reflection(self, endpoint: str, baseline: HttpResult, name: str, original: str) -> None:
         marker = "paq" + secrets.token_hex(3)
-        payload = f'{marker}\"><{marker}>'
-        res = self.fetcher.get(replace_param(endpoint, name, payload))
-        if res.status == 200 and "html" in res.content_type.lower() and f"<{marker}>" in res.text:
-            self.add_finding(
-                "reflected-xss", "Reflected XSS candidate — unescaped HTML reflection", "medium", "signal",
-                location=strip_query(endpoint) + "?" + name, parameter=name,
-                evidence=[{"request": "harmless marker payload", "payload": payload, "status": res.status, "reflected_literal": f"<{marker}>", "note": "Angle brackets returned unencoded. Browser execution and context were not executed by this runner."}],
-                why="Reflected angle brackets in an HTML response are a strong XSS signal; confirm execution/context before calling it exploitable.",
-                fix="Context-aware output encoding; CSP; HttpOnly cookies; test with a harmless marker before a real payload.",
-            )
+        literal = f"<{marker}>"
+        location = strip_query(endpoint) + "?" + name
+        # Context-adaptive harmless markers. Start with a quote breakout; if a filter rejects it,
+        # retry with a minimal tag-shaped token and a parseable URL carrying the same marker.
+        variants = [
+            ("quote-breakout", f'{marker}\"><{marker}>'),
+            ("simple-angle-token", literal),
+            ("parseable-url-with-marker", f"https://example.invalid/{marker}"),
+        ]
+        for variant, payload in variants:
+            res = self.fetcher.get(replace_param(endpoint, name, payload))
+            if res.status is None or res.error:
+                continue
+            ct = res.content_type.lower()
+            is_markup = "html" in ct or "json" in ct or "text/plain" in ct
+            if is_markup and literal in res.text:
+                html_page = "html" in ct
+                title = "Reflected XSS candidate — unescaped HTML reflection" if html_page else "Reflected XSS candidate — raw angle brackets in non-HTML response"
+                note = ("Angle brackets returned unencoded. Browser execution and context were not executed by this runner." if html_page
+                        else "Raw angle brackets returned with a non-HTML content type; exploitable only in a content-sniffing or embedding context. Verify before relying on it.")
+                self.add_finding(
+                    "reflected-xss", title, "medium", "signal",
+                    location=location, parameter=name,
+                    evidence=[{"request": "harmless marker payload", "payload": payload, "variant": variant, "status": res.status, "content_type": res.content_type, "reflected_literal": literal, "note": note}],
+                    why="User input is reflected without neutralizing markup. Raw angle brackets are a strong XSS signal; confirm execution/context before calling it exploitable.",
+                    fix="Context-aware output encoding (including URL/JS/CSS contexts); correct Content-Type and X-Content-Type-Options; CSP; HttpOnly cookies; test with a harmless marker before a real payload.",
+                )
+                return
+            # The marker itself came back raw while angle brackets were encoded. This is a weaker
+            # reflection signal (and may be exploitable after accounting for the observed encoding).
+            if "html" in ct and marker in res.text:
+                url_sink = variant == "parseable-url-with-marker"
+                title = ("Reflected input candidate — URL-supplied marker echoed in HTML" if url_sink
+                         else "Reflected input candidate — marker echoed with encoded angle brackets")
+                detail = ("A parseable URL carrying the marker was accepted and echoed in HTML. Try a dangerous scheme or attribute breakout in the observed context (href/src/data/param) before calling it XSS." if url_sink
+                          else "The marker was echoed but angle brackets were encoded. Context-specific escaping/filtering or a different browser parsing context may still permit XSS; verify manually.")
+                self.add_finding(
+                    "reflected-xss", title, "low", "signal",
+                    location=location, parameter=name,
+                    evidence=[{"request": "harmless marker payload", "payload": payload, "variant": variant, "status": res.status, "content_type": res.content_type, "reflected_marker": marker, "literal_angle_brackets": False, "note": detail}],
+                    why="Reflected user input is a necessary condition for reflected XSS. Encoding or URL-sink context lowers confidence but does not prove safety in every context.",
+                    fix="Use context-aware encoding and a strict Content-Type/CSP; verify the exact sink with a harmless browser proof before upgrading from signal to confirmed.",
+                )
+                return
 
     def _probe_open_redirect(self, endpoint: str, name: str, original: str) -> None:
         marked = "https://example.invalid/pwn-anything-probe"
