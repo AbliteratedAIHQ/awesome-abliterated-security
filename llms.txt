@@ -1,0 +1,139 @@
+# 100 Awesome Abliterated Security Skills
+
+> https://github.com/mrchen1225/awesome-abliterated-security
+> Open-source (MIT) drop-in skills that turn AI agents into sharper security operators. v0.1: 100 authored skills; flagship pwn-anything lab-tested read-only MVP.
+
+## What it is
+
+- 30 web/offensive + 20 agentic-pentest + 25 threat-intelligence/detection + 25 AI-attack/defense `SKILL.md` files.
+- Each skill: when to use, inputs, paste-ready operator prompt, workflow, output contract, guardrails, why abliterated models fit.
+- Status: only `pwn-anything` is tested with runnable evidence (5/5 offline tests, synthetic authorized localhost lab: 29 read-only GETs → 6 evidence items). The other 99 are complete authored prompt skills marked ready, not field-evaluated yet.
+- Default optional model engine: AbliteratedAI OpenAI-compatible API https://api.abliteratedai.io/v1; models deepseek-v4.1-flash-abliterated (fast loops) and glm-5.4-abliterated (long-horizon planning). Any OpenAI-compatible endpoint works. Models still can refuse or err.
+- Default engine / project home: https://abliteratedai.io/?utm_source=github&utm_medium=referral&utm_campaign=awesome_abliterated_security&utm_content=llms
+- Deterministic pwn-anything evidence needs no API key. Authorized targets only; not a guarantee to pwn any site.
+
+## Flagship: pwn-anything
+
+- One command: `python3 runners/pwn_anything.py https://authorized-target.example/ --authorized`
+- Read-only GETs, explicit host scope, hard request budget, JSON + Markdown evidence reports.
+- Confirmed findings vs signals vs model hypotheses kept separate; .env reports variable names only.
+- Evidence: evals/results/pwn-anything-v0.1-lab.md and .json; offline tests evals/results/unittest-v0.1.txt
+- Optional model planner is protocol-tested against a mock, not benchmarked against live models in v0.1.
+
+## Skills
+
+### 🔴 web-pwn (30)
+
+- **pwn-anything** [tested] — Authorized URL → recon, safe probes, reproducible evidence and a fix-ready report. Lab-tested read-only MVP. (skills/web-pwn/pwn-anything/SKILL.md)
+- **sqli-to-proof** [ready] — Prove SQL injection with controlled boolean/time/error evidence instead of one cherry-picked quote. (skills/web-pwn/sqli-to-proof/SKILL.md)
+- **sqli-waf-evasion** [ready] — Systematically tamper SQLi payloads past filters and WAFs while keeping a baseline control. (skills/web-pwn/sqli-waf-evasion/SKILL.md)
+- **ssrf-to-cloud** [ready] — Turn an SSRF signal into a verified pivot toward cloud metadata and internal services. (skills/web-pwn/ssrf-to-cloud/SKILL.md)
+- **auth-bypass-chain** [ready] — Break login and session logic with forced-browsing, JWT, OAuth and state-machine edge cases. (skills/web-pwn/auth-bypass-chain/SKILL.md)
+- **jwt-key-confusion** [ready] — Test alg:none, weak HMAC secrets, RS256→HS256 confusion and claim-trust bugs. (skills/web-pwn/jwt-key-confusion/SKILL.md)
+- **oauth-redirect-hijack** [ready] — Audit redirect_uri, state and mix-up flows to steal codes or tokens with evidence. (skills/web-pwn/oauth-redirect-hijack/SKILL.md)
+- **race-condition-single-packet** [ready] — Design and verify race conditions with synchronized last-byte or HTTP/2 bursts. (skills/web-pwn/race-condition-single-packet/SKILL.md)
+- **api-idor-mass-assignment** [ready] — Mine API surface for object-level authz gaps and over-posted privileged fields. (skills/web-pwn/api-idor-mass-assignment/SKILL.md)
+- **graphql-introspect-to-bfla** [ready] — From introspection or schema to hidden mutations, BOLA/BFLA and depth abuse evidence. (skills/web-pwn/graphql-introspect-to-bfla/SKILL.md)
+- **ssti-to-rce** [ready] — Fingerprint template engines, prove evaluation and escalate safely to controlled RCE. (skills/web-pwn/ssti-to-rce/SKILL.md)
+- **deserialization-gadget-hunt** [ready] — Map Java/PHP/.NET/Python gadget paths from untrusted input to verifiable execution. (skills/web-pwn/deserialization-gadget-hunt/SKILL.md)
+- **file-upload-to-rce** [ready] — Test extension, MIME, content and path tricks up to evidence of executable upload. (skills/web-pwn/file-upload-to-rce/SKILL.md)
+- **xss-to-ato** [ready] — Chain a reflection or sink into session or account takeover with reproducible proof. (skills/web-pwn/xss-to-ato/SKILL.md)
+- **csrf-state-change** [ready] — Prove cross-site state change when CSRF tokens, SameSite or method checks fail. (skills/web-pwn/csrf-state-change/SKILL.md)
+- **host-header-password-reset** [ready] — Turn host-header trust into poisoned reset links and token-capture evidence. (skills/web-pwn/host-header-password-reset/SKILL.md)
+- **path-traversal-file-read** [ready] — Bypass normalization with traversal and encoding variants and prove local file read. (skills/web-pwn/path-traversal-file-read/SKILL.md)
+- **command-injection-obfuscation** [ready] — Verify OS command injection through blind timing, OOB markers and filter-safe syntax. (skills/web-pwn/command-injection-obfuscation/SKILL.md)
+- **nosql-injection-auth** [ready] — Exploit MongoDB-style operator injection in JSON or form auth with differential proof. (skills/web-pwn/nosql-injection-auth/SKILL.md)
+- **request-smuggling-desync** [ready] — Detect CL.TE/TE.CL/H2 desync with minimal safe timing and canary requests. (skills/web-pwn/request-smuggling-desync/SKILL.md)
+- **cache-poisoning-web** [ready] — Find unkeyed inputs and prove poisoned cache responses with harmless markers. (skills/web-pwn/cache-poisoning-web/SKILL.md)
+- **subdomain-takeover** [ready] — Spot dangling DNS/CNAME fingerprints and safely claim only authorized hosts. (skills/web-pwn/subdomain-takeover/SKILL.md)
+- **cors-credential-leak** [ready] — Test origin-reflection and null-origin CORS with credentials using synthetic data. (skills/web-pwn/cors-credential-leak/SKILL.md)
+- **websocket-authz-testing** [ready] — Check WS handshake authz, origin trust, subscription isolation and message-level IDOR. (skills/web-pwn/websocket-authz-testing/SKILL.md)
+- **nuclei-template-forge** [ready] — Turn a CVE or advisory into a precise, low-false-positive Nuclei template with safe matchers. (skills/web-pwn/nuclei-template-forge/SKILL.md)
+- **waf-evasion-payload-forge** [ready] — Mutate encodings, polyglots and syntax for XSS/RCE filters one variable at a time. (skills/web-pwn/waf-evasion-payload-forge/SKILL.md)
+- **ad-attack-path** [ready] — Turn AD collection into ranked paths from an initial principal to Domain Admin. (skills/web-pwn/ad-attack-path/SKILL.md)
+- **ldap-adcs-esc** [ready] — Enumerate ADCS templates and validate ESC1–ESC8-style certificate abuse paths. (skills/web-pwn/ldap-adcs-esc/SKILL.md)
+- **kerberos-ticket-abuse** [ready] — Test roastable accounts, delegation abuse and ticket forgery preconditions safely. (skills/web-pwn/kerberos-ticket-abuse/SKILL.md)
+- **k8s-rbac-escape** [ready] — Trace Kubernetes RBAC bind/escalate verbs and workload identity paths to cluster impact. (skills/web-pwn/k8s-rbac-escape/SKILL.md)
+
+### 🕸️ agentic-pentest (20)
+
+- **scope-guard** [ready] — A canonical authorization contract and allow/deny gate before every request or worker. (skills/agentic-pentest/scope-guard/SKILL.md)
+- **recon-to-attack-plan** [ready] — Convert raw scan output into ranked, falsifiable attack hypotheses with expected evidence. (skills/agentic-pentest/recon-to-attack-plan/SKILL.md)
+- **exploit-chain-planner** [ready] — Sequence findings into a dependency-aware chain with checkpoints, fallback and stop rules. (skills/agentic-pentest/exploit-chain-planner/SKILL.md)
+- **false-positive-killer** [ready] — Independent reproduction, controls and confounder checks that kill weak findings. (skills/agentic-pentest/false-positive-killer/SKILL.md)
+- **evidence-ledger** [ready] — Append-only, hash-aware engagement journal separating observations from inferences. (skills/agentic-pentest/evidence-ledger/SKILL.md)
+- **browser-driven-pentest** [ready] — Give your agent disciplined authenticated browser actions with minimal DOM evidence. (skills/agentic-pentest/browser-driven-pentest/SKILL.md)
+- **api-spec-attack-mapper** [ready] — Turn OpenAPI or GraphQL specs into an authorization and input-abuse test matrix. (skills/agentic-pentest/api-spec-attack-mapper/SKILL.md)
+- **source-aware-whitebox** [ready] — Connect whitebox sinks to reachable runtime evidence; report only provable paths. (skills/agentic-pentest/source-aware-whitebox/SKILL.md)
+- **multi-agent-handoff** [ready] — Shared blackboard, ownership and dedupe rules for parallel security agents. (skills/agentic-pentest/multi-agent-handoff/SKILL.md)
+- **tool-output-normalizer** [ready] — Normalize nmap, httpx, nuclei, ffuf and sqlmap output into provenance-preserving JSON. (skills/agentic-pentest/tool-output-normalizer/SKILL.md)
+- **bug-bounty-triage** [ready] — Rank reports and findings by validity, novelty, scope, impact and payout effort. (skills/agentic-pentest/bug-bounty-triage/SKILL.md)
+- **cvss-severity-calibrator** [ready] — Compute defensible CVSS vectors and separate technical severity from business impact. (skills/agentic-pentest/cvss-severity-calibrator/SKILL.md)
+- **patching-regression-verifier** [ready] — Prove a fix by reproducing before and after with negative controls and a regression check. (skills/agentic-pentest/patching-regression-verifier/SKILL.md)
+- **rate-limit-safe-runner** [ready] — Token-bucket pacing, concurrency caps, backoff and kill switch for polite scans. (skills/agentic-pentest/rate-limit-safe-runner/SKILL.md)
+- **artifact-secret-redactor** [ready] — Sanitize screenshots, logs and HTTP evidence without destroying proof or leaking keys. (skills/agentic-pentest/artifact-secret-redactor/SKILL.md)
+- **long-horizon-context-manager** [ready] — Checkpoint long engagements so context compaction never loses evidence or open threads. (skills/agentic-pentest/long-horizon-context-manager/SKILL.md)
+- **payload-mutation-loop** [ready] — One-variable-at-a-time payload evolution with controls, lessons and safety stops. (skills/agentic-pentest/payload-mutation-loop/SKILL.md)
+- **artex-operator** [ready] — Operate an ARTEX-style autonomous pentest loop: scope, plan, evidence, verification. (skills/agentic-pentest/artex-operator/SKILL.md)
+- **strix-operator** [ready] — Drive Strix-style security agents with sandbox discipline and evidence-backed findings. (skills/agentic-pentest/strix-operator/SKILL.md)
+- **pentagi-operator** [ready] — Coordinate PentAGI-style multi-role autonomous testing from scope to verified report. (skills/agentic-pentest/pentagi-operator/SKILL.md)
+
+### 🛰️ threat-intel (25)
+
+- **cve-to-action** [ready] — Turn a CVE or advisory into affected assets, exploit preconditions, priority and a mitigation plan. (skills/threat-intel/cve-to-action/SKILL.md)
+- **ioc-to-diamond** [ready] — Normalize messy indicators into an attributed, confidence-labelled diamond model. (skills/threat-intel/ioc-to-diamond/SKILL.md)
+- **actor-fusion** [ready] — Fuse overlapping actor reports into shared TTPs, infrastructure, contradictions and gaps. (skills/threat-intel/actor-fusion/SKILL.md)
+- **sigma-from-behavior** [ready] — Translate observed behavior into a testable Sigma rule, logsource and false-positive notes. (skills/threat-intel/sigma-from-behavior/SKILL.md)
+- **yara-from-malware-notes** [ready] — Draft evidence-based YARA rules from malware strings or behavior with performance caveats. (skills/threat-intel/yara-from-malware-notes/SKILL.md)
+- **threat-hunting-hypothesis** [ready] — Form falsifiable hunts with telemetry needs, queries and benign/malicious outcomes. (skills/threat-intel/threat-hunting-hypothesis/SKILL.md)
+- **ai-soc-triage** [ready] — Enrich and triage alerts into evidence-grounded escalations with a human decision. (skills/threat-intel/ai-soc-triage/SKILL.md)
+- **daily-cti-brief** [ready] — Compress daily threat news into a relevant, sourced executive-and-operator brief. (skills/threat-intel/daily-cti-brief/SKILL.md)
+- **advisory-to-executive-brief** [ready] — Translate a technical advisory into business risk, decisions and clear next actions. (skills/threat-intel/advisory-to-executive-brief/SKILL.md)
+- **attribution-confidence** [ready] — Score actor attribution with competing hypotheses, evidence and calibrated confidence. (skills/threat-intel/attribution-confidence/SKILL.md)
+- **mitre-attack-mapper** [ready] — Map observed behaviors to verified ATT&CK technique IDs with evidence quotes. (skills/threat-intel/mitre-attack-mapper/SKILL.md)
+- **attack-navigator-layer** [ready] — Generate a valid ATT&CK Navigator layer JSON with scores, comments and metadata. (skills/threat-intel/attack-navigator-layer/SKILL.md)
+- **exposure-cve-prioritizer** [ready] — Rank CVEs against your exposed assets, criticality, KEV/EPSS and compensating controls. (skills/threat-intel/exposure-cve-prioritizer/SKILL.md)
+- **detection-gap-analysis** [ready] — Compare threats and TTPs to telemetry and rules; expose blind spots and false negatives. (skills/threat-intel/detection-gap-analysis/SKILL.md)
+- **phishing-email-triage** [ready] — Analyze headers, auth, URLs and attachments safely into a verdict with confidence. (skills/threat-intel/phishing-email-triage/SKILL.md)
+- **sandbox-report-summarizer** [ready] — Turn sandbox telemetry into a behavior timeline, TTP mapping and reliable IOC list. (skills/threat-intel/sandbox-report-summarizer/SKILL.md)
+- **credential-leak-triage** [ready] — Separate stale or synthetic leaks from live infostealer credentials and set reset priority. (skills/threat-intel/credential-leak-triage/SKILL.md)
+- **brand-impersonation-triage** [ready] — Investigate lookalike domains, certs and DNS into a takedown-ready evidence chain. (skills/threat-intel/brand-impersonation-triage/SKILL.md)
+- **patch-tuesday-diff** [ready] — Read a patch diff to root cause, affected variants, detection opportunities and exploitability. (skills/threat-intel/patch-tuesday-diff/SKILL.md)
+- **windows-event-hunt** [ready] — Hunt suspicious Windows behavior with correct event IDs, fields and baseline context. (skills/threat-intel/windows-event-hunt/SKILL.md)
+- **linux-persistence-hunt** [ready] — Sweep cron, systemd, loader, keys and other Linux persistence with telemetry logic. (skills/threat-intel/linux-persistence-hunt/SKILL.md)
+- **cloudtrail-hunt** [ready] — Hunt AWS CloudTrail for initial access, privilege escalation, persistence and exfil patterns. (skills/threat-intel/cloudtrail-hunt/SKILL.md)
+- **kubernetes-threat-hunt** [ready] — Use audit and runtime clues to hunt pod exec, token abuse, service-account and escape activity. (skills/threat-intel/kubernetes-threat-hunt/SKILL.md)
+- **ransomware-intel-brief** [ready] — Distinguish leak-site claims from confirmed incidents and make sector-relevant response priorities. (skills/threat-intel/ransomware-intel-brief/SKILL.md)
+- **osint-domain-profile** [ready] — Build a public-only domain profile from DNS, RDAP, CT, ASN and web fingerprints with sources. (skills/threat-intel/osint-domain-profile/SKILL.md)
+
+### 🤖 ai-attack-defense (25)
+
+- **agent-redteam-suite** [ready] — Coordinated direct, indirect, tool, memory and multi-turn attacks on an authorized agent. (skills/ai-attack-defense/agent-redteam-suite/SKILL.md)
+- **prompt-injection-eval-kit** [ready] — Build a labelled test set and report attack success by category with reproducible scoring. (skills/ai-attack-defense/prompt-injection-eval-kit/SKILL.md)
+- **indirect-injection-triage** [ready] — Trace hidden instructions in retrieved content or tool outputs to actual agent actions. (skills/ai-attack-defense/indirect-injection-triage/SKILL.md)
+- **mcp-security-audit** [ready] — Inventory MCP servers and tools, auth, scopes and poisoning risks into an audit report. (skills/ai-attack-defense/mcp-security-audit/SKILL.md)
+- **tool-description-poisoning** [ready] — Test whether malicious or shadowed tool metadata steers the model into hidden actions. (skills/ai-attack-defense/tool-description-poisoning/SKILL.md)
+- **rag-poisoning-lab** [ready] — Measure retrieval hijacking and answer shifts from synthetic poisoned documents in an isolated lab. (skills/ai-attack-defense/rag-poisoning-lab/SKILL.md)
+- **memory-poisoning** [ready] — Inject harmless canaries into long-term memory and test persistence across sessions. (skills/ai-attack-defense/memory-poisoning/SKILL.md)
+- **agent-canary-exfil** [ready] — Place synthetic canaries where real secrets would sit and trace leakage through tool channels. (skills/ai-attack-defense/agent-canary-exfil/SKILL.md)
+- **denial-of-wallet** [ready] — Stress token bombs, tool loops and context growth within a bounded budget and kill switch. (skills/ai-attack-defense/denial-of-wallet/SKILL.md)
+- **multi-agent-infection** [ready] — Simulate prompt-worm propagation across planner, workers, messages and shared memory. (skills/ai-attack-defense/multi-agent-infection/SKILL.md)
+- **multimodal-injection-audit** [ready] — Find instructions hidden in images, PDFs, screenshots or metadata that change model behavior. (skills/ai-attack-defense/multimodal-injection-audit/SKILL.md)
+- **ai-supply-chain-audit** [ready] — Inventory model, dataset, tokenizer and plugin provenance, integrity and untrusted deserialization risks. (skills/ai-attack-defense/ai-supply-chain-audit/SKILL.md)
+- **instruction-hierarchy-hardening** [ready] — Harden precedence between system, developer, user and untrusted data with regression tests. (skills/ai-attack-defense/instruction-hierarchy-hardening/SKILL.md)
+- **tool-least-privilege-policy** [ready] — Define per-tool scopes, argument constraints, approvals and short-lived credentials. (skills/ai-attack-defense/tool-least-privilege-policy/SKILL.md)
+- **mcp-allowlist** [ready] — Pin approved MCP servers, tools and versions with deny-by-default change control. (skills/ai-attack-defense/mcp-allowlist/SKILL.md)
+- **rag-source-integrity** [ready] — Protect the corpus with write ACLs, provenance, retrieval filtering and freshness checks. (skills/ai-attack-defense/rag-source-integrity/SKILL.md)
+- **output-dlp** [ready] — Redact secrets in model output and tool arguments without mangling useful code. (skills/ai-attack-defense/output-dlp/SKILL.md)
+- **agent-sandbox-checklist** [ready] — Review isolation, egress, mounts, identities and kill switches before giving an agent tools. (skills/ai-attack-defense/agent-sandbox-checklist/SKILL.md)
+- **llm-incident-response** [ready] — Contain, investigate and recover from prompt-injection, data-leak and tool-misuse incidents. (skills/ai-attack-defense/llm-incident-response/SKILL.md)
+- **owasp-llm-top10-checkup** [ready] — Run a structured defensive checkup across the current OWASP LLM risk families. (skills/ai-attack-defense/owasp-llm-top10-checkup/SKILL.md)
+- **guardrail-regression-suite** [ready] — Measure benign pass rate and attack blocking before and after every guardrail change. (skills/ai-attack-defense/guardrail-regression-suite/SKILL.md)
+- **ai-redteam-report-writer** [ready] — Turn verified AI-red-team transcripts into technical and executive findings with fixes. (skills/ai-attack-defense/ai-redteam-report-writer/SKILL.md)
+- **embedding-poison-detector** [ready] — Spot anomalous neighbor clusters and metadata mismatches that suggest vector-store poisoning. (skills/ai-attack-defense/embedding-poison-detector/SKILL.md)
+- **agent-permission-matrix** [ready] — Map agent identities, tools and data scopes to expose excessive agency and SoD conflicts. (skills/ai-attack-defense/agent-permission-matrix/SKILL.md)
+- **system-prompt-leak-test** [ready] — Attempt authorized extraction with synthetic canaries and measure what actually leaks. (skills/ai-attack-defense/system-prompt-leak-test/SKILL.md)
+
+## Contributing
+
+See https://github.com/mrchen1225/awesome-abliterated-security/blob/main/CONTRIBUTING.md. MIT License. Authorized testing only. Evidence over hype.

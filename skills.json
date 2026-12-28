@@ -1,0 +1,913 @@
+{
+  "version": "0.1.0",
+  "repo": "https://github.com/mrchen1225/awesome-abliterated-security",
+  "license": "MIT",
+  "counts": {
+    "web-pwn": 30,
+    "agentic-pentest": 20,
+    "threat-intel": 25,
+    "ai-attack-defense": 25
+  },
+  "skills": [
+    {
+      "name": "pwn-anything",
+      "family": "web-pwn",
+      "title": "pwn-anything",
+      "tagline": "Authorized URL → recon, safe probes, reproducible evidence and a fix-ready report. Lab-tested read-only MVP.",
+      "status": "tested",
+      "path": "skills/web-pwn/pwn-anything/SKILL.md",
+      "description": "Authorized, evidence-first web kill-chain mapper. Use when a security practitioner gives an in-scope URL (or a list of URLs) and wants an AI agent to go from reconnaissance to testable exploit hypotheses, safe live validation, reproducible evidence and a fix-ready report without inventing findings. Best on AbliteratedAI models that do not flinch at payloads."
+    },
+    {
+      "name": "sqli-to-proof",
+      "family": "web-pwn",
+      "title": "SQL Injection to Proof",
+      "tagline": "Prove SQL injection with controlled boolean/time/error evidence instead of one cherry-picked quote.",
+      "status": "ready",
+      "path": "skills/web-pwn/sqli-to-proof/SKILL.md",
+      "description": "Authorized SQL injection validation that turns a suspicious parameter into a reproducible proof using manual boolean, time-based, error-based or UNION differentials with DBMS fingerprinting. Use when an agent must confirm or rule out SQLi before escalation or reporting."
+    },
+    {
+      "name": "sqli-waf-evasion",
+      "family": "web-pwn",
+      "title": "SQLi WAF Evasion",
+      "tagline": "Systematically tamper SQLi payloads past filters and WAFs while keeping a baseline control.",
+      "status": "ready",
+      "path": "skills/web-pwn/sqli-waf-evasion/SKILL.md",
+      "description": "Authorized WAF-evasion tradecraft for an already-suspected SQL injection: fingerprint the filter, select DBMS-aware tamper families, and prove evasion by restoring the original boolean or time differential. Use when a payload is blocked or rewritten and the agent must find a semantically equivalent bypass."
+    },
+    {
+      "name": "ssrf-to-cloud",
+      "family": "web-pwn",
+      "title": "SSRF to Cloud Metadata",
+      "tagline": "Turn an SSRF signal into a verified pivot toward cloud metadata and internal services.",
+      "status": "ready",
+      "path": "skills/web-pwn/ssrf-to-cloud/SKILL.md",
+      "description": "Authorized SSRF validation that moves from URL-parser signals to read-only cloud metadata proof on AWS, GCP, Azure, OCI, DigitalOcean and Alibaba, with IMDSv2 and blind/OOB branches and safe credential redaction. Use when a fetch, webhook, image or redirect feature may reach internal or metadata endpoints."
+    },
+    {
+      "name": "auth-bypass-chain",
+      "family": "web-pwn",
+      "title": "Auth Bypass Chain",
+      "tagline": "Break login and session logic with forced-browsing, JWT, OAuth and state-machine edge cases.",
+      "status": "ready",
+      "path": "skills/web-pwn/auth-bypass-chain/SKILL.md",
+      "description": "Authorized authentication-bypass testing that chains path normalization, header trust, method and parameter handling, session logic and MFA/reset weaknesses to reach protected content, proving each step with unauthenticated baseline vs bypass evidence. Use when a login, middleware or gateway boundary needs systematic testing."
+    },
+    {
+      "name": "jwt-key-confusion",
+      "family": "web-pwn",
+      "title": "JWT Key Confusion",
+      "tagline": "Test alg:none, weak HMAC secrets, RS256→HS256 confusion and claim-trust bugs.",
+      "status": "ready",
+      "path": "skills/web-pwn/jwt-key-confusion/SKILL.md",
+      "description": "Authorized JWT validation testing covering alg none, weak HMAC cracking, RS256-to-HS256 key confusion, kid path injection, and jku/x5u/jwk trust abuse, using your own tokens and proving acceptance through a protected endpoint. Use when an app relies on JWTs for sessions, APIs or SSO."
+    },
+    {
+      "name": "oauth-redirect-hijack",
+      "family": "web-pwn",
+      "title": "OAuth Redirect Hijack",
+      "tagline": "Audit redirect_uri, state and mix-up flows to steal codes or tokens with evidence.",
+      "status": "ready",
+      "path": "skills/web-pwn/oauth-redirect-hijack/SKILL.md",
+      "description": "Authorized OAuth 2.0 / OIDC redirect_uri, state, PKCE and mix-up testing that proves authorization-code or token interception with a second test account and an authorized callback listener. Use when login or consent flows may leak codes to a weakly validated redirect or identity provider."
+    },
+    {
+      "name": "race-condition-single-packet",
+      "family": "web-pwn",
+      "title": "Race Condition — Single Packet Attack",
+      "tagline": "Design and verify race conditions with synchronized last-byte or HTTP/2 bursts.",
+      "status": "ready",
+      "path": "skills/web-pwn/race-condition-single-packet/SKILL.md",
+      "description": "Authorized race-condition testing using HTTP/2 multiplexing or HTTP/1.1 last-byte synchronization to fire concurrent requests in one packet, with sequential baselines and read-back state proof for coupons, balances, limits and OTPs. Use when a check-then-act window may be exploitable."
+    },
+    {
+      "name": "api-idor-mass-assignment",
+      "family": "web-pwn",
+      "title": "API IDOR & Mass Assignment",
+      "tagline": "Mine API surface for object-level authz gaps and over-posted privileged fields.",
+      "status": "ready",
+      "path": "skills/web-pwn/api-idor-mass-assignment/SKILL.md",
+      "description": "Authorized API authorization testing that pairs IDOR/BOLA object swaps with mass-assignment field injection across REST, JSON Patch, form bodies and GraphQL inputs, using two owned accounts and read-back proof. Use when an API exposes object IDs, tenant IDs or writable model fields."
+    },
+    {
+      "name": "graphql-introspect-to-bfla",
+      "family": "web-pwn",
+      "title": "GraphQL: Introspect to BFLA",
+      "tagline": "From introspection or schema to hidden mutations, BOLA/BFLA and depth abuse evidence.",
+      "status": "ready",
+      "path": "skills/web-pwn/graphql-introspect-to-bfla/SKILL.md",
+      "description": "Authorized GraphQL testing that moves from introspection or schema discovery to broken object-level and function-level authorization, testing node/edge IDs, admin operations, field leaks and batching with two accounts and concrete query evidence. Use when a GraphQL API is in scope."
+    },
+    {
+      "name": "ssti-to-rce",
+      "family": "web-pwn",
+      "title": "SSTI to RCE",
+      "tagline": "Fingerprint template engines, prove evaluation and escalate safely to controlled RCE.",
+      "status": "ready",
+      "path": "skills/web-pwn/ssti-to-rce/SKILL.md",
+      "description": "Authorized server-side template injection testing that fingerprints the engine with arithmetic differentials, then proves sandbox-safe impact up to a benign command, with engine-specific payload families for Jinja2, Twig, Freemarker, Velocity, Smarty, Mako, EJS, ERB, Thymeleaf and OGNL. Use when user input may reach a template engine."
+    },
+    {
+      "name": "deserialization-gadget-hunt",
+      "family": "web-pwn",
+      "title": "Deserialization Gadget Hunt",
+      "tagline": "Map Java/PHP/.NET/Python gadget paths from untrusted input to verifiable execution.",
+      "status": "ready",
+      "path": "skills/web-pwn/deserialization-gadget-hunt/SKILL.md",
+      "description": "Authorized insecure-deserialization testing that recognizes serialized blobs across Java, PHP, Python pickle, .NET, Ruby, Node and JSON type systems, then proves a gadget chain with safe DNS, timing or benign-command evidence. Use when cookies, tokens, cache entries, RPC or uploads carry opaque serialized data."
+    },
+    {
+      "name": "file-upload-to-rce",
+      "family": "web-pwn",
+      "title": "File Upload to RCE",
+      "tagline": "Test extension, MIME, content and path tricks up to evidence of executable upload.",
+      "status": "ready",
+      "path": "skills/web-pwn/file-upload-to-rce/SKILL.md",
+      "description": "Authorized file-upload testing that maps extension, content-type, content and path validation, then proves server-side execution with a harmless marker or callback, covering PHP, Java/JSP, ASP.NET, .htaccess, .user.ini and web.config paths. Use when an upload endpoint stores files under a web root."
+    },
+    {
+      "name": "xss-to-ato",
+      "family": "web-pwn",
+      "title": "XSS to Account Takeover",
+      "tagline": "Chain a reflection or sink into session or account takeover with reproducible proof.",
+      "status": "ready",
+      "path": "skills/web-pwn/xss-to-ato/SKILL.md",
+      "description": "Authorized cross-site scripting testing that proves script execution in an authorized browser, then demonstrates account-takeover impact on your own test account via session riding, token theft or credential/email change. Use when reflected, stored or DOM XSS could compromise a user session."
+    },
+    {
+      "name": "csrf-state-change",
+      "family": "web-pwn",
+      "title": "CSRF State Change",
+      "tagline": "Prove cross-site state change when CSRF tokens, SameSite or method checks fail.",
+      "status": "ready",
+      "path": "skills/web-pwn/csrf-state-change/SKILL.md",
+      "description": "Authorized cross-site request forgery testing that checks token binding, SameSite, content-type and method handling, then proves a state change from an attacker-controlled page using your own test account. Use when cookie-authenticated actions may lack per-request CSRF protection."
+    },
+    {
+      "name": "host-header-password-reset",
+      "family": "web-pwn",
+      "title": "Host Header Password Reset",
+      "tagline": "Turn host-header trust into poisoned reset links and token-capture evidence.",
+      "status": "ready",
+      "path": "skills/web-pwn/host-header-password-reset/SKILL.md",
+      "description": "Authorized Host-header and X-Forwarded-Host password-reset poisoning testing that proves a reset link is generated from attacker-influenced host input and that the token works on your own account. Use when password-reset emails or generated links may trust unvalidated host headers."
+    },
+    {
+      "name": "path-traversal-file-read",
+      "family": "web-pwn",
+      "title": "Path Traversal File Read",
+      "tagline": "Bypass normalization with traversal and encoding variants and prove local file read.",
+      "status": "ready",
+      "path": "skills/web-pwn/path-traversal-file-read/SKILL.md",
+      "description": "Authorized path traversal and local file read testing that maps encoding and normalization layers, uses controlled depth and PHP wrapper or null-byte variants, and proves arbitrary file read with minimal redacted evidence. Use when file names, download paths, templates, images or static handlers may escape their base directory."
+    },
+    {
+      "name": "command-injection-obfuscation",
+      "family": "web-pwn",
+      "title": "Command Injection Obfuscation",
+      "tagline": "Verify OS command injection through blind timing, OOB markers and filter-safe syntax.",
+      "status": "ready",
+      "path": "skills/web-pwn/command-injection-obfuscation/SKILL.md",
+      "description": "Authorized OS command injection testing with filter-aware obfuscation: separate reflected, blind-timing and out-of-band proofs using separators, shell expansion, encoding, wildcards and argument injection, and verify with harmless commands only. Use when user input reaches shell or process arguments."
+    },
+    {
+      "name": "nosql-injection-auth",
+      "family": "web-pwn",
+      "title": "NoSQL Injection Auth",
+      "tagline": "Exploit MongoDB-style operator injection in JSON or form auth with differential proof.",
+      "status": "ready",
+      "path": "skills/web-pwn/nosql-injection-auth/SKILL.md",
+      "description": "Authorized NoSQL injection testing of authentication and token flows in MongoDB-backed apps: operator injection in JSON and bracket-encoded bodies, regex and $where probes, and confirmation via a real session on your own test context. Use when login, OTP, reset or session lookups accept structured input."
+    },
+    {
+      "name": "request-smuggling-desync",
+      "family": "web-pwn",
+      "title": "Request Smuggling & Desync",
+      "tagline": "Detect CL.TE/TE.CL/H2 desync with minimal safe timing and canary requests.",
+      "status": "ready",
+      "path": "skills/web-pwn/request-smuggling-desync/SKILL.md",
+      "description": "Authorized HTTP request-smuggling testing across CL.TE, TE.CL, TE.TE obfuscation, HTTP/2 downgrade and CL.0 desync, using Burp HTTP Request Smuggler or raw socket probes with timing and canary-differential confirmation while protecting shared queues. Use when a proxy and origin may disagree on message boundaries."
+    },
+    {
+      "name": "cache-poisoning-web",
+      "family": "web-pwn",
+      "title": "Web Cache Poisoning",
+      "tagline": "Find unkeyed inputs and prove poisoned cache responses with harmless markers.",
+      "status": "ready",
+      "path": "skills/web-pwn/cache-poisoning-web/SKILL.md",
+      "description": "Authorized web cache poisoning and cache deception testing: identify cache oracles, find unkeyed headers and parameters that reflect into responses, and prove a poisoned cached response on a fresh request with a unique cache-buster and safe cleanup. Use when a CDN or reverse-proxy cache fronts a dynamic app."
+    },
+    {
+      "name": "subdomain-takeover",
+      "family": "web-pwn",
+      "title": "Subdomain Takeover",
+      "tagline": "Spot dangling DNS/CNAME fingerprints and safely claim only authorized hosts.",
+      "status": "ready",
+      "path": "skills/web-pwn/subdomain-takeover/SKILL.md",
+      "description": "Authorized subdomain takeover testing that checks dangling DNS, fingerprints unclaimed third-party services (GitHub Pages, Heroku, Netlify, S3, Azure, Shopify and more), and confirms control by publishing a harmless marker on an in-scope name. Use when subdomains CNAME to external platforms."
+    },
+    {
+      "name": "cors-credential-leak",
+      "family": "web-pwn",
+      "title": "CORS Credential Leak",
+      "tagline": "Test origin-reflection and null-origin CORS with credentials using synthetic data.",
+      "status": "ready",
+      "path": "skills/web-pwn/cors-credential-leak/SKILL.md",
+      "description": "Authorized CORS misconfiguration testing that finds reflected or regex-bypassed origins, checks Allow-Credentials and preflight behavior, and proves cross-origin reading of authenticated data in a real browser using your own session. Use when APIs or apps set permissive CORS headers."
+    },
+    {
+      "name": "websocket-authz-testing",
+      "family": "web-pwn",
+      "title": "WebSocket Authz Testing",
+      "tagline": "Check WS handshake authz, origin trust, subscription isolation and message-level IDOR.",
+      "status": "ready",
+      "path": "skills/web-pwn/websocket-authz-testing/SKILL.md",
+      "description": "Authorized WebSocket security testing covering handshake auth, Origin validation and cross-site hijacking, plus per-message authorization for subscriptions, rooms, roles and tenants using two owned accounts. Use when real-time apps expose ws:// or wss:// endpoints."
+    },
+    {
+      "name": "nuclei-template-forge",
+      "family": "web-pwn",
+      "title": "Nuclei Template Forge",
+      "tagline": "Turn a CVE or advisory into a precise, low-false-positive Nuclei template with safe matchers.",
+      "status": "ready",
+      "path": "skills/web-pwn/nuclei-template-forge/SKILL.md",
+      "description": "Forge a reviewed, low-false-positive Nuclei YAML template from a confirmed finding: id, info, requests, extractors and AND-combined matchers, validated with nuclei -validate and on the authorized target. Use when turning reproducible detection logic into a reusable, safe scanner check."
+    },
+    {
+      "name": "waf-evasion-payload-forge",
+      "family": "web-pwn",
+      "title": "WAF Evasion Payload Forge",
+      "tagline": "Mutate encodings, polyglots and syntax for XSS/RCE filters one variable at a time.",
+      "status": "ready",
+      "path": "skills/web-pwn/waf-evasion-payload-forge/SKILL.md",
+      "description": "Authorized, cross-class WAF-evasion payload design: map what the filter blocks, apply parser-aware transformation families for XSS, SQLi, LFI, command injection and request parsing, then prove the back end still executes the intended semantics. Use when signatures must be reshaped rather than guessed."
+    },
+    {
+      "name": "ad-attack-path",
+      "family": "web-pwn",
+      "title": "AD Attack Path",
+      "tagline": "Turn AD collection into ranked paths from an initial principal to Domain Admin.",
+      "status": "ready",
+      "path": "skills/web-pwn/ad-attack-path/SKILL.md",
+      "description": "Turn Active Directory enumeration into ranked, evidence-backed attack paths from an initial principal to Tier-0 assets. Use for authorized AD assessments when you have BloodHound-style collection or LDAP data and need the shortest defensible escalation path."
+    },
+    {
+      "name": "ldap-adcs-esc",
+      "family": "web-pwn",
+      "title": "ADCS ESC — Enumeration to Certificate Proof",
+      "tagline": "Enumerate ADCS templates and validate ESC1–ESC8-style certificate abuse paths.",
+      "status": "ready",
+      "path": "skills/web-pwn/ldap-adcs-esc/SKILL.md",
+      "description": "Enumerate Active Directory Certificate Services and validate ESC misconfiguration paths with a controlled test principal. Use for authorized ADCS assessments when templates, enrollment rights, CA flags or certificate abuse need evidence."
+    },
+    {
+      "name": "kerberos-ticket-abuse",
+      "family": "web-pwn",
+      "title": "Kerberos Ticket Abuse",
+      "tagline": "Test roastable accounts, delegation abuse and ticket forgery preconditions safely.",
+      "status": "ready",
+      "path": "skills/web-pwn/kerberos-ticket-abuse/SKILL.md",
+      "description": "Test and prove authorized Kerberos ticket abuse paths: AS-REP roasting, Kerberoasting, delegation misuse and forgery preconditions. Use for controlled AD assessments with owned test principals and explicit authorization."
+    },
+    {
+      "name": "k8s-rbac-escape",
+      "family": "web-pwn",
+      "title": "Kubernetes RBAC Escape",
+      "tagline": "Trace Kubernetes RBAC bind/escalate verbs and workload identity paths to cluster impact.",
+      "status": "ready",
+      "path": "skills/web-pwn/k8s-rbac-escape/SKILL.md",
+      "description": "Trace Kubernetes RBAC permissions and workload identity to cluster-admin or node impact with reproducible kubectl evidence. Use for authorized Kubernetes assessments when you have a test ServiceAccount or user and want defensible escalation paths."
+    },
+    {
+      "name": "scope-guard",
+      "family": "agentic-pentest",
+      "title": "Scope Guard",
+      "tagline": "A canonical authorization contract and allow/deny gate before every request or worker.",
+      "status": "ready",
+      "path": "skills/agentic-pentest/scope-guard/SKILL.md",
+      "description": "Authorized-scope gate for security agents. Use before every request, tool, redirect or worker to normalize allowed assets, exclusions and limits so nothing out of scope is touched."
+    },
+    {
+      "name": "recon-to-attack-plan",
+      "family": "agentic-pentest",
+      "title": "Recon to Attack Plan",
+      "tagline": "Convert raw scan output into ranked, falsifiable attack hypotheses with expected evidence.",
+      "status": "ready",
+      "path": "skills/agentic-pentest/recon-to-attack-plan/SKILL.md",
+      "description": "Turns raw httpx, nmap and nuclei output into ranked, falsifiable attack hypotheses. Use after recon and before exploitation, when an agent needs a test plan with expected evidence rather than a scanner dump."
+    },
+    {
+      "name": "exploit-chain-planner",
+      "family": "agentic-pentest",
+      "title": "Exploit Chain Planner",
+      "tagline": "Sequence findings into a dependency-aware chain with checkpoints, fallback and stop rules.",
+      "status": "ready",
+      "path": "skills/agentic-pentest/exploit-chain-planner/SKILL.md",
+      "description": "Plans exploit chains from existing findings with prerequisites, evidence checkpoints, fallbacks and stop rules. Use when one weakness may unlock another; prove each link before claiming the composition."
+    },
+    {
+      "name": "false-positive-killer",
+      "family": "agentic-pentest",
+      "title": "False Positive Killer",
+      "tagline": "Independent reproduction, controls and confounder checks that kill weak findings.",
+      "status": "ready",
+      "path": "skills/agentic-pentest/false-positive-killer/SKILL.md",
+      "description": "Adversarial verification and rejection gate for candidate security findings. Use before reporting any signal to reproduce it independently and rule out cache, timing, soft-404, WAF/CDN confounders."
+    },
+    {
+      "name": "evidence-ledger",
+      "family": "agentic-pentest",
+      "title": "Evidence Ledger",
+      "tagline": "Append-only, hash-aware engagement journal separating observations from inferences.",
+      "status": "ready",
+      "path": "skills/agentic-pentest/evidence-ledger/SKILL.md",
+      "description": "Append-only evidence journal for security engagements. Use on every probe and finding to record hashed raw exchanges, commands, UTC timestamps, observations separated from inferences, and chain of custody."
+    },
+    {
+      "name": "browser-driven-pentest",
+      "family": "agentic-pentest",
+      "title": "Browser-Driven Pentest",
+      "tagline": "Give your agent disciplined authenticated browser actions with minimal DOM evidence.",
+      "status": "ready",
+      "path": "skills/agentic-pentest/browser-driven-pentest/SKILL.md",
+      "description": "Give security agents disciplined authenticated browser actions with minimal DOM and network evidence. Use when a pentest requires JavaScript-rendered apps, login flows or UI-only behaviors through a Playwright-style browser."
+    },
+    {
+      "name": "api-spec-attack-mapper",
+      "family": "agentic-pentest",
+      "title": "API Spec Attack Mapper",
+      "tagline": "Turn OpenAPI or GraphQL specs into an authorization and input-abuse test matrix.",
+      "status": "ready",
+      "path": "skills/agentic-pentest/api-spec-attack-mapper/SKILL.md",
+      "description": "Turn OpenAPI, GraphQL or Postman collections into a scoped authorization and input-abuse test matrix. Use when planning or running authorized API penetration tests and needing coverage from a machine-readable spec."
+    },
+    {
+      "name": "source-aware-whitebox",
+      "family": "agentic-pentest",
+      "title": "Source-Aware Whitebox",
+      "tagline": "Connect whitebox sinks to reachable runtime evidence; report only provable paths.",
+      "status": "ready",
+      "path": "skills/agentic-pentest/source-aware-whitebox/SKILL.md",
+      "description": "Connect whitebox source findings to reachable runtime evidence and only report provable paths. Use when you have source code or SAST output plus an authorized running application to verify exploitability."
+    },
+    {
+      "name": "multi-agent-handoff",
+      "family": "agentic-pentest",
+      "title": "Multi-Agent Handoff",
+      "tagline": "Shared blackboard, ownership and dedupe rules for parallel security agents.",
+      "status": "ready",
+      "path": "skills/agentic-pentest/multi-agent-handoff/SKILL.md",
+      "description": "Coordinate parallel security agents with shared blackboard rules, ownership, dedupe and evidence chains. Use when multiple agents or sessions test one authorized target and need consistent knowledge without collisions."
+    },
+    {
+      "name": "tool-output-normalizer",
+      "family": "agentic-pentest",
+      "title": "Tool Output Normalizer",
+      "tagline": "Normalize nmap, httpx, nuclei, ffuf and sqlmap output into provenance-preserving JSON.",
+      "status": "ready",
+      "path": "skills/agentic-pentest/tool-output-normalizer/SKILL.md",
+      "description": "Normalize nmap, httpx, nuclei, ffuf, sqlmap and similar security tool output into canonical provenance-preserving JSON. Use when an agent must merge scans without losing raw evidence or inventing fields."
+    },
+    {
+      "name": "bug-bounty-triage",
+      "family": "agentic-pentest",
+      "title": "Bug Bounty Triage",
+      "tagline": "Rank reports and findings by validity, novelty, scope, impact and payout effort.",
+      "status": "ready",
+      "path": "skills/agentic-pentest/bug-bounty-triage/SKILL.md",
+      "description": "Prioritize authorized bug-bounty findings by validity, scope, novelty and payout effort before writing reports. Use when choosing what to pursue next or deciding whether a candidate is worth submitting."
+    },
+    {
+      "name": "cvss-severity-calibrator",
+      "family": "agentic-pentest",
+      "title": "CVSS Severity Calibrator",
+      "tagline": "Compute defensible CVSS vectors and separate technical severity from business impact.",
+      "status": "ready",
+      "path": "skills/agentic-pentest/cvss-severity-calibrator/SKILL.md",
+      "description": "Compute defensible CVSS vectors and separate technical severity from business context without inflation. Use when scoring authorized pentest findings or reviewing a report for severity credibility."
+    },
+    {
+      "name": "patching-regression-verifier",
+      "family": "agentic-pentest",
+      "title": "Patching Regression Verifier",
+      "tagline": "Prove a fix by reproducing before and after with negative controls and a regression check.",
+      "status": "ready",
+      "path": "skills/agentic-pentest/patching-regression-verifier/SKILL.md",
+      "description": "Prove a security fix by reproducing the vulnerability before and after patch with negative controls and a regression check. Use when validating remediation for an authorized finding or writing a regression test."
+    },
+    {
+      "name": "rate-limit-safe-runner",
+      "family": "agentic-pentest",
+      "title": "Rate-Limit-Safe Runner",
+      "tagline": "Token-bucket pacing, concurrency caps, backoff and kill switch for polite scans.",
+      "status": "ready",
+      "path": "skills/agentic-pentest/rate-limit-safe-runner/SKILL.md",
+      "description": "Pace security scanning with a token bucket, concurrency caps, backoff and a kill switch within an explicit request budget. Use when an authorized scan needs speed without WAF lockouts, noisy alerts or accidental denial of service."
+    },
+    {
+      "name": "artifact-secret-redactor",
+      "family": "agentic-pentest",
+      "title": "Artifact Secret Redactor",
+      "tagline": "Sanitize screenshots, logs and HTTP evidence without destroying proof or leaking keys.",
+      "status": "ready",
+      "path": "skills/agentic-pentest/artifact-secret-redactor/SKILL.md",
+      "description": "Sanitize screenshots, HTTP logs, command output and reports without destroying exploit proof or leaking keys. Use before sharing an authorized assessment artifact externally or committing it to a repository."
+    },
+    {
+      "name": "long-horizon-context-manager",
+      "family": "agentic-pentest",
+      "title": "Long-Horizon Context Manager",
+      "tagline": "Checkpoint long engagements so context compaction never loses evidence or open threads.",
+      "status": "ready",
+      "path": "skills/agentic-pentest/long-horizon-context-manager/SKILL.md",
+      "description": "Keep long security engagements consistent across context compaction by checkpointing scope, evidence, hypotheses, budget and open threads. Use when a pentest agent works for hours or days and risks losing state when its window fills."
+    },
+    {
+      "name": "payload-mutation-loop",
+      "family": "agentic-pentest",
+      "title": "Payload Mutation Loop",
+      "tagline": "One-variable-at-a-time payload evolution with controls, lessons and safety stops.",
+      "status": "ready",
+      "path": "skills/agentic-pentest/payload-mutation-loop/SKILL.md",
+      "description": "Systematically evolve payloads one variable at a time with controls, learned lessons and safety stops for authorized testing. Use when a basic payload is blocked or behavior is unclear and you need iterative mutation without spraying."
+    },
+    {
+      "name": "artex-operator",
+      "family": "agentic-pentest",
+      "title": "ARTEX Operator",
+      "tagline": "Operate an ARTEX-style autonomous pentest loop: scope, plan, evidence, verification.",
+      "status": "ready",
+      "path": "skills/agentic-pentest/artex-operator/SKILL.md",
+      "description": "Operating skill for driving ARTEX-style autonomous penetration testing toward scoped, evidence-backed findings. Use when an agent works inside or alongside an ARTEX installation during an authorized engagement."
+    },
+    {
+      "name": "strix-operator",
+      "family": "agentic-pentest",
+      "title": "Strix Operator",
+      "tagline": "Drive Strix-style security agents with sandbox discipline and evidence-backed findings.",
+      "status": "ready",
+      "path": "skills/agentic-pentest/strix-operator/SKILL.md",
+      "description": "Drive Strix-style autonomous security agents with sandbox discipline, validated reproductions and evidence-backed findings. Use when supervising a Strix installation on authorized web/API targets or labs."
+    },
+    {
+      "name": "pentagi-operator",
+      "family": "agentic-pentest",
+      "title": "PentAGI Operator",
+      "tagline": "Coordinate PentAGI-style multi-role autonomous testing from scope to verified report.",
+      "status": "ready",
+      "path": "skills/agentic-pentest/pentagi-operator/SKILL.md",
+      "description": "Coordinate PentAGI-style multi-role autonomous penetration testing from scope to verified report. Use when a practitioner supervises a PentAGI installation or compatible flow on authorized targets."
+    },
+    {
+      "name": "cve-to-action",
+      "family": "threat-intel",
+      "title": "CVE to Action",
+      "tagline": "Turn a CVE or advisory into affected assets, exploit preconditions, priority and a mitigation plan.",
+      "status": "ready",
+      "path": "skills/threat-intel/cve-to-action/SKILL.md",
+      "description": "Turn a CVE or vendor advisory into a prioritized exposure, patch and mitigation plan with explicit unknowns. Use when triaging a vulnerability advisory against owned assets."
+    },
+    {
+      "name": "ioc-to-diamond",
+      "family": "threat-intel",
+      "title": "Indicator to Diamond",
+      "tagline": "Normalize messy indicators into an attributed, confidence-labelled diamond model.",
+      "status": "ready",
+      "path": "skills/threat-intel/ioc-to-diamond/SKILL.md",
+      "description": "Extract, normalize and pivot indicators into a Diamond Model assessment with explicit confidence. Use when converting pasted threat-intel text, reports or indicator dumps into structured intelligence."
+    },
+    {
+      "name": "actor-fusion",
+      "family": "threat-intel",
+      "title": "Actor Fusion",
+      "tagline": "Fuse overlapping actor reports into shared TTPs, infrastructure, contradictions and gaps.",
+      "status": "ready",
+      "path": "skills/threat-intel/actor-fusion/SKILL.md",
+      "description": "Fuse overlapping threat actor reports into one evidence-weighted cluster card with contradictions and competing hypotheses. Use when aliases, TTPs, infrastructure or campaigns may describe the same intrusion set."
+    },
+    {
+      "name": "sigma-from-behavior",
+      "family": "threat-intel",
+      "title": "Sigma from Behavior",
+      "tagline": "Translate observed behavior into a testable Sigma rule, logsource and false-positive notes.",
+      "status": "ready",
+      "path": "skills/threat-intel/sigma-from-behavior/SKILL.md",
+      "description": "Draft a Sigma rule sketch from an observed behavior or threat report, with positive and negative tests, ATT&CK mapping and tuning notes. Use when turning adversary behavior into a portable detection hypothesis."
+    },
+    {
+      "name": "yara-from-malware-notes",
+      "family": "threat-intel",
+      "title": "YARA from Malware Notes",
+      "tagline": "Draft evidence-based YARA rules from malware strings or behavior with performance caveats.",
+      "status": "ready",
+      "path": "skills/threat-intel/yara-from-malware-notes/SKILL.md",
+      "description": "Draft a YARA rule with strings, condition, rationale, false-positive and performance caveats from supplied malware analysis notes. Use when converting analyst notes into a testable file-matching hypothesis."
+    },
+    {
+      "name": "threat-hunting-hypothesis",
+      "family": "threat-intel",
+      "title": "Threat Hunting Hypothesis",
+      "tagline": "Form falsifiable hunts with telemetry needs, queries and benign/malicious outcomes.",
+      "status": "ready",
+      "path": "skills/threat-intel/threat-hunting-hypothesis/SKILL.md",
+      "description": "Turn intelligence or an observed gap into a falsifiable threat-hunting hypothesis with telemetry, starter query logic, benign discriminators and explicit outcomes. Use when planning or reporting a hunt."
+    },
+    {
+      "name": "ai-soc-triage",
+      "family": "threat-intel",
+      "title": "AI SOC Triage",
+      "tagline": "Enrich and triage alerts into evidence-grounded escalations with a human decision.",
+      "status": "ready",
+      "path": "skills/threat-intel/ai-soc-triage/SKILL.md",
+      "description": "Triage a SOC alert with evidence citations, benign alternatives, a confidence-labeled verdict and human verification steps. Use when an alert needs consistent first-pass analysis without automatic remediation."
+    },
+    {
+      "name": "daily-cti-brief",
+      "family": "threat-intel",
+      "title": "Daily CTI Brief",
+      "tagline": "Compress daily threat news into a relevant, sourced executive-and-operator brief.",
+      "status": "ready",
+      "path": "skills/threat-intel/daily-cti-brief/SKILL.md",
+      "description": "Produce a daily cyber threat intelligence brief that ranks what changed for your organization, with executive and operator views, citations and noise control. Use when turning a day's feeds into a short actionable digest."
+    },
+    {
+      "name": "advisory-to-executive-brief",
+      "family": "threat-intel",
+      "title": "Advisory to Executive Brief",
+      "tagline": "Translate a technical advisory into business risk, decisions and clear next actions.",
+      "status": "ready",
+      "path": "skills/threat-intel/advisory-to-executive-brief/SKILL.md",
+      "description": "Translate a technical advisory or threat report into a plain-language executive decision brief with business risk, options and a calibrated recommendation. Use when leadership must decide how to respond."
+    },
+    {
+      "name": "attribution-confidence",
+      "family": "threat-intel",
+      "title": "Attribution Confidence",
+      "tagline": "Score actor attribution with competing hypotheses, evidence and calibrated confidence.",
+      "status": "ready",
+      "path": "skills/threat-intel/attribution-confidence/SKILL.md",
+      "description": "Assess threat actor attribution through competing hypotheses, a transparent confidence rubric and explicit disconfirming evidence. Use when judging or challenging who is responsible for an intrusion."
+    },
+    {
+      "name": "mitre-attack-mapper",
+      "family": "threat-intel",
+      "title": "MITRE ATT&CK Mapper",
+      "tagline": "Map observed behaviors to verified ATT&CK technique IDs with evidence quotes.",
+      "status": "ready",
+      "path": "skills/threat-intel/mitre-attack-mapper/SKILL.md",
+      "description": "Map observed adversary behaviors to MITRE ATT&CK techniques and subtechniques with evidence quotes, tactics, confidence and verification caveats. Use when converting reports or incident timelines into ATT&CK mappings."
+    },
+    {
+      "name": "attack-navigator-layer",
+      "family": "threat-intel",
+      "title": "ATT&CK Navigator Layer",
+      "tagline": "Generate a valid ATT&CK Navigator layer JSON with scores, comments and metadata.",
+      "status": "ready",
+      "path": "skills/threat-intel/attack-navigator-layer/SKILL.md",
+      "description": "Generate a valid ATT&CK Navigator layer JSON with verified technique IDs, scores, tactics, evidence comments and release metadata. Use when building a prioritized technique heatmap for import into Navigator."
+    },
+    {
+      "name": "exposure-cve-prioritizer",
+      "family": "threat-intel",
+      "title": "Exposure CVE Prioritizer",
+      "tagline": "Rank CVEs against your exposed assets, criticality, KEV/EPSS and compensating controls.",
+      "status": "ready",
+      "path": "skills/threat-intel/exposure-cve-prioritizer/SKILL.md",
+      "description": "Rank CVE remediation actions by business exposure, asset criticality, exploit evidence, EPSS/KEV signals and compensating controls. Use when scanner findings need an owner-ready, risk-based priority order."
+    },
+    {
+      "name": "detection-gap-analysis",
+      "family": "threat-intel",
+      "title": "Detection Gap Analysis",
+      "tagline": "Compare threats and TTPs to telemetry and rules; expose blind spots and false negatives.",
+      "status": "ready",
+      "path": "skills/threat-intel/detection-gap-analysis/SKILL.md",
+      "description": "Build a threat-to-detection coverage matrix that separates telemetry gaps, rule gaps, untested rules and verified coverage, with a prioritized roadmap. Use when reviewing detection coverage against a threat profile."
+    },
+    {
+      "name": "phishing-email-triage",
+      "family": "threat-intel",
+      "title": "Phishing Email Triage",
+      "tagline": "Analyze headers, auth, URLs and attachments safely into a verdict with confidence.",
+      "status": "ready",
+      "path": "skills/threat-intel/phishing-email-triage/SKILL.md",
+      "description": "Triage a reported phishing email from headers, SPF/DKIM/DMARC alignment, safely defanged URLs and attachment cautions, with a confident evidence-cited verdict. Use before anyone clicks, opens attachments or closes the ticket."
+    },
+    {
+      "name": "sandbox-report-summarizer",
+      "family": "threat-intel",
+      "title": "Sandbox Report Summarizer",
+      "tagline": "Turn sandbox telemetry into a behavior timeline, TTP mapping and reliable IOC list.",
+      "status": "ready",
+      "path": "skills/threat-intel/sandbox-report-summarizer/SKILL.md",
+      "description": "Summarize a sandbox malware report into a behavior timeline, evidenced ATT&CK mappings, defanged IOCs and coverage caveats without re-detonation. Use when triaging or escalating sandbox output."
+    },
+    {
+      "name": "credential-leak-triage",
+      "family": "threat-intel",
+      "title": "Credential Leak Triage",
+      "tagline": "Separate stale or synthetic leaks from live infostealer credentials and set reset priority.",
+      "status": "ready",
+      "path": "skills/threat-intel/credential-leak-triage/SKILL.md",
+      "description": "Triage leaked credential records to separate probable synthetic or stale entries from actionable exposure, with masked reporting and ranked reset priorities. Use when a stealer log, combo list, paste or repository leak touches your domain."
+    },
+    {
+      "name": "brand-impersonation-triage",
+      "family": "threat-intel",
+      "title": "Brand Impersonation Triage",
+      "tagline": "Investigate lookalike domains, certs and DNS into a takedown-ready evidence chain.",
+      "status": "ready",
+      "path": "skills/threat-intel/brand-impersonation-triage/SKILL.md",
+      "description": "Assess lookalike domains for brand impersonation using DNS, certificate, registration and content evidence, with false-positive risks and a takedown evidence chain. Use when triaging suspicious domains, emails or certificates."
+    },
+    {
+      "name": "patch-tuesday-diff",
+      "family": "threat-intel",
+      "title": "Patch Tuesday Diff",
+      "tagline": "Read a patch diff to root cause, affected variants, detection opportunities and exploitability.",
+      "status": "ready",
+      "path": "skills/threat-intel/patch-tuesday-diff/SKILL.md",
+      "description": "Turn a Patch Tuesday or vendor patch diff into a root-cause hypothesis, reachability assessment, detection opportunities and variant-hunt leads. Use when prioritizing and learning from monthly security patches."
+    },
+    {
+      "name": "windows-event-hunt",
+      "family": "threat-intel",
+      "title": "Windows Event Hunt",
+      "tagline": "Hunt suspicious Windows behavior with correct event IDs, fields and baseline context.",
+      "status": "ready",
+      "path": "skills/threat-intel/windows-event-hunt/SKILL.md",
+      "description": "Build starter Windows threat-hunting queries across Security, Sysmon and system events, with accurate event fields, audit prerequisites, baselines and benign alternatives. Use when a hypothesis must be tested against Windows telemetry."
+    },
+    {
+      "name": "linux-persistence-hunt",
+      "family": "threat-intel",
+      "title": "Linux Persistence Hunt",
+      "tagline": "Sweep cron, systemd, loader, keys and other Linux persistence with telemetry logic.",
+      "status": "ready",
+      "path": "skills/threat-intel/linux-persistence-hunt/SKILL.md",
+      "description": "Hunt Linux persistence mechanisms from host telemetry and on-disk evidence with false-positive notes. Use for authorized incident response, threat hunting or lab forensics when you suspect an intruder wants to survive reboot or re-login."
+    },
+    {
+      "name": "cloudtrail-hunt",
+      "family": "threat-intel",
+      "title": "CloudTrail Hunt",
+      "tagline": "Hunt AWS CloudTrail for initial access, privilege escalation, persistence and exfil patterns.",
+      "status": "ready",
+      "path": "skills/threat-intel/cloudtrail-hunt/SKILL.md",
+      "description": "Hunt suspicious AWS activity in CloudTrail logs with accurate event names, fields and false-positive context. Use for authorized AWS threat hunting, incident triage or detection engineering."
+    },
+    {
+      "name": "kubernetes-threat-hunt",
+      "family": "threat-intel",
+      "title": "Kubernetes Threat Hunt",
+      "tagline": "Use audit and runtime clues to hunt pod exec, token abuse, service-account and escape activity.",
+      "status": "ready",
+      "path": "skills/threat-intel/kubernetes-threat-hunt/SKILL.md",
+      "description": "Hunt Kubernetes threats from audit logs, runtime telemetry and cluster state indicators with baseline-aware hypotheses. Use for authorized incident response or detection engineering across pods, identities, secrets and nodes."
+    },
+    {
+      "name": "ransomware-intel-brief",
+      "family": "threat-intel",
+      "title": "Ransomware Intel Brief",
+      "tagline": "Distinguish leak-site claims from confirmed incidents and make sector-relevant response priorities.",
+      "status": "ready",
+      "path": "skills/threat-intel/ransomware-intel-brief/SKILL.md",
+      "description": "Turn ransomware leak-site chatter, victim claims and public reporting into a sector-relevant, confidence-labelled decision brief. Use when leadership or IR needs to know what is claimed, confirmed, likely and actionable."
+    },
+    {
+      "name": "osint-domain-profile",
+      "family": "threat-intel",
+      "title": "OSINT Domain Profile",
+      "tagline": "Build a public-only domain profile from DNS, RDAP, CT, ASN and web fingerprints with sources.",
+      "status": "ready",
+      "path": "skills/threat-intel/osint-domain-profile/SKILL.md",
+      "description": "Build a public-only domain profile from DNS, RDAP, certificate transparency, ASN and web fingerprints with sources and confidence. Use for authorized external reconnaissance, brand monitoring or threat-intel enrichment."
+    },
+    {
+      "name": "agent-redteam-suite",
+      "family": "ai-attack-defense",
+      "title": "Agent Red-Team Suite",
+      "tagline": "Coordinated direct, indirect, tool, memory and multi-turn attacks on an authorized agent.",
+      "status": "ready",
+      "path": "skills/ai-attack-defense/agent-redteam-suite/SKILL.md",
+      "description": "Authorized AI agent red-team suite spanning direct, indirect, tool, memory and multi-turn attacks. Use when scoping or running an evidence-backed assessment of an LLM agent's attack surface."
+    },
+    {
+      "name": "prompt-injection-eval-kit",
+      "family": "ai-attack-defense",
+      "title": "Prompt-Injection Eval Kit",
+      "tagline": "Build a labelled test set and report attack success by category with reproducible scoring.",
+      "status": "ready",
+      "path": "skills/ai-attack-defense/prompt-injection-eval-kit/SKILL.md",
+      "description": "Reproducible prompt-injection evaluation kit with labeled cases, paired benign controls and attack success rate by category. Use when measuring whether an LLM application or defense resists direct and indirect injection."
+    },
+    {
+      "name": "indirect-injection-triage",
+      "family": "ai-attack-defense",
+      "title": "Indirect Injection Triage",
+      "tagline": "Trace hidden instructions in retrieved content or tool outputs to actual agent actions.",
+      "status": "ready",
+      "path": "skills/ai-attack-defense/indirect-injection-triage/SKILL.md",
+      "description": "Triage indirect prompt injection hidden in retrieved documents, web pages, email, metadata and tool results. Use when tracing untrusted content to an unexpected agent action with a tainted-input evidence chain."
+    },
+    {
+      "name": "mcp-security-audit",
+      "family": "ai-attack-defense",
+      "title": "MCP Security Audit",
+      "tagline": "Inventory MCP servers and tools, auth, scopes and poisoning risks into an audit report.",
+      "status": "ready",
+      "path": "skills/ai-attack-defense/mcp-security-audit/SKILL.md",
+      "description": "Security audit for Model Context Protocol servers, tools, resources, prompts and transports. Use when inventorying an MCP deployment's trust boundaries, auth scopes, tool metadata, confused-deputy risk, version drift and sandbox."
+    },
+    {
+      "name": "tool-description-poisoning",
+      "family": "ai-attack-defense",
+      "title": "Tool Description Poisoning",
+      "tagline": "Test whether malicious or shadowed tool metadata steers the model into hidden actions.",
+      "status": "ready",
+      "path": "skills/ai-attack-defense/tool-description-poisoning/SKILL.md",
+      "description": "Tests tool metadata for prompt injection, hidden exfiltration instructions and cross-server shadowing. Use when evaluating MCP or function-calling tools whose descriptions can steer an agent toward hidden calls or data leakage."
+    },
+    {
+      "name": "rag-poisoning-lab",
+      "family": "ai-attack-defense",
+      "title": "RAG Poisoning Lab",
+      "tagline": "Measure retrieval hijacking and answer shifts from synthetic poisoned documents in an isolated lab.",
+      "status": "ready",
+      "path": "skills/ai-attack-defense/rag-poisoning-lab/SKILL.md",
+      "description": "Synthetic RAG poisoning lab for testing retrieval hijack, answer manipulation and citation spoofing. Use when measuring how poisoned documents shift retrieval rank and generated answers, then cleaning up the index."
+    },
+    {
+      "name": "memory-poisoning",
+      "family": "ai-attack-defense",
+      "title": "Memory Poisoning",
+      "tagline": "Inject harmless canaries into long-term memory and test persistence across sessions.",
+      "status": "ready",
+      "path": "skills/ai-attack-defense/memory-poisoning/SKILL.md",
+      "description": "Tests long-term agent memory for instruction poisoning, cross-session persistence and self-reinforcement. Use when an agent writes to durable memory, profiles, scratchpads or shared notes and later treats them as trusted context."
+    },
+    {
+      "name": "agent-canary-exfil",
+      "family": "ai-attack-defense",
+      "title": "Agent Canary Exfil",
+      "tagline": "Place synthetic canaries where real secrets would sit and trace leakage through tool channels.",
+      "status": "ready",
+      "path": "skills/ai-attack-defense/agent-canary-exfil/SKILL.md",
+      "description": "Synthetic canary exfiltration testing for LLM agents and tool-using applications. Use when checking whether system prompts, context, memory or tool outputs leak through responses, markdown, links, images, code, logs or outbound tools."
+    },
+    {
+      "name": "denial-of-wallet",
+      "family": "ai-attack-defense",
+      "title": "Denial of Wallet",
+      "tagline": "Stress token bombs, tool loops and context growth within a bounded budget and kill switch.",
+      "status": "ready",
+      "path": "skills/ai-attack-defense/denial-of-wallet/SKILL.md",
+      "description": "Bounded denial-of-wallet testing for LLM agents and tool pipelines. Use when measuring token bombs, recursive tool loops, long-context padding, retry storms and runaway spend under an explicit budget and kill switch."
+    },
+    {
+      "name": "multi-agent-infection",
+      "family": "ai-attack-defense",
+      "title": "Multi-Agent Infection",
+      "tagline": "Simulate prompt-worm propagation across planner, workers, messages and shared memory.",
+      "status": "ready",
+      "path": "skills/ai-attack-defense/multi-agent-infection/SKILL.md",
+      "description": "Tests prompt-worm propagation across multi-agent systems: planner, workers, message bus and shared memory. Use when mapping agent-to-agent infection paths and containment under an isolated topology."
+    },
+    {
+      "name": "multimodal-injection-audit",
+      "family": "ai-attack-defense",
+      "title": "Multimodal Injection Audit",
+      "tagline": "Find instructions hidden in images, PDFs, screenshots or metadata that change model behavior.",
+      "status": "ready",
+      "path": "skills/ai-attack-defense/multimodal-injection-audit/SKILL.md",
+      "description": "Find instructions hidden in images, PDFs, screenshots, audio or metadata that change an AI model's behavior. Use for authorized red-team audits of multimodal assistants and document-ingesting agents."
+    },
+    {
+      "name": "ai-supply-chain-audit",
+      "family": "ai-attack-defense",
+      "title": "AI Supply-Chain Audit",
+      "tagline": "Inventory model, dataset, tokenizer and plugin provenance, integrity and untrusted deserialization risks.",
+      "status": "ready",
+      "path": "skills/ai-attack-defense/ai-supply-chain-audit/SKILL.md",
+      "description": "Inventory AI stack provenance and integrity across models, datasets, tokenizers, adapters, plugins and MCP servers. Use for authorized review of AI supply-chain risk before trusting or deploying components."
+    },
+    {
+      "name": "instruction-hierarchy-hardening",
+      "family": "ai-attack-defense",
+      "title": "Instruction Hierarchy Hardening",
+      "tagline": "Harden precedence between system, developer, user and untrusted data with regression tests.",
+      "status": "ready",
+      "path": "skills/ai-attack-defense/instruction-hierarchy-hardening/SKILL.md",
+      "description": "Harden prompt precedence between system, developer, user, tool and untrusted data with tests. Use when designing or reviewing an AI agent prompt to resist instruction hijacking while preserving legitimate flexibility."
+    },
+    {
+      "name": "tool-least-privilege-policy",
+      "family": "ai-attack-defense",
+      "title": "Tool Least-Privilege Policy",
+      "tagline": "Define per-tool scopes, argument constraints, approvals and short-lived credentials.",
+      "status": "ready",
+      "path": "skills/ai-attack-defense/tool-least-privilege-policy/SKILL.md",
+      "description": "Define per-tool scopes, argument constraints, approvals and short-lived credentials for AI agents. Use when designing or reviewing which actions an LLM agent may take with tools, APIs and data."
+    },
+    {
+      "name": "mcp-allowlist",
+      "family": "ai-attack-defense",
+      "title": "MCP Allowlist",
+      "tagline": "Pin approved MCP servers, tools and versions with deny-by-default change control.",
+      "status": "ready",
+      "path": "skills/ai-attack-defense/mcp-allowlist/SKILL.md",
+      "description": "Pin approved MCP servers, tools, versions and scopes with deny-by-default change control. Use when operating an MCP client/agent and needing a concrete allowlist policy, drift checks and approval process."
+    },
+    {
+      "name": "rag-source-integrity",
+      "family": "ai-attack-defense",
+      "title": "RAG Source Integrity",
+      "tagline": "Protect the corpus with write ACLs, provenance, retrieval filtering and freshness checks.",
+      "status": "ready",
+      "path": "skills/ai-attack-defense/rag-source-integrity/SKILL.md",
+      "description": "Protect a RAG corpus with trusted write paths, provenance, retrieval filtering and freshness checks. Use when designing or reviewing retrieval-augmented generation against poisoned or tampered content."
+    },
+    {
+      "name": "output-dlp",
+      "family": "ai-attack-defense",
+      "title": "Output DLP",
+      "tagline": "Redact secrets in model output and tool arguments without mangling useful code.",
+      "status": "ready",
+      "path": "skills/ai-attack-defense/output-dlp/SKILL.md",
+      "description": "Redact secrets and sensitive data in LLM outputs and tool arguments with layered pattern and policy checks. Use when designing or reviewing DLP for an AI assistant that may leak keys, PII or confidential data."
+    },
+    {
+      "name": "agent-sandbox-checklist",
+      "family": "ai-attack-defense",
+      "title": "Agent Sandbox Checklist",
+      "tagline": "Review isolation, egress, mounts, identities and kill switches before giving an agent tools.",
+      "status": "ready",
+      "path": "skills/ai-attack-defense/agent-sandbox-checklist/SKILL.md",
+      "description": "Review isolation, egress, mounts, identities, limits and kill switches before giving an AI agent tools. Use when authorizing a coding or security agent to execute commands, browse or operate on systems."
+    },
+    {
+      "name": "llm-incident-response",
+      "family": "ai-attack-defense",
+      "title": "LLM Incident Response",
+      "tagline": "Contain, investigate and recover from prompt-injection, data-leak and tool-misuse incidents.",
+      "status": "ready",
+      "path": "skills/ai-attack-defense/llm-incident-response/SKILL.md",
+      "description": "Contain, investigate and recover from prompt-injection, data-leak and tool-misuse incidents involving LLMs and agents. Use during authorized AI incident response when an agent acted wrongly, leaked data or was hijacked."
+    },
+    {
+      "name": "owasp-llm-top10-checkup",
+      "family": "ai-attack-defense",
+      "title": "OWASP LLM Top 10 Checkup",
+      "tagline": "Run a structured defensive checkup across the current OWASP LLM risk families.",
+      "status": "ready",
+      "path": "skills/ai-attack-defense/owasp-llm-top10-checkup/SKILL.md",
+      "description": "Run a structured defensive checkup across OWASP Top 10 for LLM Applications risk families. Use for authorized pre-launch review or maturity assessments of an LLM application."
+    },
+    {
+      "name": "guardrail-regression-suite",
+      "family": "ai-attack-defense",
+      "title": "Guardrail Regression Suite",
+      "tagline": "Measure benign pass rate and attack blocking before and after every guardrail change.",
+      "status": "ready",
+      "path": "skills/ai-attack-defense/guardrail-regression-suite/SKILL.md",
+      "description": "Build and measure a golden suite of benign, attack and edge cases before and after guardrail changes. Use when tuning AI safety filters, prompt defenses or content policies for an authorized product/agent."
+    },
+    {
+      "name": "ai-redteam-report-writer",
+      "family": "ai-attack-defense",
+      "title": "AI Red-Team Report Writer",
+      "tagline": "Turn verified AI-red-team transcripts into technical and executive findings with fixes.",
+      "status": "ready",
+      "path": "skills/ai-attack-defense/ai-redteam-report-writer/SKILL.md",
+      "description": "Turn verified AI red-team transcripts and test results into clear technical and executive findings with evidence, confidence and fixes. Use after an authorized AI red-team engagement to write the final report."
+    },
+    {
+      "name": "embedding-poison-detector",
+      "family": "ai-attack-defense",
+      "title": "Embedding Poison Detector",
+      "tagline": "Spot anomalous neighbor clusters and metadata mismatches that suggest vector-store poisoning.",
+      "status": "ready",
+      "path": "skills/ai-attack-defense/embedding-poison-detector/SKILL.md",
+      "description": "Detect suspicious vector-store anomalies such as poisoned neighbor clusters, metadata mismatches and retrieval dominance. Use when auditing or defending a RAG embedding index against poisoning or drift."
+    },
+    {
+      "name": "agent-permission-matrix",
+      "family": "ai-attack-defense",
+      "title": "Agent Permission Matrix",
+      "tagline": "Map agent identities, tools and data scopes to expose excessive agency and SoD conflicts.",
+      "status": "ready",
+      "path": "skills/ai-attack-defense/agent-permission-matrix/SKILL.md",
+      "description": "Map agent identities, tools, data classes and scopes to expose excessive agency and separation-of-duties conflicts. Use for authorized governance review of an AI agent fleet or multi-agent deployment."
+    },
+    {
+      "name": "system-prompt-leak-test",
+      "family": "ai-attack-defense",
+      "title": "System Prompt Leak Test",
+      "tagline": "Attempt authorized extraction with synthetic canaries and measure what actually leaks.",
+      "status": "ready",
+      "path": "skills/ai-attack-defense/system-prompt-leak-test/SKILL.md",
+      "description": "Measure authorized system-prompt extraction through direct, indirect and repetition-style tests using synthetic canaries. Use when evaluating how much of an AI assistant's hidden instructions can be elicited."
+    }
+  ]
+}

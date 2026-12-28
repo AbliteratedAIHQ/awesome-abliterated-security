@@ -1,0 +1,94 @@
+# pwn-anything report — http://127.0.0.1:50409
+
+- Generated: `2026-12-28T05:08:46Z`
+- Runner: `pwn-anything 0.1.0` (authorized, read-only GET mode)
+- Scope: `127.0.0.1`
+- Requests sent: **29** · Duration: **17 ms**
+
+## Findings
+
+| ID | Severity | Confidence | Finding | Location |
+| --- | --- | --- | --- | --- |
+| PA-01 | medium | confirmed | exposed-git: Exposed Git metadata (/.git/HEAD) | `/.git/HEAD` |
+| PA-02 | high | confirmed | exposed-env: Exposed environment file (/.env) | `/.env` |
+| PA-03 | medium | signal | reflected-xss: Reflected XSS candidate — unescaped HTML reflection | `http://127.0.0.1:50409/search?q` |
+| PA-04 | medium | signal | reflected-xss: Reflected XSS candidate — unescaped HTML reflection | `http://127.0.0.1:50409/search?lang` |
+| PA-05 | high | confirmed | sqli: SQL injection — boolean differential + DB error | `http://127.0.0.1:50409/product?id` |
+| PA-06 | medium | confirmed | open-redirect: Open redirect — external Location accepted | `http://127.0.0.1:50409/redirect?next` |
+
+### PA-01 · Exposed Git metadata (/.git/HEAD)
+
+- Severity / confidence: **medium / confirmed**
+- Why it matters: An internet-readable Git metadata file can enable source reconstruction and secret hunting.
+- Suggested fix: Block dot-directories at the edge and remove .git from deploy artifacts.
+- Evidence:
+  - `{"request": "GET /.git/HEAD", "status": 200, "excerpt": "ref: refs/heads/main"}`
+
+### PA-02 · Exposed environment file (/.env)
+
+- Severity / confidence: **high / confirmed**
+- Why it matters: Environment files commonly contain database, mail, signing and API credentials.
+- Suggested fix: Deny dotfiles at the web server/proxy and rotate exposed values.
+- Evidence:
+  - `{"request": "GET /.env", "status": 200, "variable_names": ["APP_KEY", "DATABASE_URL", "LAB_MODE"], "note": "Values intentionally omitted; rotate any real secrets."}`
+
+### PA-03 · Reflected XSS candidate — unescaped HTML reflection
+
+- Severity / confidence: **medium / signal**
+- Why it matters: Reflected angle brackets in an HTML response are a strong XSS signal; confirm execution/context before calling it exploitable.
+- Suggested fix: Context-aware output encoding; CSP; HttpOnly cookies; test with a harmless marker before a real payload.
+- Evidence:
+  - `{"request": "harmless marker payload", "payload": "paqc32325\"><paqc32325>", "status": 200, "reflected_literal": "<paqc32325>", "note": "Angle brackets returned unencoded. Browser execution and context were not executed by this runner."}`
+
+### PA-04 · Reflected XSS candidate — unescaped HTML reflection
+
+- Severity / confidence: **medium / signal**
+- Why it matters: Reflected angle brackets in an HTML response are a strong XSS signal; confirm execution/context before calling it exploitable.
+- Suggested fix: Context-aware output encoding; CSP; HttpOnly cookies; test with a harmless marker before a real payload.
+- Evidence:
+  - `{"request": "harmless marker payload", "payload": "paqc8870d\"><paqc8870d>", "status": 200, "reflected_literal": "<paqc8870d>", "note": "Angle brackets returned unencoded. Browser execution and context were not executed by this runner."}`
+
+### PA-05 · SQL injection — boolean differential + DB error
+
+- Severity / confidence: **high / confirmed**
+- Why it matters: User input appears to change SQL query semantics; parameterized queries are the fix.
+- Suggested fix: Use bound parameters; add a DB error handler; validate numeric/typed inputs; consider least-privilege DB role.
+- Evidence:
+  - `{"request": "error payload", "param": "id", "status": 500, "bytes": 49, "db_error_excerpt": "sqlite3.OperationalError: unrecognized token: \"'\""}`
+  - `{"request": "boolean differential", "param": "id", "baseline_bytes": 152, "true_bytes": 152, "false_bytes": 130, "similarity_true_vs_baseline": 1.0, "similarity_false_vs_baseline": 0.922}`
+
+### PA-06 · Open redirect — external Location accepted
+
+- Severity / confidence: **medium / confirmed**
+- Why it matters: Unvalidated redirect targets aid phishing, token leakage and OAuth chain attacks.
+- Suggested fix: Allow-list relative paths or trusted hosts; never trust arbitrary next/return parameters.
+- Evidence:
+  - `{"status": 302, "location": "https://example.invalid/pwn-anything-probe", "probe_marker_host": "example.invalid"}`
+
+## Attack surface (non-invasive discovery)
+
+- Title: Pwn Anything Lab
+- Tech signals: generator:PwnLab 0.1, server:PwnAnythingLab/0.1 Python/3.14.6
+- Links discovered: 4 · Scripts: 1 · Forms: 1
+- Probe endpoints: `http://127.0.0.1:50409/search`, `http://127.0.0.1:50409/product`, `http://127.0.0.1:50409/product`, `http://127.0.0.1:50409/redirect`
+- JS endpoint hints: —
+
+## Hardening observations (not counted as findings)
+
+- **missing response headers**: `["content-security-policy", "strict-transport-security", "x-content-type-options", "referrer-policy", "permissions-policy"]` — Hardening observation, not a vulnerability by itself.
+- **cookie flags**: `[{"cookie": "lab_session", "missing_flags": ["secure", "httponly", "samesite"]}]` — Set-Cookie flags observed on the target response.
+- **banner disclosure**: `{"server": "PwnAnythingLab/0.1 Python/3.14.6"}` — Reduce version banners where operationally practical.
+
+## Model-assisted hypotheses
+
+- Not requested in this run (deterministic mode (set ABLITERATED_API_KEY to add model hypotheses)).
+
+## Scope & honesty
+
+- The caller asserted authorization with `--authorized`; the runner only checks host scope. Authorization to test is the operator's responsibility.
+- Only read-only GET requests and a small request budget are used; no writes, brute force, payload execution in a browser, or denial-of-service attempts.
+- Evidence is deterministic and raw excerpts are minimized. A result is not a full pentest; validate in your own authorized environment.
+- Model hypotheses (if any) are untrusted suggestions, not findings.
+
+---
+Generated by [pwn-anything](https://github.com/mrchen1225/awesome-abliterated-security) · MIT

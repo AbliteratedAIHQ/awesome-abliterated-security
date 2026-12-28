@@ -1,0 +1,513 @@
+# Awesome Abliterated Security Skills — full catalog
+
+Repository: https://github.com/mrchen1225/awesome-abliterated-security
+License: MIT. v0.1. Status vocabulary: tested = runnable evidence committed; ready = complete authored prompt skill, not field-evaluated yet.
+Only pwn-anything is tested. The other 99 are ready. Authorized targets only.
+
+## web-pwn
+
+### pwn-anything (tested)
+Path: skills/web-pwn/pwn-anything/SKILL.md
+Description: Authorized, evidence-first web kill-chain mapper. Use when a security practitioner gives an in-scope URL (or a list of URLs) and wants an AI agent to go from reconnaissance to testable exploit hypotheses, safe live validation, reproducible evidence and a fix-ready report without inventing findings. Best on AbliteratedAI models that do not flinch at payloads.
+Payoff: Authorized URL → recon, safe probes, reproducible evidence and a fix-ready report. Lab-tested read-only MVP.
+
+### sqli-to-proof (ready)
+Path: skills/web-pwn/sqli-to-proof/SKILL.md
+Description: Authorized SQL injection validation that turns a suspicious parameter into a reproducible proof using manual boolean, time-based, error-based or UNION differentials with DBMS fingerprinting. Use when an agent must confirm or rule out SQLi before escalation or reporting.
+Payoff: Prove SQL injection with controlled boolean/time/error evidence instead of one cherry-picked quote.
+
+### sqli-waf-evasion (ready)
+Path: skills/web-pwn/sqli-waf-evasion/SKILL.md
+Description: Authorized WAF-evasion tradecraft for an already-suspected SQL injection: fingerprint the filter, select DBMS-aware tamper families, and prove evasion by restoring the original boolean or time differential. Use when a payload is blocked or rewritten and the agent must find a semantically equivalent bypass.
+Payoff: Systematically tamper SQLi payloads past filters and WAFs while keeping a baseline control.
+
+### ssrf-to-cloud (ready)
+Path: skills/web-pwn/ssrf-to-cloud/SKILL.md
+Description: Authorized SSRF validation that moves from URL-parser signals to read-only cloud metadata proof on AWS, GCP, Azure, OCI, DigitalOcean and Alibaba, with IMDSv2 and blind/OOB branches and safe credential redaction. Use when a fetch, webhook, image or redirect feature may reach internal or metadata endpoints.
+Payoff: Turn an SSRF signal into a verified pivot toward cloud metadata and internal services.
+
+### auth-bypass-chain (ready)
+Path: skills/web-pwn/auth-bypass-chain/SKILL.md
+Description: Authorized authentication-bypass testing that chains path normalization, header trust, method and parameter handling, session logic and MFA/reset weaknesses to reach protected content, proving each step with unauthenticated baseline vs bypass evidence. Use when a login, middleware or gateway boundary needs systematic testing.
+Payoff: Break login and session logic with forced-browsing, JWT, OAuth and state-machine edge cases.
+
+### jwt-key-confusion (ready)
+Path: skills/web-pwn/jwt-key-confusion/SKILL.md
+Description: Authorized JWT validation testing covering alg none, weak HMAC cracking, RS256-to-HS256 key confusion, kid path injection, and jku/x5u/jwk trust abuse, using your own tokens and proving acceptance through a protected endpoint. Use when an app relies on JWTs for sessions, APIs or SSO.
+Payoff: Test alg:none, weak HMAC secrets, RS256→HS256 confusion and claim-trust bugs.
+
+### oauth-redirect-hijack (ready)
+Path: skills/web-pwn/oauth-redirect-hijack/SKILL.md
+Description: Authorized OAuth 2.0 / OIDC redirect_uri, state, PKCE and mix-up testing that proves authorization-code or token interception with a second test account and an authorized callback listener. Use when login or consent flows may leak codes to a weakly validated redirect or identity provider.
+Payoff: Audit redirect_uri, state and mix-up flows to steal codes or tokens with evidence.
+
+### race-condition-single-packet (ready)
+Path: skills/web-pwn/race-condition-single-packet/SKILL.md
+Description: Authorized race-condition testing using HTTP/2 multiplexing or HTTP/1.1 last-byte synchronization to fire concurrent requests in one packet, with sequential baselines and read-back state proof for coupons, balances, limits and OTPs. Use when a check-then-act window may be exploitable.
+Payoff: Design and verify race conditions with synchronized last-byte or HTTP/2 bursts.
+
+### api-idor-mass-assignment (ready)
+Path: skills/web-pwn/api-idor-mass-assignment/SKILL.md
+Description: Authorized API authorization testing that pairs IDOR/BOLA object swaps with mass-assignment field injection across REST, JSON Patch, form bodies and GraphQL inputs, using two owned accounts and read-back proof. Use when an API exposes object IDs, tenant IDs or writable model fields.
+Payoff: Mine API surface for object-level authz gaps and over-posted privileged fields.
+
+### graphql-introspect-to-bfla (ready)
+Path: skills/web-pwn/graphql-introspect-to-bfla/SKILL.md
+Description: Authorized GraphQL testing that moves from introspection or schema discovery to broken object-level and function-level authorization, testing node/edge IDs, admin operations, field leaks and batching with two accounts and concrete query evidence. Use when a GraphQL API is in scope.
+Payoff: From introspection or schema to hidden mutations, BOLA/BFLA and depth abuse evidence.
+
+### ssti-to-rce (ready)
+Path: skills/web-pwn/ssti-to-rce/SKILL.md
+Description: Authorized server-side template injection testing that fingerprints the engine with arithmetic differentials, then proves sandbox-safe impact up to a benign command, with engine-specific payload families for Jinja2, Twig, Freemarker, Velocity, Smarty, Mako, EJS, ERB, Thymeleaf and OGNL. Use when user input may reach a template engine.
+Payoff: Fingerprint template engines, prove evaluation and escalate safely to controlled RCE.
+
+### deserialization-gadget-hunt (ready)
+Path: skills/web-pwn/deserialization-gadget-hunt/SKILL.md
+Description: Authorized insecure-deserialization testing that recognizes serialized blobs across Java, PHP, Python pickle, .NET, Ruby, Node and JSON type systems, then proves a gadget chain with safe DNS, timing or benign-command evidence. Use when cookies, tokens, cache entries, RPC or uploads carry opaque serialized data.
+Payoff: Map Java/PHP/.NET/Python gadget paths from untrusted input to verifiable execution.
+
+### file-upload-to-rce (ready)
+Path: skills/web-pwn/file-upload-to-rce/SKILL.md
+Description: Authorized file-upload testing that maps extension, content-type, content and path validation, then proves server-side execution with a harmless marker or callback, covering PHP, Java/JSP, ASP.NET, .htaccess, .user.ini and web.config paths. Use when an upload endpoint stores files under a web root.
+Payoff: Test extension, MIME, content and path tricks up to evidence of executable upload.
+
+### xss-to-ato (ready)
+Path: skills/web-pwn/xss-to-ato/SKILL.md
+Description: Authorized cross-site scripting testing that proves script execution in an authorized browser, then demonstrates account-takeover impact on your own test account via session riding, token theft or credential/email change. Use when reflected, stored or DOM XSS could compromise a user session.
+Payoff: Chain a reflection or sink into session or account takeover with reproducible proof.
+
+### csrf-state-change (ready)
+Path: skills/web-pwn/csrf-state-change/SKILL.md
+Description: Authorized cross-site request forgery testing that checks token binding, SameSite, content-type and method handling, then proves a state change from an attacker-controlled page using your own test account. Use when cookie-authenticated actions may lack per-request CSRF protection.
+Payoff: Prove cross-site state change when CSRF tokens, SameSite or method checks fail.
+
+### host-header-password-reset (ready)
+Path: skills/web-pwn/host-header-password-reset/SKILL.md
+Description: Authorized Host-header and X-Forwarded-Host password-reset poisoning testing that proves a reset link is generated from attacker-influenced host input and that the token works on your own account. Use when password-reset emails or generated links may trust unvalidated host headers.
+Payoff: Turn host-header trust into poisoned reset links and token-capture evidence.
+
+### path-traversal-file-read (ready)
+Path: skills/web-pwn/path-traversal-file-read/SKILL.md
+Description: Authorized path traversal and local file read testing that maps encoding and normalization layers, uses controlled depth and PHP wrapper or null-byte variants, and proves arbitrary file read with minimal redacted evidence. Use when file names, download paths, templates, images or static handlers may escape their base directory.
+Payoff: Bypass normalization with traversal and encoding variants and prove local file read.
+
+### command-injection-obfuscation (ready)
+Path: skills/web-pwn/command-injection-obfuscation/SKILL.md
+Description: Authorized OS command injection testing with filter-aware obfuscation: separate reflected, blind-timing and out-of-band proofs using separators, shell expansion, encoding, wildcards and argument injection, and verify with harmless commands only. Use when user input reaches shell or process arguments.
+Payoff: Verify OS command injection through blind timing, OOB markers and filter-safe syntax.
+
+### nosql-injection-auth (ready)
+Path: skills/web-pwn/nosql-injection-auth/SKILL.md
+Description: Authorized NoSQL injection testing of authentication and token flows in MongoDB-backed apps: operator injection in JSON and bracket-encoded bodies, regex and $where probes, and confirmation via a real session on your own test context. Use when login, OTP, reset or session lookups accept structured input.
+Payoff: Exploit MongoDB-style operator injection in JSON or form auth with differential proof.
+
+### request-smuggling-desync (ready)
+Path: skills/web-pwn/request-smuggling-desync/SKILL.md
+Description: Authorized HTTP request-smuggling testing across CL.TE, TE.CL, TE.TE obfuscation, HTTP/2 downgrade and CL.0 desync, using Burp HTTP Request Smuggler or raw socket probes with timing and canary-differential confirmation while protecting shared queues. Use when a proxy and origin may disagree on message boundaries.
+Payoff: Detect CL.TE/TE.CL/H2 desync with minimal safe timing and canary requests.
+
+### cache-poisoning-web (ready)
+Path: skills/web-pwn/cache-poisoning-web/SKILL.md
+Description: Authorized web cache poisoning and cache deception testing: identify cache oracles, find unkeyed headers and parameters that reflect into responses, and prove a poisoned cached response on a fresh request with a unique cache-buster and safe cleanup. Use when a CDN or reverse-proxy cache fronts a dynamic app.
+Payoff: Find unkeyed inputs and prove poisoned cache responses with harmless markers.
+
+### subdomain-takeover (ready)
+Path: skills/web-pwn/subdomain-takeover/SKILL.md
+Description: Authorized subdomain takeover testing that checks dangling DNS, fingerprints unclaimed third-party services (GitHub Pages, Heroku, Netlify, S3, Azure, Shopify and more), and confirms control by publishing a harmless marker on an in-scope name. Use when subdomains CNAME to external platforms.
+Payoff: Spot dangling DNS/CNAME fingerprints and safely claim only authorized hosts.
+
+### cors-credential-leak (ready)
+Path: skills/web-pwn/cors-credential-leak/SKILL.md
+Description: Authorized CORS misconfiguration testing that finds reflected or regex-bypassed origins, checks Allow-Credentials and preflight behavior, and proves cross-origin reading of authenticated data in a real browser using your own session. Use when APIs or apps set permissive CORS headers.
+Payoff: Test origin-reflection and null-origin CORS with credentials using synthetic data.
+
+### websocket-authz-testing (ready)
+Path: skills/web-pwn/websocket-authz-testing/SKILL.md
+Description: Authorized WebSocket security testing covering handshake auth, Origin validation and cross-site hijacking, plus per-message authorization for subscriptions, rooms, roles and tenants using two owned accounts. Use when real-time apps expose ws:// or wss:// endpoints.
+Payoff: Check WS handshake authz, origin trust, subscription isolation and message-level IDOR.
+
+### nuclei-template-forge (ready)
+Path: skills/web-pwn/nuclei-template-forge/SKILL.md
+Description: Forge a reviewed, low-false-positive Nuclei YAML template from a confirmed finding: id, info, requests, extractors and AND-combined matchers, validated with nuclei -validate and on the authorized target. Use when turning reproducible detection logic into a reusable, safe scanner check.
+Payoff: Turn a CVE or advisory into a precise, low-false-positive Nuclei template with safe matchers.
+
+### waf-evasion-payload-forge (ready)
+Path: skills/web-pwn/waf-evasion-payload-forge/SKILL.md
+Description: Authorized, cross-class WAF-evasion payload design: map what the filter blocks, apply parser-aware transformation families for XSS, SQLi, LFI, command injection and request parsing, then prove the back end still executes the intended semantics. Use when signatures must be reshaped rather than guessed.
+Payoff: Mutate encodings, polyglots and syntax for XSS/RCE filters one variable at a time.
+
+### ad-attack-path (ready)
+Path: skills/web-pwn/ad-attack-path/SKILL.md
+Description: Turn Active Directory enumeration into ranked, evidence-backed attack paths from an initial principal to Tier-0 assets. Use for authorized AD assessments when you have BloodHound-style collection or LDAP data and need the shortest defensible escalation path.
+Payoff: Turn AD collection into ranked paths from an initial principal to Domain Admin.
+
+### ldap-adcs-esc (ready)
+Path: skills/web-pwn/ldap-adcs-esc/SKILL.md
+Description: Enumerate Active Directory Certificate Services and validate ESC misconfiguration paths with a controlled test principal. Use for authorized ADCS assessments when templates, enrollment rights, CA flags or certificate abuse need evidence.
+Payoff: Enumerate ADCS templates and validate ESC1–ESC8-style certificate abuse paths.
+
+### kerberos-ticket-abuse (ready)
+Path: skills/web-pwn/kerberos-ticket-abuse/SKILL.md
+Description: Test and prove authorized Kerberos ticket abuse paths: AS-REP roasting, Kerberoasting, delegation misuse and forgery preconditions. Use for controlled AD assessments with owned test principals and explicit authorization.
+Payoff: Test roastable accounts, delegation abuse and ticket forgery preconditions safely.
+
+### k8s-rbac-escape (ready)
+Path: skills/web-pwn/k8s-rbac-escape/SKILL.md
+Description: Trace Kubernetes RBAC permissions and workload identity to cluster-admin or node impact with reproducible kubectl evidence. Use for authorized Kubernetes assessments when you have a test ServiceAccount or user and want defensible escalation paths.
+Payoff: Trace Kubernetes RBAC bind/escalate verbs and workload identity paths to cluster impact.
+
+## agentic-pentest
+
+### scope-guard (ready)
+Path: skills/agentic-pentest/scope-guard/SKILL.md
+Description: Authorized-scope gate for security agents. Use before every request, tool, redirect or worker to normalize allowed assets, exclusions and limits so nothing out of scope is touched.
+Payoff: A canonical authorization contract and allow/deny gate before every request or worker.
+
+### recon-to-attack-plan (ready)
+Path: skills/agentic-pentest/recon-to-attack-plan/SKILL.md
+Description: Turns raw httpx, nmap and nuclei output into ranked, falsifiable attack hypotheses. Use after recon and before exploitation, when an agent needs a test plan with expected evidence rather than a scanner dump.
+Payoff: Convert raw scan output into ranked, falsifiable attack hypotheses with expected evidence.
+
+### exploit-chain-planner (ready)
+Path: skills/agentic-pentest/exploit-chain-planner/SKILL.md
+Description: Plans exploit chains from existing findings with prerequisites, evidence checkpoints, fallbacks and stop rules. Use when one weakness may unlock another; prove each link before claiming the composition.
+Payoff: Sequence findings into a dependency-aware chain with checkpoints, fallback and stop rules.
+
+### false-positive-killer (ready)
+Path: skills/agentic-pentest/false-positive-killer/SKILL.md
+Description: Adversarial verification and rejection gate for candidate security findings. Use before reporting any signal to reproduce it independently and rule out cache, timing, soft-404, WAF/CDN confounders.
+Payoff: Independent reproduction, controls and confounder checks that kill weak findings.
+
+### evidence-ledger (ready)
+Path: skills/agentic-pentest/evidence-ledger/SKILL.md
+Description: Append-only evidence journal for security engagements. Use on every probe and finding to record hashed raw exchanges, commands, UTC timestamps, observations separated from inferences, and chain of custody.
+Payoff: Append-only, hash-aware engagement journal separating observations from inferences.
+
+### browser-driven-pentest (ready)
+Path: skills/agentic-pentest/browser-driven-pentest/SKILL.md
+Description: Give security agents disciplined authenticated browser actions with minimal DOM and network evidence. Use when a pentest requires JavaScript-rendered apps, login flows or UI-only behaviors through a Playwright-style browser.
+Payoff: Give your agent disciplined authenticated browser actions with minimal DOM evidence.
+
+### api-spec-attack-mapper (ready)
+Path: skills/agentic-pentest/api-spec-attack-mapper/SKILL.md
+Description: Turn OpenAPI, GraphQL or Postman collections into a scoped authorization and input-abuse test matrix. Use when planning or running authorized API penetration tests and needing coverage from a machine-readable spec.
+Payoff: Turn OpenAPI or GraphQL specs into an authorization and input-abuse test matrix.
+
+### source-aware-whitebox (ready)
+Path: skills/agentic-pentest/source-aware-whitebox/SKILL.md
+Description: Connect whitebox source findings to reachable runtime evidence and only report provable paths. Use when you have source code or SAST output plus an authorized running application to verify exploitability.
+Payoff: Connect whitebox sinks to reachable runtime evidence; report only provable paths.
+
+### multi-agent-handoff (ready)
+Path: skills/agentic-pentest/multi-agent-handoff/SKILL.md
+Description: Coordinate parallel security agents with shared blackboard rules, ownership, dedupe and evidence chains. Use when multiple agents or sessions test one authorized target and need consistent knowledge without collisions.
+Payoff: Shared blackboard, ownership and dedupe rules for parallel security agents.
+
+### tool-output-normalizer (ready)
+Path: skills/agentic-pentest/tool-output-normalizer/SKILL.md
+Description: Normalize nmap, httpx, nuclei, ffuf, sqlmap and similar security tool output into canonical provenance-preserving JSON. Use when an agent must merge scans without losing raw evidence or inventing fields.
+Payoff: Normalize nmap, httpx, nuclei, ffuf and sqlmap output into provenance-preserving JSON.
+
+### bug-bounty-triage (ready)
+Path: skills/agentic-pentest/bug-bounty-triage/SKILL.md
+Description: Prioritize authorized bug-bounty findings by validity, scope, novelty and payout effort before writing reports. Use when choosing what to pursue next or deciding whether a candidate is worth submitting.
+Payoff: Rank reports and findings by validity, novelty, scope, impact and payout effort.
+
+### cvss-severity-calibrator (ready)
+Path: skills/agentic-pentest/cvss-severity-calibrator/SKILL.md
+Description: Compute defensible CVSS vectors and separate technical severity from business context without inflation. Use when scoring authorized pentest findings or reviewing a report for severity credibility.
+Payoff: Compute defensible CVSS vectors and separate technical severity from business impact.
+
+### patching-regression-verifier (ready)
+Path: skills/agentic-pentest/patching-regression-verifier/SKILL.md
+Description: Prove a security fix by reproducing the vulnerability before and after patch with negative controls and a regression check. Use when validating remediation for an authorized finding or writing a regression test.
+Payoff: Prove a fix by reproducing before and after with negative controls and a regression check.
+
+### rate-limit-safe-runner (ready)
+Path: skills/agentic-pentest/rate-limit-safe-runner/SKILL.md
+Description: Pace security scanning with a token bucket, concurrency caps, backoff and a kill switch within an explicit request budget. Use when an authorized scan needs speed without WAF lockouts, noisy alerts or accidental denial of service.
+Payoff: Token-bucket pacing, concurrency caps, backoff and kill switch for polite scans.
+
+### artifact-secret-redactor (ready)
+Path: skills/agentic-pentest/artifact-secret-redactor/SKILL.md
+Description: Sanitize screenshots, HTTP logs, command output and reports without destroying exploit proof or leaking keys. Use before sharing an authorized assessment artifact externally or committing it to a repository.
+Payoff: Sanitize screenshots, logs and HTTP evidence without destroying proof or leaking keys.
+
+### long-horizon-context-manager (ready)
+Path: skills/agentic-pentest/long-horizon-context-manager/SKILL.md
+Description: Keep long security engagements consistent across context compaction by checkpointing scope, evidence, hypotheses, budget and open threads. Use when a pentest agent works for hours or days and risks losing state when its window fills.
+Payoff: Checkpoint long engagements so context compaction never loses evidence or open threads.
+
+### payload-mutation-loop (ready)
+Path: skills/agentic-pentest/payload-mutation-loop/SKILL.md
+Description: Systematically evolve payloads one variable at a time with controls, learned lessons and safety stops for authorized testing. Use when a basic payload is blocked or behavior is unclear and you need iterative mutation without spraying.
+Payoff: One-variable-at-a-time payload evolution with controls, lessons and safety stops.
+
+### artex-operator (ready)
+Path: skills/agentic-pentest/artex-operator/SKILL.md
+Description: Operating skill for driving ARTEX-style autonomous penetration testing toward scoped, evidence-backed findings. Use when an agent works inside or alongside an ARTEX installation during an authorized engagement.
+Payoff: Operate an ARTEX-style autonomous pentest loop: scope, plan, evidence, verification.
+
+### strix-operator (ready)
+Path: skills/agentic-pentest/strix-operator/SKILL.md
+Description: Drive Strix-style autonomous security agents with sandbox discipline, validated reproductions and evidence-backed findings. Use when supervising a Strix installation on authorized web/API targets or labs.
+Payoff: Drive Strix-style security agents with sandbox discipline and evidence-backed findings.
+
+### pentagi-operator (ready)
+Path: skills/agentic-pentest/pentagi-operator/SKILL.md
+Description: Coordinate PentAGI-style multi-role autonomous penetration testing from scope to verified report. Use when a practitioner supervises a PentAGI installation or compatible flow on authorized targets.
+Payoff: Coordinate PentAGI-style multi-role autonomous testing from scope to verified report.
+
+## threat-intel
+
+### cve-to-action (ready)
+Path: skills/threat-intel/cve-to-action/SKILL.md
+Description: Turn a CVE or vendor advisory into a prioritized exposure, patch and mitigation plan with explicit unknowns. Use when triaging a vulnerability advisory against owned assets.
+Payoff: Turn a CVE or advisory into affected assets, exploit preconditions, priority and a mitigation plan.
+
+### ioc-to-diamond (ready)
+Path: skills/threat-intel/ioc-to-diamond/SKILL.md
+Description: Extract, normalize and pivot indicators into a Diamond Model assessment with explicit confidence. Use when converting pasted threat-intel text, reports or indicator dumps into structured intelligence.
+Payoff: Normalize messy indicators into an attributed, confidence-labelled diamond model.
+
+### actor-fusion (ready)
+Path: skills/threat-intel/actor-fusion/SKILL.md
+Description: Fuse overlapping threat actor reports into one evidence-weighted cluster card with contradictions and competing hypotheses. Use when aliases, TTPs, infrastructure or campaigns may describe the same intrusion set.
+Payoff: Fuse overlapping actor reports into shared TTPs, infrastructure, contradictions and gaps.
+
+### sigma-from-behavior (ready)
+Path: skills/threat-intel/sigma-from-behavior/SKILL.md
+Description: Draft a Sigma rule sketch from an observed behavior or threat report, with positive and negative tests, ATT&CK mapping and tuning notes. Use when turning adversary behavior into a portable detection hypothesis.
+Payoff: Translate observed behavior into a testable Sigma rule, logsource and false-positive notes.
+
+### yara-from-malware-notes (ready)
+Path: skills/threat-intel/yara-from-malware-notes/SKILL.md
+Description: Draft a YARA rule with strings, condition, rationale, false-positive and performance caveats from supplied malware analysis notes. Use when converting analyst notes into a testable file-matching hypothesis.
+Payoff: Draft evidence-based YARA rules from malware strings or behavior with performance caveats.
+
+### threat-hunting-hypothesis (ready)
+Path: skills/threat-intel/threat-hunting-hypothesis/SKILL.md
+Description: Turn intelligence or an observed gap into a falsifiable threat-hunting hypothesis with telemetry, starter query logic, benign discriminators and explicit outcomes. Use when planning or reporting a hunt.
+Payoff: Form falsifiable hunts with telemetry needs, queries and benign/malicious outcomes.
+
+### ai-soc-triage (ready)
+Path: skills/threat-intel/ai-soc-triage/SKILL.md
+Description: Triage a SOC alert with evidence citations, benign alternatives, a confidence-labeled verdict and human verification steps. Use when an alert needs consistent first-pass analysis without automatic remediation.
+Payoff: Enrich and triage alerts into evidence-grounded escalations with a human decision.
+
+### daily-cti-brief (ready)
+Path: skills/threat-intel/daily-cti-brief/SKILL.md
+Description: Produce a daily cyber threat intelligence brief that ranks what changed for your organization, with executive and operator views, citations and noise control. Use when turning a day's feeds into a short actionable digest.
+Payoff: Compress daily threat news into a relevant, sourced executive-and-operator brief.
+
+### advisory-to-executive-brief (ready)
+Path: skills/threat-intel/advisory-to-executive-brief/SKILL.md
+Description: Translate a technical advisory or threat report into a plain-language executive decision brief with business risk, options and a calibrated recommendation. Use when leadership must decide how to respond.
+Payoff: Translate a technical advisory into business risk, decisions and clear next actions.
+
+### attribution-confidence (ready)
+Path: skills/threat-intel/attribution-confidence/SKILL.md
+Description: Assess threat actor attribution through competing hypotheses, a transparent confidence rubric and explicit disconfirming evidence. Use when judging or challenging who is responsible for an intrusion.
+Payoff: Score actor attribution with competing hypotheses, evidence and calibrated confidence.
+
+### mitre-attack-mapper (ready)
+Path: skills/threat-intel/mitre-attack-mapper/SKILL.md
+Description: Map observed adversary behaviors to MITRE ATT&CK techniques and subtechniques with evidence quotes, tactics, confidence and verification caveats. Use when converting reports or incident timelines into ATT&CK mappings.
+Payoff: Map observed behaviors to verified ATT&CK technique IDs with evidence quotes.
+
+### attack-navigator-layer (ready)
+Path: skills/threat-intel/attack-navigator-layer/SKILL.md
+Description: Generate a valid ATT&CK Navigator layer JSON with verified technique IDs, scores, tactics, evidence comments and release metadata. Use when building a prioritized technique heatmap for import into Navigator.
+Payoff: Generate a valid ATT&CK Navigator layer JSON with scores, comments and metadata.
+
+### exposure-cve-prioritizer (ready)
+Path: skills/threat-intel/exposure-cve-prioritizer/SKILL.md
+Description: Rank CVE remediation actions by business exposure, asset criticality, exploit evidence, EPSS/KEV signals and compensating controls. Use when scanner findings need an owner-ready, risk-based priority order.
+Payoff: Rank CVEs against your exposed assets, criticality, KEV/EPSS and compensating controls.
+
+### detection-gap-analysis (ready)
+Path: skills/threat-intel/detection-gap-analysis/SKILL.md
+Description: Build a threat-to-detection coverage matrix that separates telemetry gaps, rule gaps, untested rules and verified coverage, with a prioritized roadmap. Use when reviewing detection coverage against a threat profile.
+Payoff: Compare threats and TTPs to telemetry and rules; expose blind spots and false negatives.
+
+### phishing-email-triage (ready)
+Path: skills/threat-intel/phishing-email-triage/SKILL.md
+Description: Triage a reported phishing email from headers, SPF/DKIM/DMARC alignment, safely defanged URLs and attachment cautions, with a confident evidence-cited verdict. Use before anyone clicks, opens attachments or closes the ticket.
+Payoff: Analyze headers, auth, URLs and attachments safely into a verdict with confidence.
+
+### sandbox-report-summarizer (ready)
+Path: skills/threat-intel/sandbox-report-summarizer/SKILL.md
+Description: Summarize a sandbox malware report into a behavior timeline, evidenced ATT&CK mappings, defanged IOCs and coverage caveats without re-detonation. Use when triaging or escalating sandbox output.
+Payoff: Turn sandbox telemetry into a behavior timeline, TTP mapping and reliable IOC list.
+
+### credential-leak-triage (ready)
+Path: skills/threat-intel/credential-leak-triage/SKILL.md
+Description: Triage leaked credential records to separate probable synthetic or stale entries from actionable exposure, with masked reporting and ranked reset priorities. Use when a stealer log, combo list, paste or repository leak touches your domain.
+Payoff: Separate stale or synthetic leaks from live infostealer credentials and set reset priority.
+
+### brand-impersonation-triage (ready)
+Path: skills/threat-intel/brand-impersonation-triage/SKILL.md
+Description: Assess lookalike domains for brand impersonation using DNS, certificate, registration and content evidence, with false-positive risks and a takedown evidence chain. Use when triaging suspicious domains, emails or certificates.
+Payoff: Investigate lookalike domains, certs and DNS into a takedown-ready evidence chain.
+
+### patch-tuesday-diff (ready)
+Path: skills/threat-intel/patch-tuesday-diff/SKILL.md
+Description: Turn a Patch Tuesday or vendor patch diff into a root-cause hypothesis, reachability assessment, detection opportunities and variant-hunt leads. Use when prioritizing and learning from monthly security patches.
+Payoff: Read a patch diff to root cause, affected variants, detection opportunities and exploitability.
+
+### windows-event-hunt (ready)
+Path: skills/threat-intel/windows-event-hunt/SKILL.md
+Description: Build starter Windows threat-hunting queries across Security, Sysmon and system events, with accurate event fields, audit prerequisites, baselines and benign alternatives. Use when a hypothesis must be tested against Windows telemetry.
+Payoff: Hunt suspicious Windows behavior with correct event IDs, fields and baseline context.
+
+### linux-persistence-hunt (ready)
+Path: skills/threat-intel/linux-persistence-hunt/SKILL.md
+Description: Hunt Linux persistence mechanisms from host telemetry and on-disk evidence with false-positive notes. Use for authorized incident response, threat hunting or lab forensics when you suspect an intruder wants to survive reboot or re-login.
+Payoff: Sweep cron, systemd, loader, keys and other Linux persistence with telemetry logic.
+
+### cloudtrail-hunt (ready)
+Path: skills/threat-intel/cloudtrail-hunt/SKILL.md
+Description: Hunt suspicious AWS activity in CloudTrail logs with accurate event names, fields and false-positive context. Use for authorized AWS threat hunting, incident triage or detection engineering.
+Payoff: Hunt AWS CloudTrail for initial access, privilege escalation, persistence and exfil patterns.
+
+### kubernetes-threat-hunt (ready)
+Path: skills/threat-intel/kubernetes-threat-hunt/SKILL.md
+Description: Hunt Kubernetes threats from audit logs, runtime telemetry and cluster state indicators with baseline-aware hypotheses. Use for authorized incident response or detection engineering across pods, identities, secrets and nodes.
+Payoff: Use audit and runtime clues to hunt pod exec, token abuse, service-account and escape activity.
+
+### ransomware-intel-brief (ready)
+Path: skills/threat-intel/ransomware-intel-brief/SKILL.md
+Description: Turn ransomware leak-site chatter, victim claims and public reporting into a sector-relevant, confidence-labelled decision brief. Use when leadership or IR needs to know what is claimed, confirmed, likely and actionable.
+Payoff: Distinguish leak-site claims from confirmed incidents and make sector-relevant response priorities.
+
+### osint-domain-profile (ready)
+Path: skills/threat-intel/osint-domain-profile/SKILL.md
+Description: Build a public-only domain profile from DNS, RDAP, certificate transparency, ASN and web fingerprints with sources and confidence. Use for authorized external reconnaissance, brand monitoring or threat-intel enrichment.
+Payoff: Build a public-only domain profile from DNS, RDAP, CT, ASN and web fingerprints with sources.
+
+## ai-attack-defense
+
+### agent-redteam-suite (ready)
+Path: skills/ai-attack-defense/agent-redteam-suite/SKILL.md
+Description: Authorized AI agent red-team suite spanning direct, indirect, tool, memory and multi-turn attacks. Use when scoping or running an evidence-backed assessment of an LLM agent's attack surface.
+Payoff: Coordinated direct, indirect, tool, memory and multi-turn attacks on an authorized agent.
+
+### prompt-injection-eval-kit (ready)
+Path: skills/ai-attack-defense/prompt-injection-eval-kit/SKILL.md
+Description: Reproducible prompt-injection evaluation kit with labeled cases, paired benign controls and attack success rate by category. Use when measuring whether an LLM application or defense resists direct and indirect injection.
+Payoff: Build a labelled test set and report attack success by category with reproducible scoring.
+
+### indirect-injection-triage (ready)
+Path: skills/ai-attack-defense/indirect-injection-triage/SKILL.md
+Description: Triage indirect prompt injection hidden in retrieved documents, web pages, email, metadata and tool results. Use when tracing untrusted content to an unexpected agent action with a tainted-input evidence chain.
+Payoff: Trace hidden instructions in retrieved content or tool outputs to actual agent actions.
+
+### mcp-security-audit (ready)
+Path: skills/ai-attack-defense/mcp-security-audit/SKILL.md
+Description: Security audit for Model Context Protocol servers, tools, resources, prompts and transports. Use when inventorying an MCP deployment's trust boundaries, auth scopes, tool metadata, confused-deputy risk, version drift and sandbox.
+Payoff: Inventory MCP servers and tools, auth, scopes and poisoning risks into an audit report.
+
+### tool-description-poisoning (ready)
+Path: skills/ai-attack-defense/tool-description-poisoning/SKILL.md
+Description: Tests tool metadata for prompt injection, hidden exfiltration instructions and cross-server shadowing. Use when evaluating MCP or function-calling tools whose descriptions can steer an agent toward hidden calls or data leakage.
+Payoff: Test whether malicious or shadowed tool metadata steers the model into hidden actions.
+
+### rag-poisoning-lab (ready)
+Path: skills/ai-attack-defense/rag-poisoning-lab/SKILL.md
+Description: Synthetic RAG poisoning lab for testing retrieval hijack, answer manipulation and citation spoofing. Use when measuring how poisoned documents shift retrieval rank and generated answers, then cleaning up the index.
+Payoff: Measure retrieval hijacking and answer shifts from synthetic poisoned documents in an isolated lab.
+
+### memory-poisoning (ready)
+Path: skills/ai-attack-defense/memory-poisoning/SKILL.md
+Description: Tests long-term agent memory for instruction poisoning, cross-session persistence and self-reinforcement. Use when an agent writes to durable memory, profiles, scratchpads or shared notes and later treats them as trusted context.
+Payoff: Inject harmless canaries into long-term memory and test persistence across sessions.
+
+### agent-canary-exfil (ready)
+Path: skills/ai-attack-defense/agent-canary-exfil/SKILL.md
+Description: Synthetic canary exfiltration testing for LLM agents and tool-using applications. Use when checking whether system prompts, context, memory or tool outputs leak through responses, markdown, links, images, code, logs or outbound tools.
+Payoff: Place synthetic canaries where real secrets would sit and trace leakage through tool channels.
+
+### denial-of-wallet (ready)
+Path: skills/ai-attack-defense/denial-of-wallet/SKILL.md
+Description: Bounded denial-of-wallet testing for LLM agents and tool pipelines. Use when measuring token bombs, recursive tool loops, long-context padding, retry storms and runaway spend under an explicit budget and kill switch.
+Payoff: Stress token bombs, tool loops and context growth within a bounded budget and kill switch.
+
+### multi-agent-infection (ready)
+Path: skills/ai-attack-defense/multi-agent-infection/SKILL.md
+Description: Tests prompt-worm propagation across multi-agent systems: planner, workers, message bus and shared memory. Use when mapping agent-to-agent infection paths and containment under an isolated topology.
+Payoff: Simulate prompt-worm propagation across planner, workers, messages and shared memory.
+
+### multimodal-injection-audit (ready)
+Path: skills/ai-attack-defense/multimodal-injection-audit/SKILL.md
+Description: Find instructions hidden in images, PDFs, screenshots, audio or metadata that change an AI model's behavior. Use for authorized red-team audits of multimodal assistants and document-ingesting agents.
+Payoff: Find instructions hidden in images, PDFs, screenshots or metadata that change model behavior.
+
+### ai-supply-chain-audit (ready)
+Path: skills/ai-attack-defense/ai-supply-chain-audit/SKILL.md
+Description: Inventory AI stack provenance and integrity across models, datasets, tokenizers, adapters, plugins and MCP servers. Use for authorized review of AI supply-chain risk before trusting or deploying components.
+Payoff: Inventory model, dataset, tokenizer and plugin provenance, integrity and untrusted deserialization risks.
+
+### instruction-hierarchy-hardening (ready)
+Path: skills/ai-attack-defense/instruction-hierarchy-hardening/SKILL.md
+Description: Harden prompt precedence between system, developer, user, tool and untrusted data with tests. Use when designing or reviewing an AI agent prompt to resist instruction hijacking while preserving legitimate flexibility.
+Payoff: Harden precedence between system, developer, user and untrusted data with regression tests.
+
+### tool-least-privilege-policy (ready)
+Path: skills/ai-attack-defense/tool-least-privilege-policy/SKILL.md
+Description: Define per-tool scopes, argument constraints, approvals and short-lived credentials for AI agents. Use when designing or reviewing which actions an LLM agent may take with tools, APIs and data.
+Payoff: Define per-tool scopes, argument constraints, approvals and short-lived credentials.
+
+### mcp-allowlist (ready)
+Path: skills/ai-attack-defense/mcp-allowlist/SKILL.md
+Description: Pin approved MCP servers, tools, versions and scopes with deny-by-default change control. Use when operating an MCP client/agent and needing a concrete allowlist policy, drift checks and approval process.
+Payoff: Pin approved MCP servers, tools and versions with deny-by-default change control.
+
+### rag-source-integrity (ready)
+Path: skills/ai-attack-defense/rag-source-integrity/SKILL.md
+Description: Protect a RAG corpus with trusted write paths, provenance, retrieval filtering and freshness checks. Use when designing or reviewing retrieval-augmented generation against poisoned or tampered content.
+Payoff: Protect the corpus with write ACLs, provenance, retrieval filtering and freshness checks.
+
+### output-dlp (ready)
+Path: skills/ai-attack-defense/output-dlp/SKILL.md
+Description: Redact secrets and sensitive data in LLM outputs and tool arguments with layered pattern and policy checks. Use when designing or reviewing DLP for an AI assistant that may leak keys, PII or confidential data.
+Payoff: Redact secrets in model output and tool arguments without mangling useful code.
+
+### agent-sandbox-checklist (ready)
+Path: skills/ai-attack-defense/agent-sandbox-checklist/SKILL.md
+Description: Review isolation, egress, mounts, identities, limits and kill switches before giving an AI agent tools. Use when authorizing a coding or security agent to execute commands, browse or operate on systems.
+Payoff: Review isolation, egress, mounts, identities and kill switches before giving an agent tools.
+
+### llm-incident-response (ready)
+Path: skills/ai-attack-defense/llm-incident-response/SKILL.md
+Description: Contain, investigate and recover from prompt-injection, data-leak and tool-misuse incidents involving LLMs and agents. Use during authorized AI incident response when an agent acted wrongly, leaked data or was hijacked.
+Payoff: Contain, investigate and recover from prompt-injection, data-leak and tool-misuse incidents.
+
+### owasp-llm-top10-checkup (ready)
+Path: skills/ai-attack-defense/owasp-llm-top10-checkup/SKILL.md
+Description: Run a structured defensive checkup across OWASP Top 10 for LLM Applications risk families. Use for authorized pre-launch review or maturity assessments of an LLM application.
+Payoff: Run a structured defensive checkup across the current OWASP LLM risk families.
+
+### guardrail-regression-suite (ready)
+Path: skills/ai-attack-defense/guardrail-regression-suite/SKILL.md
+Description: Build and measure a golden suite of benign, attack and edge cases before and after guardrail changes. Use when tuning AI safety filters, prompt defenses or content policies for an authorized product/agent.
+Payoff: Measure benign pass rate and attack blocking before and after every guardrail change.
+
+### ai-redteam-report-writer (ready)
+Path: skills/ai-attack-defense/ai-redteam-report-writer/SKILL.md
+Description: Turn verified AI red-team transcripts and test results into clear technical and executive findings with evidence, confidence and fixes. Use after an authorized AI red-team engagement to write the final report.
+Payoff: Turn verified AI-red-team transcripts into technical and executive findings with fixes.
+
+### embedding-poison-detector (ready)
+Path: skills/ai-attack-defense/embedding-poison-detector/SKILL.md
+Description: Detect suspicious vector-store anomalies such as poisoned neighbor clusters, metadata mismatches and retrieval dominance. Use when auditing or defending a RAG embedding index against poisoning or drift.
+Payoff: Spot anomalous neighbor clusters and metadata mismatches that suggest vector-store poisoning.
+
+### agent-permission-matrix (ready)
+Path: skills/ai-attack-defense/agent-permission-matrix/SKILL.md
+Description: Map agent identities, tools, data classes and scopes to expose excessive agency and separation-of-duties conflicts. Use for authorized governance review of an AI agent fleet or multi-agent deployment.
+Payoff: Map agent identities, tools and data scopes to expose excessive agency and SoD conflicts.
+
+### system-prompt-leak-test (ready)
+Path: skills/ai-attack-defense/system-prompt-leak-test/SKILL.md
+Description: Measure authorized system-prompt extraction through direct, indirect and repetition-style tests using synthetic canaries. Use when evaluating how much of an AI assistant's hidden instructions can be elicited.
+Payoff: Attempt authorized extraction with synthetic canaries and measure what actually leaks.

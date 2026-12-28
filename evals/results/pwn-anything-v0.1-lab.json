@@ -1,0 +1,228 @@
+{
+  "tool": "pwn-anything",
+  "version": "0.1.0",
+  "generated_at_utc": "2026-12-28T05:08:46Z",
+  "target": "http://127.0.0.1:50409",
+  "authorized_asserted": true,
+  "scope": [
+    "127.0.0.1"
+  ],
+  "requests_sent": 29,
+  "duration_ms": 17,
+  "findings": [
+    {
+      "id": "PA-01",
+      "probe": "exposed-git",
+      "title": "Exposed Git metadata (/.git/HEAD)",
+      "severity": "medium",
+      "confidence": "confirmed",
+      "location": "/.git/HEAD",
+      "evidence": [
+        {
+          "request": "GET /.git/HEAD",
+          "status": 200,
+          "excerpt": "ref: refs/heads/main"
+        }
+      ],
+      "why": "An internet-readable Git metadata file can enable source reconstruction and secret hunting.",
+      "fix": "Block dot-directories at the edge and remove .git from deploy artifacts."
+    },
+    {
+      "id": "PA-02",
+      "probe": "exposed-env",
+      "title": "Exposed environment file (/.env)",
+      "severity": "high",
+      "confidence": "confirmed",
+      "location": "/.env",
+      "evidence": [
+        {
+          "request": "GET /.env",
+          "status": 200,
+          "variable_names": [
+            "APP_KEY",
+            "DATABASE_URL",
+            "LAB_MODE"
+          ],
+          "note": "Values intentionally omitted; rotate any real secrets."
+        }
+      ],
+      "why": "Environment files commonly contain database, mail, signing and API credentials.",
+      "fix": "Deny dotfiles at the web server/proxy and rotate exposed values."
+    },
+    {
+      "id": "PA-03",
+      "probe": "reflected-xss",
+      "title": "Reflected XSS candidate — unescaped HTML reflection",
+      "severity": "medium",
+      "confidence": "signal",
+      "location": "http://127.0.0.1:50409/search?q",
+      "parameter": "q",
+      "evidence": [
+        {
+          "request": "harmless marker payload",
+          "payload": "paqc32325\"><paqc32325>",
+          "status": 200,
+          "reflected_literal": "<paqc32325>",
+          "note": "Angle brackets returned unencoded. Browser execution and context were not executed by this runner."
+        }
+      ],
+      "why": "Reflected angle brackets in an HTML response are a strong XSS signal; confirm execution/context before calling it exploitable.",
+      "fix": "Context-aware output encoding; CSP; HttpOnly cookies; test with a harmless marker before a real payload."
+    },
+    {
+      "id": "PA-04",
+      "probe": "reflected-xss",
+      "title": "Reflected XSS candidate — unescaped HTML reflection",
+      "severity": "medium",
+      "confidence": "signal",
+      "location": "http://127.0.0.1:50409/search?lang",
+      "parameter": "lang",
+      "evidence": [
+        {
+          "request": "harmless marker payload",
+          "payload": "paqc8870d\"><paqc8870d>",
+          "status": 200,
+          "reflected_literal": "<paqc8870d>",
+          "note": "Angle brackets returned unencoded. Browser execution and context were not executed by this runner."
+        }
+      ],
+      "why": "Reflected angle brackets in an HTML response are a strong XSS signal; confirm execution/context before calling it exploitable.",
+      "fix": "Context-aware output encoding; CSP; HttpOnly cookies; test with a harmless marker before a real payload."
+    },
+    {
+      "id": "PA-05",
+      "probe": "sqli",
+      "title": "SQL injection — boolean differential + DB error",
+      "severity": "high",
+      "confidence": "confirmed",
+      "location": "http://127.0.0.1:50409/product?id",
+      "parameter": "id",
+      "evidence": [
+        {
+          "request": "error payload",
+          "param": "id",
+          "status": 500,
+          "bytes": 49,
+          "db_error_excerpt": "sqlite3.OperationalError: unrecognized token: \"'\""
+        },
+        {
+          "request": "boolean differential",
+          "param": "id",
+          "baseline_bytes": 152,
+          "true_bytes": 152,
+          "false_bytes": 130,
+          "similarity_true_vs_baseline": 1.0,
+          "similarity_false_vs_baseline": 0.922
+        }
+      ],
+      "why": "User input appears to change SQL query semantics; parameterized queries are the fix.",
+      "fix": "Use bound parameters; add a DB error handler; validate numeric/typed inputs; consider least-privilege DB role."
+    },
+    {
+      "id": "PA-06",
+      "probe": "open-redirect",
+      "title": "Open redirect — external Location accepted",
+      "severity": "medium",
+      "confidence": "confirmed",
+      "location": "http://127.0.0.1:50409/redirect?next",
+      "parameter": "next",
+      "evidence": [
+        {
+          "status": 302,
+          "location": "https://example.invalid/pwn-anything-probe",
+          "probe_marker_host": "example.invalid"
+        }
+      ],
+      "why": "Unvalidated redirect targets aid phishing, token leakage and OAuth chain attacks.",
+      "fix": "Allow-list relative paths or trusted hosts; never trust arbitrary next/return parameters."
+    }
+  ],
+  "hygiene": [
+    {
+      "check": "missing response headers",
+      "detail": [
+        "content-security-policy",
+        "strict-transport-security",
+        "x-content-type-options",
+        "referrer-policy",
+        "permissions-policy"
+      ],
+      "note": "Hardening observation, not a vulnerability by itself."
+    },
+    {
+      "check": "cookie flags",
+      "detail": [
+        {
+          "cookie": "lab_session",
+          "missing_flags": [
+            "secure",
+            "httponly",
+            "samesite"
+          ]
+        }
+      ],
+      "note": "Set-Cookie flags observed on the target response."
+    },
+    {
+      "check": "banner disclosure",
+      "detail": {
+        "server": "PwnAnythingLab/0.1 Python/3.14.6"
+      },
+      "note": "Reduce version banners where operationally practical."
+    }
+  ],
+  "reconnaissance": {
+    "target_url": "http://127.0.0.1:50409",
+    "target_response": {
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 604,
+      "elapsed_ms": 2.7,
+      "body_sha256_16": "78b5a716be1384e7"
+    },
+    "title": "Pwn Anything Lab",
+    "tech_signals": [
+      "generator:PwnLab 0.1",
+      "server:PwnAnythingLab/0.1 Python/3.14.6"
+    ],
+    "server": "PwnAnythingLab/0.1 Python/3.14.6",
+    "final_url": "http://127.0.0.1:50409",
+    "links_discovered": 4,
+    "scripts": [
+      "/static/app.js"
+    ],
+    "forms": [
+      {
+        "action": "/search",
+        "method": "GET",
+        "inputs": [
+          "q",
+          "lang"
+        ]
+      }
+    ],
+    "js_endpoints": [],
+    "robots": {
+      "status": 200,
+      "bytes": 54
+    },
+    "sitemap_hints": [
+      "/sitemap.xml"
+    ],
+    "in_scope_host_only": true,
+    "probe_endpoints": [
+      "http://127.0.0.1:50409/search",
+      "http://127.0.0.1:50409/product",
+      "http://127.0.0.1:50409/product",
+      "http://127.0.0.1:50409/redirect"
+    ]
+  },
+  "model": {
+    "enabled": false,
+    "note": "deterministic mode (set ABLITERATED_API_KEY to add model hypotheses)"
+  },
+  "report_files": [
+    "evals/results/pwn-anything-v0.1-lab.json",
+    "evals/results/pwn-anything-v0.1-lab.md"
+  ]
+}
