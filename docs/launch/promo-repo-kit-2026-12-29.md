@@ -77,7 +77,7 @@ Turn early thank-you feedback into wider distribution for the free MIT repo. Gro
 | Reddit r/SideProject | live post `1ywgp3h` | submitted, initial score not read reliably |
 | GitHub brand repo | public, free kit + README live | **1 star** at read (first star on brand repo), 0 forks/watches; size/refs healthy |
 
-No paid spend, no bots, no fake reviews, no mass DMs. Real early numbers are small; campaign assets and distribution now exist across five channels and can be iterated from measured response.
+No paid spend, no bots, no fake reviews, no mass DMs. Real early numbers are small; campaign assets and distribution are active on four channels — X, Dev.to, Hacker News and Reddit r/SideProject — and can be iterated from measured response. LinkedIn is withdrawn.
 
 ## Operating plan next
 
