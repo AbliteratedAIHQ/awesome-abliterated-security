@@ -52,12 +52,13 @@ Turn early thank-you feedback into wider distribution for the free MIT repo. Gro
 - First attempted `Show HN:` title; HN redirected to its `/showlim` notice that Show HNs are temporarily restricted for newer accounts, so resubmitted as a regular story (worked). HN show limitation noted for future: build karma/participate before retrying Show HN.
 - Verified on HN newest: author `abliteratedai`, repo URL, 1 point at read. HN guidelines: no solicitation of upvotes/comments in submission; our text does not ask for upvotes. Do not resubmit same URL.
 
-## New channel #3 — LinkedIn post (live)
+## Channel tested then withdrawn — LinkedIn (do NOT use: user's work account)
 
 - **Post:** https://www.linkedin.com/feed/update/urn:li:activity:7543676599825547264/ (activity `7543676599825547264`).
-- Published from logged-in real profile **关维 — Patsnap的高级安全经理** (personal founder/security leader voice, not company page). English ~220 words, professional security-leader framing: question “What does 100% detection mean?” → open-source resource → honest signal/confirmed/executed distinction → repo + kit links → question which skill to battle-test next. Hashtags `#OpenSource #CyberSecurity #AppSec #AIAgents #AISecurity`.
+- Published from logged-in profile **关维 — Patsnap的高级安全经理**. **Correction from user:** this is the user's **work account**, while AbliteratedAI is currently a **private project**. User deleted the LinkedIn post and logged out on 2026-12-29. Treat LinkedIn as withdrawn, not an active promotion channel; do not post there again unless user explicitly asks.
+- Original post content (now deleted): English ~220 words, professional security-leader framing: question “What does 100% detection mean?” → open-source resource → honest signal/confirmed/executed distinction → repo + kit links → question which skill to battle-test next. Hashtags `#OpenSource #CyberSecurity #AppSec #AIAgents #AISecurity`.
 - Verified UI confirmation “成功发布动态” and post visible on feed; activity permalink captured. Links rendered as LinkedIn short links `https://lnkd.in/gJwNysmm` (repo) and `https://lnkd.in/gfr-ZKbV` (kit). GitHub preview card attached by LinkedIn.
-- This is the user's personal professional account; do not post more than occasionally and keep substance-first tone.
+- No active LinkedIn link or metrics should be counted in campaign results.
 
 ## New channel #4 — Reddit r/SideProject launch post (live)
 
@@ -72,7 +73,7 @@ Turn early thank-you feedback into wider distribution for the free MIT repo. Gro
 | X pinned campaign | 6 posts + scorecard image live | root ~3 views, 0 likes/reposts, no external comments yet; profile 8 followers, verified |
 | Dev.to | live public HTTP 200 | 0 reactions/comments shown at publish |
 | Hacker News | live normal story `51103706` | 1 point, author `abliteratedai` |
-| LinkedIn | live on personal feed | captured activity, early metrics not yet displayed |
+| LinkedIn | **withdrawn** — user deleted post and logged out (work account; private project) | not counted |
 | Reddit r/SideProject | live post `1ywgp3h` | submitted, initial score not read reliably |
 | GitHub brand repo | public, free kit + README live | **1 star** at read (first star on brand repo), 0 forks/watches; size/refs healthy |
 
@@ -82,7 +83,7 @@ No paid spend, no bots, no fake reviews, no mass DMs. Real early numbers are sma
 
 - **X**: reply to every comment; deliver kit; ask one follow-up question in each reply; quote positive user feedback with permission; post 2–3 useful standalone tips per week (scope card excerpt, signal vs confirmed, SQLi true/false count) each with a soft comment CTA; do not repost the same link every hour. Watch comments/views ratio. Consider offering one of the six prompt templates as next lead magnet for “NEXT” replies.
 - **Dev.to**: reply to comments, cross-link from future posts, consider a follow-up deep dive on honest evidence ladder if first article gets traction.
-- **LinkedIn**: respond to comments professionally; invite connections to try kit; don't spam groups.
+- **LinkedIn**: **paused/withdrawn** — user's work account is off-limits for this private project. Do not post, comment, or log in without explicit approval. Active new channels are Dev.to, Hacker News and Reddit r/SideProject.
 - **Reddit**: engage feedback, answer questions; after a few days if useful, share in a relevant security/opensource community that welcomes tools, following rules. Avoid duplicate blasts.
 - **Hacker News**: no upvote asks; be present for technical questions. Earn karma before future Show HN.
 - **Existing owned channels**: Discord/Telegram/Facebook operators can mention the free starter kit only where context/rules allow. Report which channel produces repo stars, kit downloads and API signups with UTM where applicable.
