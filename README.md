@@ -21,6 +21,8 @@ For authorized red team, agentic pentest, threat intelligence and AI attack & de
 
 > 🎁 **Free companion resource:** [The Authorized AI Pentest Starter Kit](resources/authorized-ai-pentest-starter-kit.pdf) — an 11-page PDF with a fillable scope card, 7-day plan, six copy-paste prompts, evidence ladder and report template. No signup, no email required.
 
+> 🛡️ **New free field manual:** [42 Rules of AI Attack Defense](https://github.com/AbliteratedAIHQ/awesome-ai-defense-rules) — 42 source-backed engineering rules with pass/fail checks and a self-assessment scorecard for prompt injection, tool/MCP abuse, memory poisoning and data exfiltration. CC BY 4.0.
+
 ---
 
 ## ⚡ Flagship: `pwn-anything` v0.3.0 — authorized URL → evidence
