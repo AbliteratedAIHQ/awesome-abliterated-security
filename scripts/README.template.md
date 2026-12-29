@@ -19,6 +19,8 @@ For authorized red team, agentic pentest, threat intelligence and AI attack & de
 
 **If you only have 30 seconds:** jump to [Field results](#-field-results-on-famous-public-ranges) — **100% detection on the known-positive cases attempted (51/51)** across four famous public challenge sets: **46/46** Google Firing Range reflected query-parameter tests, **3/3** Google Firing Range redirects, **1/1** Google XSS Game Level 1, **1/1** OWASP Juice Shop search SQLi. Only read-only GETs.
 
+> 🎁 **Free companion resource:** [The Authorized AI Pentest Starter Kit](resources/authorized-ai-pentest-starter-kit.pdf) — an 11-page PDF with a fillable scope card, 7-day plan, six copy-paste prompts, evidence ladder and report template. No signup, no email required.
+
 ---
 
 ## ⚡ Flagship: `pwn-anything` v0.3.0 — authorized URL → evidence
