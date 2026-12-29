@@ -60,11 +60,12 @@ Turn early thank-you feedback into wider distribution for the free MIT repo. Gro
 - Verified UI confirmation “成功发布动态” and post visible on feed; activity permalink captured. Links rendered as LinkedIn short links `https://lnkd.in/gJwNysmm` (repo) and `https://lnkd.in/gfr-ZKbV` (kit). GitHub preview card attached by LinkedIn.
 - No active LinkedIn link or metrics should be counted in campaign results.
 
-## New channel #4 — Reddit r/SideProject launch post (live)
+## Channel tested then blocked — Reddit r/SideProject (withdrawn; Reddit is strict)
 
 - **Post:** https://www.reddit.com/r/SideProject/comments/1ywgp3h/i_opensourced_100_security_skills_for_ai_agents/
-- Published as `u/abliteratedai` on 2026-12-29. Title: “I open-sourced 100 security skills for AI agents (MIT) + a read-only web probe with 51/51 detection on public ranges” (116 chars). Link post to brand repo + ~1,230-char founder body. Body transparently discloses “we also run a hosted API, but repo is provider-neutral and free”, summarizes honest scope, links free kit, asks constructive feedback: which skill to battle-test next + what README/kit is unclear.
-- Verified after submit: URL redirected to r/SideProject with created post ID `1ywgp3h`, visible title/body under `u/abliteratedai`, repo URL attached. Reddit public `.json` returned 403 to datacenter curl in follow-up, so use browser for metrics. One new Reddit channel only; respect each subreddit's self-promotion rules before crossposting.
+- Published as `u/abliteratedai` on 2026-12-29. Title: “I open-sourced 100 security skills for AI agents (MIT) + a read-only web probe with 51/51 detection on public ranges” (116 chars). Link post to brand repo + ~1,230-char founder body with hosted-API disclosure, repo/kit links and feedback question.
+- Appeared immediately after submit, but **user reports the Reddit post was blocked by moderation**. Treat it as **removed/withdrawn, not an active or successful channel**; no Reddit traffic/results may be counted. Likely risk factors: brand-new `u/abliteratedai` account with little/no community history, direct brand-repo link, launch/promo framing and AI-assisted copy. Exact removal reason not yet confirmed.
+- **Reddit caution for next time:** Reddit is strict. Read each subreddit's current rules and recent mod posts first; check account age/karma and whether link posts or self-promo are allowed; many subs require participation before promotion or only allow promo in weekly threads. Prefer warming up the account with genuine non-promotional contributions, ask mods when unsure, follow title/format/flair rules, disclose affiliation, avoid identical multi-sub crossposts and AI-sounding copy. Do not retry or crosspost until the removal reason is checked and rules are satisfied.
 
 ## Early cross-channel baseline (2026-12-29 ~14:00 UTC)
 
@@ -74,16 +75,16 @@ Turn early thank-you feedback into wider distribution for the free MIT repo. Gro
 | Dev.to | live public HTTP 200 | 0 reactions/comments shown at publish |
 | Hacker News | live normal story `51103706` | 1 point, author `abliteratedai` |
 | LinkedIn | **withdrawn** — user deleted post and logged out (work account; private project) | not counted |
-| Reddit r/SideProject | live post `1ywgp3h` | submitted, initial score not read reliably |
+| Reddit r/SideProject | **blocked/withdrawn** — user reports post blocked by moderation | not counted |
 | GitHub brand repo | public, free kit + README live | **1 star** at read (first star on brand repo), 0 forks/watches; size/refs healthy |
 
-No paid spend, no bots, no fake reviews, no mass DMs. Real early numbers are small; campaign assets and distribution are active on four channels — X, Dev.to, Hacker News and Reddit r/SideProject — and can be iterated from measured response. LinkedIn is withdrawn.
+No paid spend, no bots, no fake reviews, no mass DMs. Real early numbers are small; campaign assets and distribution are active on three channels — X, Dev.to and Hacker News — and can be iterated from measured response. LinkedIn is withdrawn; Reddit post was blocked and is not counted.
 
 ## Operating plan next
 
 - **X**: reply to every comment; deliver kit; ask one follow-up question in each reply; quote positive user feedback with permission; post 2–3 useful standalone tips per week (scope card excerpt, signal vs confirmed, SQLi true/false count) each with a soft comment CTA; do not repost the same link every hour. Watch comments/views ratio. Consider offering one of the six prompt templates as next lead magnet for “NEXT” replies.
 - **Dev.to**: reply to comments, cross-link from future posts, consider a follow-up deep dive on honest evidence ladder if first article gets traction.
-- **LinkedIn**: **paused/withdrawn** — user's work account is off-limits for this private project. Do not post, comment, or log in without explicit approval. Active new channels are Dev.to, Hacker News and Reddit r/SideProject.
-- **Reddit**: engage feedback, answer questions; after a few days if useful, share in a relevant security/opensource community that welcomes tools, following rules. Avoid duplicate blasts.
+- **LinkedIn**: **paused/withdrawn** — user's work account is off-limits for this private project. Do not post, comment, or log in without explicit approval. Active new channels are Dev.to and Hacker News.
+- **Reddit**: **paused after blocked r/SideProject post.** Do not crosspost or retry until removal reason and subreddit rules are verified. If resumed, warm up account with real participation first and use rule-compliant subreddits/promo threads.
 - **Hacker News**: no upvote asks; be present for technical questions. Earn karma before future Show HN.
 - **Existing owned channels**: Discord/Telegram/Facebook operators can mention the free starter kit only where context/rules allow. Report which channel produces repo stars, kit downloads and API signups with UTM where applicable.
